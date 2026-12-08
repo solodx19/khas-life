@@ -134,6 +134,7 @@ window.KHA.Level5Hospital = (() => {
       if (Math.random() < 0.08) engine.sfx.alert();
       if (ambulanceTimer <= 0) {
         phase = 'HOSPITAL';
+        engine.setButtonLabels({ a: '✋ REJECT', b: '✋ REJECT', joy: 'ER ESCAPE' });
         // Spawn initial 2 devil nurses
         spawnNurse();
         spawnNurse();

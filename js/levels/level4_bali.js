@@ -107,6 +107,7 @@ window.KHA.Level4 = (() => {
         teamHp = Math.min(8, 6 + Math.floor(hypeBonus / 2));
         maxTeamHp = teamHp;
         phase = 'MONKEYS';
+        engine.setButtonLabels({ a: '👊 PUNCH', b: '🤝 DAP', joy: 'BRAWL MOVE' });
         p1.x = 300; p1.y = 390; p1.facing = 1;
         p2.x = 560; p2.y = 390; p2.facing = -1;
         engine.sfx.monkey();
@@ -261,6 +262,7 @@ window.KHA.Level4 = (() => {
       // All monkeys defeated -> ATV JUNGLE RUN!
       if (monkeysDefeated >= totalMonkeys) {
         phase = 'ATV';
+        engine.setButtonLabels({ a: '🏍️ JUMP', b: 'P2 JUMP', joy: '▲ ▼ STEER' });
         p1.x = 195; p1.y = 335; p1.z = 0; p1.vy = 0; p1.facing = 1;
         p2.x = 155; p2.y = 445; p2.z = 0; p2.vy = 0; p2.facing = 1;
         teamHp = Math.min(maxTeamHp, teamHp + 2);

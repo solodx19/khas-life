@@ -167,13 +167,16 @@ window.KHA.Level2 = (() => {
         }
       }
 
-      // Keyboard input
+      // Live Game Boy button pulse alerts for Boss Slack (A) & Low Caffeine (B)!
+      engine.setButtonAlert('a', slackActive);
+      engine.setButtonAlert('b', caffeine < 40);
+
+      // Keyboard & Game Boy input (◀/A Reject, ▶/D Halal, B/E/▲ Coffee, A/Space/▼ Slack!)
       if (engine.wasPressed('ArrowLeft') || engine.wasPressed('KeyA')) handleDecision(false);
       if (engine.wasPressed('ArrowRight') || engine.wasPressed('KeyD')) handleDecision(true);
       if (engine.wasPressed('KeyE') || engine.wasPressed('ArrowUp') || engine.wasPressed('KeyW')) chugCoffee();
-      if (engine.wasPressed('Space')) {
+      if (engine.wasPressed('Space') || engine.wasPressed('ArrowDown') || engine.wasPressed('KeyS')) {
         if (slackActive) replySlack();
-        else chugCoffee();
       }
 
       // Mouse input
@@ -305,7 +308,7 @@ window.KHA.Level2 = (() => {
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('CHUG [E]', 123, 454);
+      ctx.fillText('☕ COFFEE [E / B]', 123, 454);
       ctx.restore();
 
       // Right Side: Boss Slack Monitor!
@@ -328,7 +331,7 @@ window.KHA.Level2 = (() => {
         ctx.fillText(slackText.slice(30), 806, 192);
         ctx.fillStyle = '#38bdf8';
         ctx.font = '900 13px sans-serif';
-        ctx.fillText('PRESS [SPACE] OR CLICK!', 806, 224);
+        ctx.fillText('PRESS [SPACE / A] OR TAP!', 806, 224);
         engine.drawHudBar(694, 248, 224, 14, slackTimer / slackMax, '#ef4444', '');
       } else {
         ctx.fillStyle = '#64748b';

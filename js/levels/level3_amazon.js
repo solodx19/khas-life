@@ -109,6 +109,7 @@ window.KHA.Level3 = (() => {
       // Bladder meter logic
       const inBathroom = inZone(player.x, player.y, BATHROOM_ZONE);
       const atDesk = inZone(player.x, player.y, DESK_ZONE);
+      engine.setButtonAlert('a', phase === 'GO_PEE' && inBathroom);
 
       if (phase === 'GO_PEE') {
         const fillRate = perks.l3IronBladder ? 2.1 : 2.75;

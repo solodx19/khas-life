@@ -640,10 +640,30 @@ window.KHA.Engine = (() => {
     spawnParticles,
     spawnPopup,
     drawHudBar,
+    setButtonLabels,
+    setButtonAlert,
     completeLevel,
     failLevel,
     sfx: window.KHA.Audio.sfx
   };
+
+  function setButtonLabels({ a, b, joy, aKey, bKey } = {}) {
+    const btnA = document.getElementById('gb-btn-a');
+    const btnB = document.getElementById('gb-btn-b');
+    const lblA = document.getElementById('gb-label-a');
+    const lblB = document.getElementById('gb-label-b');
+    const joyHint = document.getElementById('joy-hint');
+    if (a !== undefined && lblA) lblA.textContent = a;
+    if (b !== undefined && lblB) lblB.textContent = b;
+    if (joy !== undefined && joyHint) joyHint.textContent = joy;
+    if (aKey && btnA) btnA.dataset.key = aKey;
+    if (bKey && btnB) btnB.dataset.key = bKey;
+  }
+
+  function setButtonAlert(which, active) {
+    const el = document.getElementById(which === 'a' ? 'gb-btn-a' : 'gb-btn-b');
+    if (el) el.classList.toggle('btn-alert', !!active);
+  }
 
   function configureTouchButtonsForLevel(levelNum) {
     const btnA = document.getElementById('gb-btn-a');
@@ -654,12 +674,15 @@ window.KHA.Engine = (() => {
     const joyHint = document.getElementById('joy-hint');
     if (!btnA || !btnB) return;
 
+    setButtonAlert('a', false);
+    setButtonAlert('b', false);
+
     const presets = {
-      1: { a: { key: 'Space', label: 'JUMP' }, b: { key: 'ArrowDown', label: 'DUCK' }, sel: 'BOARD', joy: 'D-PAD MOVE' },
-      2: { a: { key: 'ArrowRight', label: 'HALAL ✓' }, b: { key: 'ArrowLeft', label: 'REJECT ✕' }, sel: 'BOSS/☕', joy: '◀ NO • ▶ YES • ▲ ☕' },
-      3: { a: { key: 'Space', label: 'PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'BOARD', joy: 'SNEAK D-PAD' },
-      4: { a: { key: 'Space', label: 'HIT/JMP' }, b: { key: 'Enter', label: 'DAP' }, sel: 'BOARD', joy: 'MOVE / ATV' },
-      5: { a: { key: 'Space', label: 'SQUAT/✋' }, b: { key: 'Space', label: 'SQUAT/✋' }, sel: 'BOARD', joy: 'ER ESCAPE' },
+      1: { a: { key: 'Space', label: 'JUMP' }, b: { key: 'ArrowDown', label: 'DUCK' }, sel: 'BOARD', joy: '◀ ▶ MOVE • ▲ JUMP' },
+      2: { a: { key: 'Space', label: '💬 SLACK' }, b: { key: 'KeyE', label: '☕ COFFEE' }, sel: 'BOARD', joy: '◀ REJECT • ▶ HALAL' },
+      3: { a: { key: 'Space', label: '🚻 PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'BOARD', joy: 'SNEAK D-PAD' },
+      4: { a: { key: 'Space', label: 'SYNC!' }, b: { key: 'Enter', label: 'P2 SYNC' }, sel: 'BOARD', joy: 'BALI 2-MANS' },
+      5: { a: { key: 'Space', label: '🏋️ SQUAT' }, b: { key: 'Space', label: '🏋️ SQUAT' }, sel: 'BOARD', joy: 'MASH A / B!' },
       6: { a: { key: 'Space', label: 'GALLOP' }, b: { key: 'Space', label: 'BOOST' }, sel: 'BOARD', joy: 'RIDE HORSE' }
     };
 
@@ -831,12 +854,7 @@ window.KHA.Engine = (() => {
     if (btnSelect) {
       btnSelect.addEventListener('click', () => {
         window.KHA.Audio.ensureCtx();
-        if (state.mode === 'PLAYING' && state.levelNum === 2) {
-          // In Level 2 Arlington, SELECT fires Space (Boss Slack / Coffee!)
-          justPressed['Space'] = true;
-        } else {
-          showLeaderboard();
-        }
+        showLeaderboard();
       });
     }
     if (btnStart) {
