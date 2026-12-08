@@ -58,7 +58,7 @@ window.KHA.Dialogue = (() => {
       title: 'Arlington Apt: Halal Vote Slave Labor',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
-      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. Helly Hansen zipped up because the AC is broken. You’re chained to the laptop grinding Halal Vote entries at 2 AM while Slack pings blow up nonstop.',
+      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. Baseer and Yahya are literally cracking whips behind your chair to grind HalalVote entries at 2 AM while blowing up your Slack!',
       pool: [
         {
           title: 'Quad-Shot Iced Coffee',
@@ -134,7 +134,7 @@ window.KHA.Dialogue = (() => {
       title: '2 Mans, Monkeys & Jungle ATVs (CO-OP!)',
       portrait: 'assets/kha-bali.jpg',
       portraitClass: 'bali-crop',
-      text: 'Quit the cubicle, hopped a flight to Bali! Sunglasses on, khaki shorts fresh, rooftop bar ahead. Team up with your wingman for a legendary 2-Mans warmup, throw hands with thieving monkeys, and rip ATVs through the jungle!',
+      text: 'Quit the cubicle, hopped a flight to Bali! Team up with your wingman for a legendary 2-Mans warmup, fight thieving monkeys, take down the towering muscular boss GARGANTUAN, and rip ATVs through the jungle!',
       fixedModeChoices: true,
       bonusPool: [
         { name: 'Bintang Aura', perk: '+1 Bonus Team HP', effect: { rizz: 2 } },
@@ -161,24 +161,24 @@ window.KHA.Dialogue = (() => {
     },
     5: {
       tag: 'CHAPTER 5 • THE GYM → ER HOSPITAL',
-      title: '50 Empty-Bar Squats & Devil Nurse Escape',
+      title: '60 Empty-Bar Deadlifts & Devil Nurse Escape',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
-      text: 'Fresh back from Bali, Kha hits the gym to squat 50 reps of JUST THE EMPTY 45-LB BAR. Even after finishing all 50, his knees explode and he wakes up in the ER — where Devil Nurses want to keep him forever! Reject them and link up with Omar & the boys to break out!',
+      text: 'Fresh back from Bali, Kha hits the gym to pull 60 DEADLIFTS of JUST THE EMPTY 45-LB BAR. Even after finishing all 60 reps, his lower back folds and he wakes up in the ER — where Devil Nurses want to keep him forever! Reject them and link up with Omar & the boys to break out!',
       pool: [
         {
           title: 'Text Omar "BRING CHICK-FIL-A & BOLT CUTTERS"',
           desc: 'Omar pulls up faster than the ambulance did.',
           perk: '+Faster Hospital Run Speed & Wider Reject Blast',
           effect: { l5OmarSpeed: true, rizz: 2, streetSmart: 1 },
-          reaction: 'Omar: "Bro you really went to the ER from an empty bar?? Stay put I’m 2 mins out 😂"'
+          reaction: 'Omar: "Bro you really went to the ER deadlifting an empty bar 60 times?? I’m 2 mins out 😂"'
         },
         {
           title: 'Clap Half a Pound of Gym Chalk',
           desc: 'Zero plates on the bar, maximum theatrics.',
-          perk: 'Faster Squat Mashing + +1 Extra Sanity Heart',
+          perk: 'Faster Deadlift Pulling + +1 Extra Sanity Heart',
           effect: { l5GymChalk: true, l5ExtraHp: 1, hustle: 2 },
-          reaction: 'Kha: "45 pounds is still weight bro!! Watch this 50-rep set!!"'
+          reaction: 'Kha: "45 pounds is still weight bro!! Watch this 60-rep deadlift set!!"'
         },
         {
           title: 'Pre-Sign the "Against Medical Advice" Form',
@@ -188,21 +188,21 @@ window.KHA.Dialogue = (() => {
           reaction: 'Kha: "I don’t care how much free Jell-O they offer, I’m NOT staying forever!"'
         },
         {
-          title: 'Wear Knee Sleeves for an Empty Bar',
+          title: 'Put On a Weightlifting Belt for an Empty Bar',
           desc: 'Peak gym bro energy.',
-          perk: 'Fast Squat Rhythm + Omar Speed Boost',
+          perk: 'Fast Deadlift Rhythm + Omar Speed Boost',
           effect: { l5GymChalk: true, l5OmarSpeed: true, spirit: 2 },
-          reaction: 'Kha: "Safety first. Now watch me hit 50 reps on this naked barbell."'
+          reaction: 'Kha: "Lower back safety first. Now watch me pull 60 reps on this naked barbell."'
         }
       ],
-      hint: 'LEVEL 5: Mash SPACE / Tap for 50 Empty-Bar Squats → WASD + SPACE to Reject Devil Nurses & reach Omar!'
+      hint: 'LEVEL 5: Mash SPACE / A for 60 Empty-Bar Deadlifts → WASD + SPACE to Reject Devil Nurses & reach Omar!'
     },
     6: {
       tag: 'CHAPTER 6 • MONGOLIA (FINALE)',
       title: 'The Promised Steppe',
       portrait: 'assets/kha-peace.jpg',
       portraitClass: '',
-      text: 'After Vietnam traffic, Arlington Halal Vote labor, Amazon stealth piss breaks, Bali monkey brawls, and escaping Devil Nurses with Omar after 50 empty-bar squats... Kha finally makes it to Mongolia.',
+      text: 'After Vietnam traffic, Baseer & Yahya’s HalalVote whips, Amazon stealth piss breaks, beating Gargantuan in Bali, and escaping Devil Nurses with Omar after 60 empty-bar deadlifts... Kha finally makes it to Mongolia.',
       pool: [
         {
           title: 'Ride the Thunder Stallion',

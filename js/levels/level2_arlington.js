@@ -22,10 +22,20 @@ window.KHA.Level2 = (() => {
   ];
 
   const BOSS_PINGS = [
-    'BOSS: KHA U UP?? PUSH 50 MORE VOTES!!',
-    'BOSS: WHY IS YOUR SLACK DOT YELLOW?!',
-    'BOSS: REMEMBER THIS IS "GREAT EXPERIENCE" 💀',
-    'BOSS: ARLINGTON RENT DUE TOMORROW, KEEP CLICKING!'
+    'BASEER: KHA U UP?? PUSH 100 MORE HALALVOTE!!',
+    'YAHYA: WHY IS YOUR SLACK DOT YELLOW KHA?!',
+    'BASEER: THIS IS "UNPAID EQUITY EXPERIENCE" 💀',
+    'YAHYA: STOP SLACKING AND VERIFY SHAWARMA!!',
+    'BASEER: NO SLEEP TIL ARLINGTON IS 100% HALAL!'
+  ];
+
+  const WHIP_COMMENTS = [
+    { who: 'BASEER', text: 'FASTER KHA! HALALVOTE NEEDS 500 MORE!' },
+    { who: 'YAHYA', text: 'WHY ARE YOU BLINKING?! KEEP CLICKING!' },
+    { who: 'BASEER', text: 'NO BREAKS! WE LAUNCH AT 3 AM!' },
+    { who: 'YAHYA', text: 'ARLINGTON RENT DUE — WORK HARDER! 💀' },
+    { who: 'BASEER', text: 'IS THAT CHICKEN ZABIHA OR NOT?!' },
+    { who: 'YAHYA', text: 'SLAVE LABOR BUILDS CHARACTER KHA!' }
   ];
 
   function create(engine, perks) {
@@ -54,6 +64,10 @@ window.KHA.Level2 = (() => {
     let slackTimer = 0;
     let slackMax = perks.l2SlackMercy ? 8.5 : 5.5;
     let nextSlackIn = 5.5;
+
+    // Baseer & Yahya live whipping + roasting state!
+    let whipTimer = 2.4;
+    let activeWhip = { who: null, anim: 0, text: '', textTimer: 0 };
 
     // Button hitboxes for mouse users too
     const btnReject = { x: 265, y: 332, w: 185, h: 52 };
@@ -100,7 +114,7 @@ window.KHA.Level2 = (() => {
       if (approvedCount >= quota) {
         engine.completeLevel(
           score + Math.floor(timeLeft * 12),
-          `Kha survived Arlington Halal Vote slave labor with ${approvedCount} verified entries and escaped to an Amazon job offer!`
+          `Kha survived Baseer & Yahya's HalalVote whipping session with ${approvedCount} verified entries and escaped to an Amazon job offer!`
         );
         return;
       }
@@ -141,6 +155,19 @@ window.KHA.Level2 = (() => {
       if (khaBounce > 0) khaBounce = Math.max(0, khaBounce - dt * 4);
       if (cardAnim > 0) cardAnim = Math.max(0, cardAnim - dt * 5);
       if (flashTimer > 0) flashTimer -= dt;
+
+      // Baseer & Yahya whipping + roasting cycle!
+      if (activeWhip.anim > 0) activeWhip.anim = Math.max(0, activeWhip.anim - dt * 3.4);
+      if (activeWhip.textTimer > 0) activeWhip.textTimer -= dt;
+      whipTimer -= dt;
+      if (whipTimer <= 0) {
+        const line = WHIP_COMMENTS[Math.floor(Math.random() * WHIP_COMMENTS.length)];
+        activeWhip = { who: line.who, anim: 1, text: line.text, textTimer: 2.8 };
+        whipTimer = 3.2 + Math.random() * 1.8;
+        khaBounce = 0.85;
+        engine.sfx.punch();
+        engine.spawnPopup(790, 412, '*CRACK!* 💥', '#f87171');
+      }
 
       // Slack ping timer
       if (!slackActive) {
@@ -340,14 +367,110 @@ window.KHA.Level2 = (() => {
       }
       ctx.restore();
 
-      // Buzzcut Helly Hansen Kha grinding at the bottom-right of the desk!
-      window.KHA.Assets.drawKha(ctx, 815, 515 - khaBounce * 10, {
+      // Baseer & Yahya hovering behind Kha with whips & roasting him!
+      function drawBoss(x, y, name, shirtColor, isWhipping) {
+        ctx.save();
+        ctx.translate(x, y);
+        const bob = Math.sin(Date.now() / 180 + x) * 3;
+        ctx.translate(0, bob);
+
+        // Torso
+        ctx.fillStyle = shirtColor;
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-16, -42, 32, 34, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Head
+        ctx.fillStyle = '#d49a73';
+        ctx.beginPath();
+        ctx.ellipse(0, -58, 15, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Hair & beard
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath();
+        ctx.arc(0, -64, 15, Math.PI, 0);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -50, 12, 0.15, Math.PI - 0.15);
+        ctx.fill();
+        // Angry boss brows + eyes
+        ctx.fillStyle = '#111';
+        ctx.fillRect(-7, -61, 4, 3);
+        ctx.fillRect(3, -61, 4, 3);
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-9, -65); ctx.lineTo(-2, -62);
+        ctx.moveTo(9, -65); ctx.lineTo(2, -62);
+        ctx.stroke();
+
+        // Whip arm & animated leather whip cracking toward Kha!
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        if (isWhipping) {
+          ctx.moveTo(12, -30);
+          ctx.quadraticCurveTo(38, -72, 68, -14);
+        } else {
+          ctx.moveTo(12, -26);
+          ctx.quadraticCurveTo(26, -12, 22, 6);
+        }
+        ctx.stroke();
+        if (isWhipping) {
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(68, -14, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Boss Name Tag
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.roundRect(-28, -94, 56, 16, 5);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = '900 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(name, 0, -82);
+        ctx.restore();
+      }
+
+      drawBoss(718, 492, 'BASEER', '#1e3a8a', activeWhip.who === 'BASEER' && activeWhip.anim > 0.2);
+      drawBoss(894, 496, 'YAHYA', '#7f1d1d', activeWhip.who === 'YAHYA' && activeWhip.anim > 0.2);
+
+      // Buzzcut Helly Hansen Kha trapped between Baseer & Yahya grinding HalalVote!
+      window.KHA.Assets.drawKha(ctx, 804, 515 - khaBounce * 10, {
         outfit: 'arlington',
         face: 'buzz',
-        scale: 1.35,
+        scale: 1.28,
         facing: -1,
-        walkPhase: Date.now() / 120
+        walkPhase: Date.now() / 110
       });
+
+      // Comic Speech Bubble from Baseer or Yahya roasting Kha!
+      if (activeWhip.textTimer > 0 && activeWhip.text) {
+        const bx = activeWhip.who === 'BASEER' ? 755 : 805;
+        ctx.save();
+        ctx.fillStyle = '#fef9c3';
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(674, 282, 266, 46, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#dc2626';
+        ctx.font = '900 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${activeWhip.who} (WHIPPING KHA):`, 807, 298);
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(activeWhip.text.slice(0, 36), 807, 316);
+        ctx.restore();
+      }
 
       // Top HUD
       engine.drawHudBar(20, 16, 240, 24, approvedCount / quota, '#22c55e', `HALAL QUOTA: ${approvedCount} / ${quota}`);

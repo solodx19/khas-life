@@ -284,14 +284,14 @@ window.KHA.Engine = (() => {
             <div>
               <div class="chapter-tag" style="color:#5eead4;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
               <h2>${rank}</h2>
-              <p>${summaryText} Vietnam → Arlington → Amazon → Bali → 50 Empty-Bar Squats & ER Escape with Omar → Mongolia complete!</p>
+              <p>${summaryText} Vietnam → Baseer & Yahya → Amazon → Bali (Gargantuan KO) → 60 Empty-Bar Deadlifts & ER Escape with Omar → Mongolia complete!</p>
             </div>
           </div>
           <div class="stat-grid">
             <div class="stat-box"><div class="stat-val">${state.totalScore}</div><div class="stat-lbl">Final Score</div></div>
             <div class="stat-box"><div class="stat-val">${window.KHA.Leaderboard.formatTime(state.runSeconds)}</div><div class="stat-lbl">Speedrun</div></div>
             <div class="stat-box"><div class="stat-val">${state.completedLevels.size}/${TOTAL_LEVELS}</div><div class="stat-lbl">Chapters</div></div>
-            <div class="stat-box"><div class="stat-val">50/50</div><div class="stat-lbl">45lb Bar 🚑</div></div>
+            <div class="stat-box"><div class="stat-val">60/60</div><div class="stat-lbl">45lb DL 🚑</div></div>
           </div>
           <div class="name-row">
             <input id="player-name-input" class="name-input" type="text" maxlength="18" placeholder="Enter your name for the Leaderboard..." value="${savedName.replace(/"/g, '&quot;')}" />
@@ -497,9 +497,9 @@ window.KHA.Engine = (() => {
 
     ctx.font = '800 18px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.lineWidth = 5;
-    ctx.strokeText('VIETNAM → ARLINGTON → AMAZON → BALI → 50 SQUATS ER → MONGOLIA', W / 2, 144);
+    ctx.strokeText('VIETNAM → ARLINGTON → AMAZON → BALI → 60 DEADLIFTS ER → MONGOLIA', W / 2, 144);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('VIETNAM → ARLINGTON → AMAZON → BALI → 50 SQUATS ER → MONGOLIA', W / 2, 144);
+    ctx.fillText('VIETNAM → ARLINGTON → AMAZON → BALI → 60 DEADLIFTS ER → MONGOLIA', W / 2, 144);
 
     // Big clickable Start Button on Canvas
     const bx = W / 2 - 145;
@@ -682,7 +682,7 @@ window.KHA.Engine = (() => {
       2: { a: { key: 'Space', label: '💬 SLACK' }, b: { key: 'KeyE', label: '☕ COFFEE' }, sel: 'BOARD', joy: '◀ REJECT • ▶ HALAL' },
       3: { a: { key: 'Space', label: '🚻 PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'BOARD', joy: 'SNEAK D-PAD' },
       4: { a: { key: 'Space', label: 'SYNC!' }, b: { key: 'Enter', label: 'P2 SYNC' }, sel: 'BOARD', joy: 'BALI 2-MANS' },
-      5: { a: { key: 'Space', label: '🏋️ SQUAT' }, b: { key: 'Space', label: '🏋️ SQUAT' }, sel: 'BOARD', joy: 'MASH A / B!' },
+      5: { a: { key: 'Space', label: '🏋️ LIFT!' }, b: { key: 'Space', label: '🏋️ LIFT!' }, sel: 'BOARD', joy: '60 DEADLIFTS!' },
       6: { a: { key: 'Space', label: 'GALLOP' }, b: { key: 'Space', label: 'BOOST' }, sel: 'BOARD', joy: 'RIDE HORSE' }
     };
 

@@ -104,7 +104,7 @@ window.KHA.Leaderboard = (() => {
       `🇲🇳 KHA'S LIFE: ROAD TO MONGOLIA`,
       `👤 Player: ${name || 'Anonymous Bro'}`,
       `🏆 Score: ${Math.round(score).toLocaleString()}  |  ⏱️ ${formatTime(timeSec)}`,
-      `🏋️ Empty Bar Squats: 50/50 (45 lbs 🚑)  |  📚 ${chaptersCleared}/6 Chapters`,
+      `🏋️ Empty Bar Deadlifts: 60/60 (45 lbs 🚑)  |  📚 ${chaptersCleared}/6 Chapters`,
       `🎖️ Rank: ${rank}`,
       `👉 Beat my score: https://solodx19.github.io/khas-life/`
     ].join('\n');

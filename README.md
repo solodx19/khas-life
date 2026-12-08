@@ -6,10 +6,10 @@ A 6-chapter HTML5 photo-cutout arcade anthology following Kha's journey from Vie
 
 ## Chapters
 1. **Vietnam** — Side-scrolling Saigon street dash (`Space`/`W`/`↑` jump & double-jump, `S`/`↓` duck)
-2. **Arlington Apartment** — Halal Vote verification grind (`D`/`→` approve, `A`/`←` reject, `Space` reply to Boss Slack, `E` chug iced coffee)
+2. **Arlington Apartment** — HalalVote grind with bosses Baseer & Yahya whipping & roasting Kha (`D`/`→` approve, `A`/`←` reject, `Space` reply to Boss Slack, `E` chug iced coffee)
 3. **Amazon Office** — Top-down piss-break stealth (`WASD`/`Arrows` move, `Shift` sneak, hold `Space` in restroom)
-4. **Bali Co-Op** — 2-Player local co-op (`P1: WASD + Space`, `P2: Arrows + Enter`) or Solo + AI Wingman: 2-Mans warmup, Uluwatu monkey brawl, and jungle ATV run
-5. **50 Empty-Bar Squats & ER Escape (ft. Omar)** — Mash `Space`/Tap to squat 50 reps of just the 45-lb empty bar, blow out your knees, reject Devil Nurses (`Space`), and link up with Omar & the boys to unlock the emergency exit!
+4. **Bali Co-Op** — 2-Player local co-op (`P1: WASD + Space`, `P2: Arrows + Enter`) or Solo + AI Wingman: 2-Mans warmup, Uluwatu monkey brawl, **Boss Fight: Gargantuan**, and jungle ATV run
+5. **60 Empty-Bar Deadlifts & ER Escape (ft. Omar)** — Mash `Space`/Tap to pull 60 deadlifts of just the 45-lb empty bar, blow out your back, reject Devil Nurses (`Space`), and link up with Omar & the boys to unlock the emergency exit!
 6. **Mongolia (Finale)** — Open-steppe horseback finale (`WASD`/`Arrows` ride, `Space` gallop boost)
 
 ## Play Locally

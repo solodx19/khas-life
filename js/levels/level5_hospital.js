@@ -1,4 +1,4 @@
-// LEVEL 5: GYM & HOSPITAL — 50 Empty-Bar Squats → Devil Nurse Escape (ft. Omar!)
+// LEVEL 5: GYM & HOSPITAL — 60 Empty-Bar Deadlifts → Devil Nurse Escape (ft. Omar!)
 window.KHA = window.KHA || {};
 
 window.KHA.Level5Hospital = (() => {
@@ -11,7 +11,7 @@ window.KHA.Level5Hospital = (() => {
   ];
 
   const OMAR_QUOTES = [
-    'OMAR: BRO REALLY SQUATTED JUST THE BAR?! 😂',
+    'OMAR: BRO REALLY DEADLIFTED JUST THE BAR 60x?! 😂',
     'OMAR: GRAB THE KEYCARD, WE OUT!! 🔑',
     'OMAR: BACK UP DEVIL NURSES, HE LEAVING! 🔥'
   ];
@@ -24,18 +24,17 @@ window.KHA.Level5Hospital = (() => {
     let phase = 'SQUAT';
     let score = 0;
 
-    // --- STAGE 1: 50 EMPTY BAR SQUATS ---
+    // --- STAGE 1: 60 EMPTY BAR DEADLIFTS ---
     let reps = 0;
-    const targetReps = 50;
-    let squatDepth = 0; // 0 = standing, 1 = bottom of squat
-    let goingDown = false;
+    const targetReps = 60;
+    let pullPhase = 0; // 0 = standing holding bar, 1 = pulling off floor!
     let barWobble = 0;
-    let kneeShake = 0;
+    let backShake = 0;
     let repCooldown = 0;
     let gymTime = 0;
     let ambulanceTimer = 0;
 
-    const btnSquat = { x: W / 2 - 140, y: 432, w: 280, h: 62 };
+    const btnLift = { x: W / 2 - 150, y: 432, w: 300, h: 62 };
 
     // --- STAGE 2: HOSPITAL ESCAPE WITH OMAR ---
     const player = {
@@ -73,31 +72,31 @@ window.KHA.Level5Hospital = (() => {
       return Math.hypot(cx - nx, cy - ny) < r;
     }
 
-    function doSquatRep() {
+    function doDeadliftRep() {
       if (reps >= targetReps) return;
       reps++;
       score += 20;
-      squatDepth = 1;
-      barWobble = (Math.random() - 0.5) * 0.25;
-      kneeShake = Math.min(10, reps / 5);
+      pullPhase = 1;
+      barWobble = (Math.random() - 0.5) * 0.22;
+      backShake = Math.min(11, reps / 5.5);
       engine.sfx.jump();
-      engine.spawnParticles(W / 2, 310, reps > 35 ? '#f87171' : '#38bdf8', 5, 110);
+      engine.spawnParticles(W / 2, 375, reps > 42 ? '#f87171' : '#38bdf8', 5, 110);
 
-      if (reps === 10) engine.spawnPopup(W / 2, 165, 'LIGHTWEIGHT! (45 LBS) 💪', '#4ade80');
-      else if (reps === 20) engine.spawnPopup(W / 2, 165, 'STILL ZERO PLATES ON THE BAR 😂', '#fbbf24');
-      else if (reps === 30) engine.spawnPopup(W / 2, 165, 'KNEES TREMBLING AT 45 LBS! 💦', '#fb923c');
-      else if (reps === 40) {
+      if (reps === 10) engine.spawnPopup(W / 2, 165, 'LIGHTWEIGHT! (45 LB DEADLIFT) 💪', '#4ade80');
+      else if (reps === 25) engine.spawnPopup(W / 2, 165, 'STILL ZERO PLATES ON THE BAR 😂', '#fbbf24');
+      else if (reps === 40) engine.spawnPopup(W / 2, 165, 'LOWER BACK CREAKING AT 45 LBS! 💦', '#fb923c');
+      else if (reps === 50) {
         engine.addShake(6);
-        engine.spawnPopup(W / 2, 165, 'FORM CHECK: CRITICAL!! ⚠️', '#f87171');
-      } else if (reps === 48) {
+        engine.spawnPopup(W / 2, 165, 'SPINE FORM CHECK: CRITICAL!! ⚠️', '#f87171');
+      } else if (reps === 58) {
         engine.addShake(8);
         engine.spawnPopup(W / 2, 165, '2 MORE REPS! CALL 911 ON STANDBY!', '#ef4444');
       } else if (reps >= targetReps) {
-        score += 300;
+        score += 360;
         engine.sfx.win();
         engine.addShake(14);
         engine.spawnParticles(W / 2, 260, '#fde047', 26, 230);
-        engine.spawnPopup(W / 2, 155, '50/50 DONE!! ...WAIT MY BACK!! 💥🚑', '#ef4444');
+        engine.spawnPopup(W / 2, 155, '60/60 DONE!! ...MY LOWER BACK SNAPPED!! 💥🚑', '#ef4444');
         phase = 'AMBULANCE';
         ambulanceTimer = 2.5;
       }
@@ -106,7 +105,7 @@ window.KHA.Level5Hospital = (() => {
     function updateSquat(dt) {
       gymTime += dt;
       if (repCooldown > 0) repCooldown -= dt;
-      squatDepth = Math.max(0, squatDepth - dt * 5.2);
+      pullPhase = Math.max(0, pullPhase - dt * 5.4);
       barWobble *= 0.88;
 
       const pressed =
@@ -116,16 +115,15 @@ window.KHA.Level5Hospital = (() => {
         engine.wasPressed('KeyS') ||
         engine.wasPressed('KeyW');
 
-      const clickedSquat = engine.mouse.clicked && (
-        (engine.mouse.x >= btnSquat.x && engine.mouse.x <= btnSquat.x + btnSquat.w &&
-         engine.mouse.y >= btnSquat.y && engine.mouse.y <= btnSquat.y + btnSquat.h) ||
+      const clickedLift = engine.mouse.clicked && (
+        (engine.mouse.x >= btnLift.x && engine.mouse.x <= btnLift.x + btnLift.w &&
+         engine.mouse.y >= btnLift.y && engine.mouse.y <= btnLift.y + btnLift.h) ||
         engine.mouse.y > 120
       );
 
-      if ((pressed || clickedSquat) && repCooldown <= 0) {
-        doSquatRep();
-        // Perk: Gym Chalk lets you pump even faster!
-        repCooldown = perks.l5GymChalk ? 0.04 : 0.07;
+      if ((pressed || clickedLift) && repCooldown <= 0) {
+        doDeadliftRep();
+        repCooldown = perks.l5GymChalk ? 0.035 : 0.06;
       }
     }
 
@@ -277,7 +275,7 @@ window.KHA.Level5Hospital = (() => {
           n.vy = -(player.y - n.y) / d * 220;
           n.stun = 0.5;
           if (player.hp <= 0) {
-            engine.failLevel('The Devil Nurses strapped Kha to Bed 101 forever after his 45-lb empty bar injury!');
+            engine.failLevel('The Devil Nurses strapped Kha to Bed 101 forever after his 60 empty-bar deadlifts!');
             return;
           }
         }
@@ -321,7 +319,7 @@ window.KHA.Level5Hospital = (() => {
       ) {
         engine.completeLevel(
           score + player.hp * 150 + 350,
-          'Kha hit 50 reps on the empty 45-lb bar, blew out his knees, rejected the Devil Nurses, and escaped the hospital with Omar & the boys!'
+          'Kha pulled 60 deadlifts on the empty 45-lb bar, blew out his back, rejected the Devil Nurses, and escaped the hospital with Omar & the boys!'
         );
       }
     }
@@ -360,7 +358,7 @@ window.KHA.Level5Hospital = (() => {
       ctx.fillText('UNTOUCHED', 183, 248);
       ctx.fillText('45lb PLATES', 183, 236);
 
-      // Squat Rack Uprights
+      // Deadlift Platform
       ctx.fillStyle = '#52525b';
       ctx.fillRect(355, 115, 16, 255);
       ctx.fillRect(589, 115, 16, 255);
@@ -368,35 +366,36 @@ window.KHA.Level5Hospital = (() => {
       ctx.fillRect(355, 110, 250, 12);
       ctx.fillStyle = '#fff';
       ctx.font = '900 13px sans-serif';
-      ctx.fillText('EMPTY BARBELL CHALLENGE • 45 LBS TOTAL', W / 2, 100);
+      ctx.fillText('EMPTY-BAR DEADLIFT PLATFORM • 45 LBS TOTAL', W / 2, 100);
 
       // Giant Rep Counter on the Mirror
       ctx.save();
       ctx.textAlign = 'center';
       ctx.font = '900 66px sans-serif';
-      ctx.fillStyle = reps >= 40 ? '#f87171' : 'rgba(254, 240, 138, 0.92)';
+      ctx.fillStyle = reps >= 48 ? '#f87171' : 'rgba(254, 240, 138, 0.92)';
       ctx.fillText(`${reps} / ${targetReps}`, W / 2, 188);
       ctx.font = 'bold 13px sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('WEIGHT LOADED: 0 LBS (LITERALLY JUST THE BAR)', W / 2, 212);
+      ctx.fillText('60 DEADLIFTS • WEIGHT LOADED: 0 LBS (LITERALLY JUST THE BAR)', W / 2, 212);
       ctx.restore();
 
-      // Kha squatting with ONLY the empty chrome bar!
-      const dropY = squatDepth * 38;
-      const jitterX = (Math.random() - 0.5) * kneeShake * (squatDepth > 0.2 ? 1.5 : 0.4);
+      // Kha deadlifting ONLY the empty chrome bar from the floor to waist lockout!
+      const isLockout = pullPhase > 0.35;
+      const jitterX = (Math.random() - 0.5) * backShake * (isLockout ? 1.5 : 0.4);
       const kx = W / 2 + jitterX;
-      const ky = 390 + dropY * 0.4;
+      const ky = 398;
 
       window.KHA.Assets.drawKha(ctx, kx, ky, {
         outfit: 'arlington',
         face: 'buzz',
         scale: 1.55,
-        ducking: squatDepth > 0.35
+        ducking: !isLockout
       });
 
-      // Naked Chrome Olympic Barbell (NO PLATES AT ALL!)
+      // Naked Chrome Olympic Barbell pulled from floor up to waist lockout (NO PLATES AT ALL!)
+      const barY = isLockout ? ky - 30 : ky - 4;
       ctx.save();
-      ctx.translate(kx, ky - 82 + dropY * 0.3);
+      ctx.translate(kx, barY);
       ctx.rotate(barWobble);
       // Bar shaft
       ctx.fillStyle = '#cbd5e1';
@@ -417,19 +416,19 @@ window.KHA.Level5Hospital = (() => {
       ctx.fillText('EMPTY', 146, -13);
       ctx.restore();
 
-      // Big Tap/Click SQUAT Button
+      // Big Tap/Click DEADLIFT Button
       ctx.save();
-      ctx.fillStyle = squatDepth > 0.4 ? '#ea580c' : '#f59e0b';
+      ctx.fillStyle = isLockout ? '#ea580c' : '#f59e0b';
       ctx.strokeStyle = '#fff';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(btnSquat.x, btnSquat.y, btnSquat.w, btnSquat.h, 14);
+      ctx.roundRect(btnLift.x, btnLift.y, btnLift.w, btnLift.h, 14);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#111';
-      ctx.font = '900 22px sans-serif';
+      ctx.font = '900 20px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('🏋️ MASH [SPACE] / TAP!', W / 2, btnSquat.y + 39);
+      ctx.fillText('🏋️ MASH [SPACE / A] DEADLIFT!', W / 2, btnLift.y + 38);
       ctx.restore();
 
       // Ambulance Siren Flash Overlay if phase === AMBULANCE!
@@ -439,7 +438,7 @@ window.KHA.Level5Hospital = (() => {
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
         ctx.beginPath();
-        ctx.roundRect(W / 2 - 280, H / 2 - 70, 560, 140, 18);
+        ctx.roundRect(W / 2 - 290, H / 2 - 70, 580, 140, 18);
         ctx.fill();
         ctx.textAlign = 'center';
         ctx.fillStyle = '#f87171';
@@ -447,10 +446,10 @@ window.KHA.Level5Hospital = (() => {
         ctx.fillText('🚑 WEE-WOO! HOSPITAL BOUND!', W / 2, H / 2 - 14);
         ctx.fillStyle = '#e2e8f0';
         ctx.font = 'bold 16px sans-serif';
-        ctx.fillText('50 empty-bar squats destroyed Kha’s knees. Entering ER...', W / 2, H / 2 + 26);
+        ctx.fillText('60 empty-bar deadlifts folded Kha’s back. Entering ER...', W / 2, H / 2 + 26);
       }
 
-      engine.drawHudBar(20, 16, 300, 24, reps / targetReps, '#f59e0b', `STAGE 1/2 • EMPTY BAR SQUATS: ${reps}/${targetReps}`);
+      engine.drawHudBar(20, 16, 330, 24, reps / targetReps, '#f59e0b', `STAGE 1/2 • EMPTY BAR DEADLIFTS: ${reps}/${targetReps}`);
     }
 
     function drawDevilNurse(ctx, n) {
