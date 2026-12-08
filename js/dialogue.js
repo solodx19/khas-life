@@ -18,6 +18,8 @@ window.KHA.Dialogue = (() => {
     1: {
       tag: 'CHAPTER 1 • VIETNAM',
       title: 'The Saigon Departure',
+      narrativeHeadline: 'CHAPTER 01 — SAIGON, VIETNAM',
+      narrativeBody: 'KHA’S LEGENDARY JOURNEY BEGINS ON THE CHAOTIC STREETS OF VIETNAM. DODGE HONKING MOTORBIKES, GRAB STEAMING PHỞ, AND REACH THE AIRPORT BEFORE YOUR FLIGHT TO AMERICA LEAVES WITHOUT YOU!',
       portrait: 'assets/kha-peace.jpg',
       portraitClass: '',
       text: 'Before Mongolia, before the corporate grind, Kha starts on the chaotic streets of Vietnam. Motorbikes everywhere, sizzling phở carts, and one mission: make it to Tan Son Nhat Airport with your US Visa intact.',
@@ -56,6 +58,8 @@ window.KHA.Dialogue = (() => {
     2: {
       tag: 'CHAPTER 2 • ARLINGTON, VA',
       title: 'Arlington Apt: Halal Vote Slave Labor',
+      narrativeHeadline: 'CHAPTER 02 — ARLINGTON APARTMENT (2:00 AM)',
+      narrativeBody: 'KHA MADE IT TO AMERICA — STRAIGHT INTO A CRAMPED ARLINGTON APARTMENT! HIS BOSSES BASEER & YAHYA ARE CRACKING WHIPS BEHIND HIS CHAIR FOR HALALVOTE SLAVE LABOR. VERIFY THE SPOTS, REPLY TO SLACK, AND CHUG COFFEE TO SURVIVE!',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
       text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. Baseer and Yahya are literally cracking whips behind your chair to grind HalalVote entries at 2 AM while blowing up your Slack!',
@@ -94,6 +98,8 @@ window.KHA.Dialogue = (() => {
     3: {
       tag: 'CHAPTER 3 • AMAZON HQ',
       title: 'The Forbidden Piss Break',
+      narrativeHeadline: 'CHAPTER 03 — AMAZON CORPORATE HQ',
+      narrativeBody: 'KHA ESCAPED BASEER & YAHYA AND LANDED A JOB AT AMAZON! ONE PROBLEM: EVERY MANAGER WANTS A "QUICK SYNC" AND KHA’S BLADDER IS AT CRITICAL CAPACITY. SNEAK PAST EMPLOYEES TO TAKE PISS BREAKS AND GET BACK TO YOUR DESK UNSEEN!',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
       text: 'Kha leveled up to the Amazon office. Free bananas, "Day 1" posters, and managers waiting to ambush you with "Got a quick sec?" Your bladder is critically full — sneak to the restroom and back to your desk unseen!',
@@ -132,6 +138,8 @@ window.KHA.Dialogue = (() => {
     4: {
       tag: 'CHAPTER 4 • BALI, INDONESIA',
       title: '2 Mans, Monkeys & Jungle ATVs (CO-OP!)',
+      narrativeHeadline: 'CHAPTER 04 — BALI, INDONESIA',
+      narrativeBody: 'KHA QUIT THE CUBICLE AND FLEW TO BALI WITH HIS WINGMAN! LOCK IN THE 2-MANS AT THE ROOFTOP BAR, FIGHT THIEVING MONKEYS, DEFEAT THE BIG MUSCULAR BOSS GARGANTUAN, AND RIP ATVS THROUGH THE JUNGLE!',
       portrait: 'assets/kha-bali.jpg',
       portraitClass: 'bali-crop',
       text: 'Quit the cubicle, hopped a flight to Bali! Team up with your wingman for a legendary 2-Mans warmup, fight thieving monkeys, take down the towering muscular boss GARGANTUAN, and rip ATVs through the jungle!',
@@ -162,6 +170,8 @@ window.KHA.Dialogue = (() => {
     5: {
       tag: 'CHAPTER 5 • THE GYM → ER HOSPITAL',
       title: '60 Empty-Bar Deadlifts & Devil Nurse Escape',
+      narrativeHeadline: 'CHAPTER 05 — THE GYM → ER HOSPITAL',
+      narrativeBody: 'BACK FROM BALI, KHA HITS THE GYM TO PULL 60 DEADLIFTS USING JUST THE EMPTY 45-LB BAR! EVEN AFTER FINISHING ALL 60 REPS, HE ENDS UP IN THE ER — REJECT THE DEVIL NURSES TRYING TO KEEP HIM FOREVER AND ESCAPE WITH OMAR!',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
       text: 'Fresh back from Bali, Kha hits the gym to pull 60 DEADLIFTS of JUST THE EMPTY 45-LB BAR. Even after finishing all 60 reps, his lower back folds and he wakes up in the ER — where Devil Nurses want to keep him forever! Reject them and link up with Omar & the boys to break out!',
@@ -200,6 +210,8 @@ window.KHA.Dialogue = (() => {
     6: {
       tag: 'CHAPTER 6 • MONGOLIA (FINALE)',
       title: 'The Promised Steppe',
+      narrativeHeadline: 'FINAL CHAPTER — MONGOLIA',
+      narrativeBody: 'AFTER VIETNAM TRAFFIC, BASEER & YAHYA’S WHIPS, AMAZON PISS BREAKS, GARGANTUAN IN BALI, AND ESCAPING DEVIL NURSES WITH OMAR... KHA FINALLY MAKES IT TO MONGOLIA! RIDE THE OPEN STEPPE, HERD THE YAKS, AND REACH THE GRAND GER!',
       portrait: 'assets/kha-peace.jpg',
       portraitClass: '',
       text: 'After Vietnam traffic, Baseer & Yahya’s HalalVote whips, Amazon stealth piss breaks, beating Gargantuan in Bali, and escaping Devil Nurses with Omar after 60 empty-bar deadlifts... Kha finally makes it to Mongolia.',

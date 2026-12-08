@@ -112,6 +112,39 @@ window.KHA.Engine = (() => {
     overlay.innerHTML = '';
   }
 
+  function showNarrative(levelNum) {
+    state.mode = 'NARRATIVE';
+    state.levelNum = levelNum;
+    updatePills();
+    window.KHA.Audio.stopBgm();
+
+    const ch = window.KHA.Dialogue.chapters[levelNum];
+    statusHint.textContent = `STORY INTERMISSION — CHAPTER 0${levelNum}`;
+
+    overlay.classList.remove('hidden');
+    overlay.scrollTop = 0;
+    overlay.innerHTML = `
+      <div class="card narrative-card">
+        <div class="card-scroll-body">
+          <div class="narrative-top">
+            <img class="narrative-portrait ${ch.portraitClass}" src="${ch.portrait}" alt="Kha" />
+            <h2 class="narrative-headline">${ch.narrativeHeadline || ch.tag}</h2>
+          </div>
+          <p class="narrative-body">${ch.narrativeBody || ch.text}</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="cta-btn" id="btn-narrative-continue">▶ CONTINUE TO STAGE 0${levelNum}</button>
+        </div>
+      </div>
+    `;
+
+    const contBtn = document.getElementById('btn-narrative-continue');
+    contBtn.onclick = () => {
+      window.KHA.Audio.sfx.click();
+      showCutscene(levelNum);
+    };
+  }
+
   function showCutscene(levelNum) {
     state.mode = 'CUTSCENE';
     state.levelNum = levelNum;
@@ -240,7 +273,7 @@ window.KHA.Engine = (() => {
       </div>
     `;
     document.getElementById('btn-replay').onclick = () => startLevel(state.levelNum);
-    document.getElementById('btn-next').onclick = () => showCutscene(nextNum);
+    document.getElementById('btn-next').onclick = () => showNarrative(nextNum);
   }
 
   function failLevel(reasonText) {
@@ -407,7 +440,7 @@ window.KHA.Engine = (() => {
     state.completedLevels.clear();
     state.perks = defaultPerks();
     updateTimerDisplay();
-    showCutscene(1);
+    showNarrative(1);
   }
 
   function showTitle() {
@@ -610,6 +643,13 @@ window.KHA.Engine = (() => {
 
     if (state.mode === 'TITLE') {
       drawTitleScreen(dt);
+    } else if (state.mode === 'NARRATIVE') {
+      if (activeLevel) activeLevel.draw(ctx);
+      else drawTitleScreen(dt);
+      if (justPressed['Space'] || justPressed['Enter']) {
+        window.KHA.Audio.sfx.click();
+        showCutscene(state.levelNum);
+      }
     } else if (state.mode === 'PLAYING' && activeLevel) {
       state.runSeconds += dt;
       updateTimerDisplay();
@@ -910,7 +950,7 @@ window.KHA.Engine = (() => {
     document.querySelectorAll('.pill').forEach((btn) => {
       btn.onclick = () => {
         const lvl = Number(btn.dataset.level);
-        showCutscene(lvl);
+        showNarrative(lvl);
       };
     });
 
