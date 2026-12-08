@@ -317,7 +317,7 @@ window.KHA.Engine = (() => {
             <div>
               <div class="chapter-tag" style="color:#5eead4;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
               <h2>${rank}</h2>
-              <p>${summaryText} Vietnam → Baseer & Yahya → Amazon → Bali (Gargantuan KO) → 60 Empty-Bar Deadlifts & ER Escape with Omar → Mongolia complete!</p>
+              <p>${summaryText} Vietnam → B & Y → Amazon → Bali (Gargantuan KO) → 60 Empty-Bar Deadlifts & ER Escape with Omar → Mongolia complete!</p>
             </div>
           </div>
           <div class="stat-grid">

@@ -59,10 +59,10 @@ window.KHA.Dialogue = (() => {
       tag: 'CHAPTER 2 • ARLINGTON, VA',
       title: 'Arlington Apt: Halal Vote Slave Labor',
       narrativeHeadline: 'CHAPTER 02 — ARLINGTON APARTMENT (2:00 AM)',
-      narrativeBody: 'KHA MADE IT TO AMERICA — STRAIGHT INTO A CRAMPED ARLINGTON APARTMENT! HIS BOSSES BASEER & YAHYA ARE CRACKING WHIPS BEHIND HIS CHAIR FOR HALALVOTE SLAVE LABOR. VERIFY THE SPOTS, REPLY TO SLACK, AND CHUG COFFEE TO SURVIVE!',
+      narrativeBody: 'KHA MADE IT TO AMERICA — STRAIGHT INTO A CRAMPED ARLINGTON APARTMENT! HIS BOSSES B & Y ARE CRACKING WHIPS BEHIND HIS CHAIR FOR HALALVOTE SLAVE LABOR. VERIFY THE SPOTS, REPLY TO SLACK, AND CHUG COFFEE TO SURVIVE!',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
-      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. Baseer and Yahya are literally cracking whips behind your chair to grind HalalVote entries at 2 AM while blowing up your Slack!',
+      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. B & Y are literally cracking whips behind your chair to grind HalalVote entries at 2 AM while blowing up your Slack!',
       pool: [
         {
           title: 'Quad-Shot Iced Coffee',
@@ -99,7 +99,7 @@ window.KHA.Dialogue = (() => {
       tag: 'CHAPTER 3 • AMAZON HQ',
       title: 'The Forbidden Piss Break',
       narrativeHeadline: 'CHAPTER 03 — AMAZON CORPORATE HQ',
-      narrativeBody: 'KHA ESCAPED BASEER & YAHYA AND LANDED A JOB AT AMAZON! ONE PROBLEM: EVERY MANAGER WANTS A "QUICK SYNC" AND KHA’S BLADDER IS AT CRITICAL CAPACITY. SNEAK PAST EMPLOYEES TO TAKE PISS BREAKS AND GET BACK TO YOUR DESK UNSEEN!',
+      narrativeBody: 'KHA ESCAPED B & Y AND LANDED A JOB AT AMAZON! ONE PROBLEM: EVERY MANAGER WANTS A "QUICK SYNC" AND KHA’S BLADDER IS AT CRITICAL CAPACITY. SNEAK PAST EMPLOYEES TO TAKE PISS BREAKS AND GET BACK TO YOUR DESK UNSEEN!',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
       text: 'Kha leveled up to the Amazon office. Free bananas, "Day 1" posters, and managers waiting to ambush you with "Got a quick sec?" Your bladder is critically full — sneak to the restroom and back to your desk unseen!',
@@ -211,10 +211,10 @@ window.KHA.Dialogue = (() => {
       tag: 'CHAPTER 6 • MONGOLIA (FINALE)',
       title: 'The Promised Steppe',
       narrativeHeadline: 'FINAL CHAPTER — MONGOLIA',
-      narrativeBody: 'AFTER VIETNAM TRAFFIC, BASEER & YAHYA’S WHIPS, AMAZON PISS BREAKS, GARGANTUAN IN BALI, AND ESCAPING DEVIL NURSES WITH OMAR... KHA FINALLY MAKES IT TO MONGOLIA! RIDE THE OPEN STEPPE, HERD THE YAKS, AND REACH THE GRAND GER!',
+      narrativeBody: 'AFTER VIETNAM TRAFFIC, B & Y’S WHIPS, AMAZON PISS BREAKS, GARGANTUAN IN BALI, AND ESCAPING DEVIL NURSES WITH OMAR... KHA FINALLY MAKES IT TO MONGOLIA! RIDE THE OPEN STEPPE, HERD THE YAKS, AND REACH THE GRAND GER!',
       portrait: 'assets/kha-peace.jpg',
       portraitClass: '',
-      text: 'After Vietnam traffic, Baseer & Yahya’s HalalVote whips, Amazon stealth piss breaks, beating Gargantuan in Bali, and escaping Devil Nurses with Omar after 60 empty-bar deadlifts... Kha finally makes it to Mongolia.',
+      text: 'After Vietnam traffic, B & Y’s HalalVote whips, Amazon stealth piss breaks, beating Gargantuan in Bali, and escaping Devil Nurses with Omar after 60 empty-bar deadlifts... Kha finally makes it to Mongolia.',
       pool: [
         {
           title: 'Ride the Thunder Stallion',

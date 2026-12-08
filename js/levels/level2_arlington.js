@@ -22,20 +22,20 @@ window.KHA.Level2 = (() => {
   ];
 
   const BOSS_PINGS = [
-    'BASEER: KHA U UP?? PUSH 100 MORE HALALVOTE!!',
-    'YAHYA: WHY IS YOUR SLACK DOT YELLOW KHA?!',
-    'BASEER: THIS IS "UNPAID EQUITY EXPERIENCE" 💀',
-    'YAHYA: STOP SLACKING AND VERIFY SHAWARMA!!',
-    'BASEER: NO SLEEP TIL ARLINGTON IS 100% HALAL!'
+    'B: KHA U UP?? PUSH 100 MORE HALALVOTE!!',
+    'Y: WHY IS YOUR SLACK DOT YELLOW KHA?!',
+    'B: THIS IS "UNPAID EQUITY EXPERIENCE" 💀',
+    'Y: STOP SLACKING AND VERIFY SHAWARMA!!',
+    'B: NO SLEEP TIL ARLINGTON IS 100% HALAL!'
   ];
 
   const WHIP_COMMENTS = [
-    { who: 'BASEER', text: 'FASTER KHA! HALALVOTE NEEDS 500 MORE!' },
-    { who: 'YAHYA', text: 'WHY ARE YOU BLINKING?! KEEP CLICKING!' },
-    { who: 'BASEER', text: 'NO BREAKS! WE LAUNCH AT 3 AM!' },
-    { who: 'YAHYA', text: 'ARLINGTON RENT DUE — WORK HARDER! 💀' },
-    { who: 'BASEER', text: 'IS THAT CHICKEN ZABIHA OR NOT?!' },
-    { who: 'YAHYA', text: 'SLAVE LABOR BUILDS CHARACTER KHA!' }
+    { who: 'B', text: 'FASTER KHA! HALALVOTE NEEDS 500 MORE!' },
+    { who: 'Y', text: 'WHY ARE YOU BLINKING?! KEEP CLICKING!' },
+    { who: 'B', text: 'NO BREAKS! WE LAUNCH AT 3 AM!' },
+    { who: 'Y', text: 'ARLINGTON RENT DUE — WORK HARDER! 💀' },
+    { who: 'B', text: 'IS THAT CHICKEN ZABIHA OR NOT?!' },
+    { who: 'Y', text: 'SLAVE LABOR BUILDS CHARACTER KHA!' }
   ];
 
   function create(engine, perks) {
@@ -65,7 +65,7 @@ window.KHA.Level2 = (() => {
     let slackMax = perks.l2SlackMercy ? 8.5 : 5.5;
     let nextSlackIn = 5.5;
 
-    // Baseer & Yahya live whipping + roasting state!
+    // B & Y live whipping + roasting state!
     let whipTimer = 2.4;
     let activeWhip = { who: null, anim: 0, text: '', textTimer: 0 };
 
@@ -114,7 +114,7 @@ window.KHA.Level2 = (() => {
       if (approvedCount >= quota) {
         engine.completeLevel(
           score + Math.floor(timeLeft * 12),
-          `Kha survived Baseer & Yahya's HalalVote whipping session with ${approvedCount} verified entries and escaped to an Amazon job offer!`
+          `Kha survived B & Y's HalalVote whipping session with ${approvedCount} verified entries and escaped to an Amazon job offer!`
         );
         return;
       }
@@ -156,7 +156,7 @@ window.KHA.Level2 = (() => {
       if (cardAnim > 0) cardAnim = Math.max(0, cardAnim - dt * 5);
       if (flashTimer > 0) flashTimer -= dt;
 
-      // Baseer & Yahya whipping + roasting cycle!
+      // B & Y whipping + roasting cycle!
       if (activeWhip.anim > 0) activeWhip.anim = Math.max(0, activeWhip.anim - dt * 3.4);
       if (activeWhip.textTimer > 0) activeWhip.textTimer -= dt;
       whipTimer -= dt;
@@ -367,7 +367,7 @@ window.KHA.Level2 = (() => {
       }
       ctx.restore();
 
-      // Baseer & Yahya hovering behind Kha with whips & roasting him!
+      // B & Y hovering behind Kha with whips & roasting him!
       function drawBoss(x, y, name, shirtColor, isWhipping) {
         ctx.save();
         ctx.translate(x, y);
@@ -439,10 +439,10 @@ window.KHA.Level2 = (() => {
         ctx.restore();
       }
 
-      drawBoss(718, 492, 'BASEER', '#1e3a8a', activeWhip.who === 'BASEER' && activeWhip.anim > 0.2);
-      drawBoss(894, 496, 'YAHYA', '#7f1d1d', activeWhip.who === 'YAHYA' && activeWhip.anim > 0.2);
+      drawBoss(718, 492, 'B', '#1e3a8a', activeWhip.who === 'B' && activeWhip.anim > 0.2);
+      drawBoss(894, 496, 'Y', '#7f1d1d', activeWhip.who === 'Y' && activeWhip.anim > 0.2);
 
-      // Buzzcut Helly Hansen Kha trapped between Baseer & Yahya grinding HalalVote!
+      // Buzzcut Helly Hansen Kha trapped between B & Y grinding HalalVote!
       window.KHA.Assets.drawKha(ctx, 804, 515 - khaBounce * 10, {
         outfit: 'arlington',
         face: 'buzz',
@@ -451,9 +451,9 @@ window.KHA.Level2 = (() => {
         walkPhase: Date.now() / 110
       });
 
-      // Comic Speech Bubble from Baseer or Yahya roasting Kha!
+      // Comic Speech Bubble from B or Y roasting Kha!
       if (activeWhip.textTimer > 0 && activeWhip.text) {
-        const bx = activeWhip.who === 'BASEER' ? 755 : 805;
+        const bx = activeWhip.who === 'B' ? 755 : 805;
         ctx.save();
         ctx.fillStyle = '#fef9c3';
         ctx.strokeStyle = '#111827';
