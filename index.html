@@ -6,12 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0f111a" />
+  <meta name="theme-color" content="#c9c7bf" />
   <title>Kha's Life: Road to Mongolia</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app">
+  <div id="app" class="gameboy-shell">
+    <!-- Top Header / Chapter Bar -->
     <header class="topbar">
       <div class="topbar-row-1">
         <div class="brand">
@@ -22,7 +23,7 @@
           <button id="btn-story" class="btn btn-primary" title="Start Full Story">▶ Play</button>
           <button id="btn-leaderboard" class="btn btn-gold" title="View Friends Leaderboard">🏆</button>
           <span id="run-timer" class="timer-pill" title="Speedrun Timer">⏱ 00:00</span>
-          <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Touch Controls">📱</button>
+          <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Game Boy Pad">🎮</button>
           <button id="btn-mute" class="btn btn-ghost" title="Toggle Sound">🔊</button>
         </div>
       </div>
@@ -30,39 +31,87 @@
         <button class="pill" data-level="1">1. Vietnam</button>
         <button class="pill" data-level="2">2. Arlington</button>
         <button class="pill" data-level="3">3. Amazon</button>
-        <button class="pill" data-level="4">4. Bali Co-Op</button>
-        <button class="pill" data-level="5">5. 50 Squats & ER</button>
+        <button class="pill" data-level="4">4. Bali</button>
+        <button class="pill" data-level="5">5. 50 Squats ER</button>
         <button class="pill" data-level="6">6. Mongolia</button>
       </nav>
     </header>
 
     <main class="stage-wrap">
-      <div class="canvas-shell">
-        <canvas id="gameCanvas" width="960" height="540"></canvas>
-        <div id="overlay" class="overlay hidden"></div>
-      </div>
-
-      <!-- Mobile Multi-Touch Controller (Virtual Joystick + Context-Aware Action Buttons) -->
-      <div id="touch-pad" class="touch-pad hidden" aria-label="Touch Gamepad">
-        <div class="joy-zone">
-          <div id="joystick-base" class="joystick-base">
-            <div class="joy-arrows">
-              <span class="ja-u">▲</span>
-              <span class="ja-d">▼</span>
-              <span class="ja-l">◀</span>
-              <span class="ja-r">▶</span>
-            </div>
-            <div id="joystick-knob" class="joystick-knob"></div>
+      <!-- Classic Game Boy Screen Bezel -->
+      <div class="gb-screen-bezel">
+        <div class="gb-bezel-top">
+          <span class="gb-stripe"></span>
+          <span class="gb-bezel-txt">DOT MATRIX WITH STEREO SOUND</span>
+          <span class="gb-stripe"></span>
+        </div>
+        <div class="gb-screen-row">
+          <div class="gb-battery">
+            <span class="gb-led"></span>
+            <span class="gb-bat-txt">BATTERY</span>
           </div>
-          <div class="joy-hint" id="joy-hint">DRAG TO MOVE</div>
-        </div>
-
-        <div class="action-pad" id="action-pad">
-          <button class="tbtn t-sec" id="tbtn-sec-1" data-key="ArrowDown">DUCK</button>
-          <button class="tbtn t-sec" id="tbtn-sec-2" data-key="KeyE">☕ COFFEE</button>
-          <button class="tbtn t-action" id="tbtn-primary" data-key="Space">ACTION</button>
+          <div class="canvas-shell">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+            <div id="overlay" class="overlay hidden"></div>
+          </div>
         </div>
       </div>
+
+      <!-- Embossed Classic Game Boy Logo Strip (visible on mobile / handheld mode) -->
+      <div class="gb-logo-bar">
+        <span class="gb-nintendo">KHA-TENDO</span>
+        <span class="gb-model">GAME BOY<span class="gb-tm">™</span></span>
+      </div>
+
+      <!-- Classic Game Boy Controls Face -->
+      <section id="touch-pad" class="gb-controls hidden" aria-label="Game Boy Controls">
+        <div class="gb-main-row">
+          <!-- Classic Black Cross D-Pad -->
+          <div class="gb-dpad-wrap">
+            <div id="gb-dpad" class="gb-dpad">
+              <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Up">▲</button>
+              <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Down">▼</button>
+              <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Left">◀</button>
+              <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Right">▶</button>
+              <div class="dpad-center"></div>
+            </div>
+            <div class="gb-sub-label" id="joy-hint">D-PAD MOVE</div>
+          </div>
+
+          <!-- Classic Tilted Magenta B & A Buttons -->
+          <div class="gb-ab-wrap">
+            <div class="gb-ab-pill">
+              <div class="gb-btn-col gb-col-b">
+                <button type="button" class="gb-round-btn" id="gb-btn-b" data-key="ArrowDown">B</button>
+                <span class="gb-btn-letter">B</span>
+                <span class="gb-btn-func" id="gb-label-b">DUCK</span>
+              </div>
+              <div class="gb-btn-col gb-col-a">
+                <button type="button" class="gb-round-btn" id="gb-btn-a" data-key="Space">A</button>
+                <span class="gb-btn-letter">A</span>
+                <span class="gb-btn-func" id="gb-label-a">JUMP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classic Angled SELECT / START Pill Buttons + Speaker Grille -->
+        <div class="gb-bottom-row">
+          <div class="gb-meta-btns">
+            <div class="gb-meta-col">
+              <button type="button" class="gb-pill-btn" id="gb-btn-select" aria-label="Select"></button>
+              <span class="gb-meta-label" id="gb-label-select">BOARD</span>
+            </div>
+            <div class="gb-meta-col">
+              <button type="button" class="gb-pill-btn" id="gb-btn-start" aria-label="Start"></button>
+              <span class="gb-meta-label" id="gb-label-start">STORY</span>
+            </div>
+          </div>
+          <div class="gb-speaker" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
 
       <footer class="controls-bar" id="controls-bar">
         <span><strong>Controls:</strong> <kbd>WASD</kbd>/<kbd>Arrows</kbd> Move &bull; <kbd>Space</kbd> Jump / Reject / Squat &bull; Level 4 P2: <kbd>Arrows</kbd> + <kbd>Enter</kbd></span>

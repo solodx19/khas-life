@@ -124,32 +124,36 @@ window.KHA.Engine = (() => {
     statusHint.textContent = ch.hint;
 
     overlay.classList.remove('hidden');
+    overlay.scrollTop = 0;
     overlay.innerHTML = `
       <div class="card">
-        <div class="card-header">
-          <img class="portrait ${ch.portraitClass}" src="${ch.portrait}" alt="Kha" />
-          <div>
-            <div class="chapter-tag">${ch.tag} <span class="perk-reroll-tag">🎲 Fresh Perks Rolled</span></div>
-            <h2>${ch.title}</h2>
-            <p>${ch.text}</p>
+        <div class="card-scroll-body">
+          <div class="card-header">
+            <img class="portrait ${ch.portraitClass}" src="${ch.portrait}" alt="Kha" />
+            <div>
+              <div class="chapter-tag">${ch.tag} <span class="perk-reroll-tag">🎲 Fresh Perks</span></div>
+              <h2>${ch.title}</h2>
+              <p>${ch.text}</p>
+            </div>
           </div>
+          <div class="choices" id="choice-list">
+            ${choices.map((c, idx) => `
+              <button type="button" class="choice-btn" data-idx="${idx}">
+                <div class="choice-title">${c.title}</div>
+                <div class="choice-desc">${c.desc}</div>
+                <div class="choice-perk">★ ${c.perk}</div>
+              </button>
+            `).join('')}
+          </div>
+          <div id="reaction-slot"></div>
         </div>
-        <div class="choices" id="choice-list">
-          ${choices.map((c, idx) => `
-            <button class="choice-btn" data-idx="${idx}">
-              <div class="choice-title">${c.title}</div>
-              <div class="choice-desc">${c.desc}</div>
-              <div class="choice-perk">★ ${c.perk}</div>
-            </button>
-          `).join('')}
-        </div>
-        <div id="reaction-slot"></div>
-        <div class="card-actions" id="cutscene-actions" style="display:none;">
-          <button class="cta-btn" id="btn-launch-level">START LEVEL ${levelNum} →</button>
+        <div class="card-actions" id="cutscene-actions">
+          <button type="button" class="cta-btn" id="btn-launch-level" disabled>PICK A PERK TO START</button>
         </div>
       </div>
     `;
 
+    const launchBtn = document.getElementById('btn-launch-level');
     overlay.querySelectorAll('.choice-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.KHA.Audio.sfx.click();
@@ -163,15 +167,15 @@ window.KHA.Engine = (() => {
           }
         });
         overlay.querySelectorAll('.choice-btn').forEach((b) => {
-          b.style.opacity = b === btn ? '1' : '0.45';
-          b.style.borderColor = b === btn ? '#f59e0b' : '#3c476b';
+          b.classList.toggle('selected', b === btn);
+          b.style.opacity = b === btn ? '1' : '0.52';
         });
         document.getElementById('reaction-slot').innerHTML = `
           <div class="reaction-box">${choice.reaction}</div>
         `;
-        const actions = document.getElementById('cutscene-actions');
-        actions.style.display = 'flex';
-        document.getElementById('btn-launch-level').onclick = () => {
+        launchBtn.disabled = false;
+        launchBtn.textContent = `▶ START LEVEL ${levelNum} →`;
+        launchBtn.onclick = () => {
           window.KHA.Audio.sfx.approve();
           startLevel(levelNum);
         };
@@ -271,32 +275,35 @@ window.KHA.Engine = (() => {
     const rank = window.KHA.Dialogue.getMongoliaTitle(state);
     const savedName = window.KHA.Leaderboard.getPlayerName();
     overlay.classList.remove('hidden');
+    overlay.scrollTop = 0;
     overlay.innerHTML = `
       <div class="card">
-        <div class="card-header">
-          <img class="portrait" src="assets/kha-peace.jpg" alt="Kha in Mongolia" />
-          <div>
-            <div class="chapter-tag" style="color:#5eead4;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
-            <h2>${rank}</h2>
-            <p>${summaryText} Vietnam → Arlington → Amazon → Bali → 50 Empty-Bar Squats & ER Escape with Omar → Mongolia complete!</p>
+        <div class="card-scroll-body">
+          <div class="card-header">
+            <img class="portrait" src="assets/kha-peace.jpg" alt="Kha in Mongolia" />
+            <div>
+              <div class="chapter-tag" style="color:#5eead4;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
+              <h2>${rank}</h2>
+              <p>${summaryText} Vietnam → Arlington → Amazon → Bali → 50 Empty-Bar Squats & ER Escape with Omar → Mongolia complete!</p>
+            </div>
           </div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-val">${state.totalScore}</div><div class="stat-lbl">Final Score</div></div>
+            <div class="stat-box"><div class="stat-val">${window.KHA.Leaderboard.formatTime(state.runSeconds)}</div><div class="stat-lbl">Speedrun</div></div>
+            <div class="stat-box"><div class="stat-val">${state.completedLevels.size}/${TOTAL_LEVELS}</div><div class="stat-lbl">Chapters</div></div>
+            <div class="stat-box"><div class="stat-val">50/50</div><div class="stat-lbl">45lb Bar 🚑</div></div>
+          </div>
+          <div class="name-row">
+            <input id="player-name-input" class="name-input" type="text" maxlength="18" placeholder="Enter your name for the Leaderboard..." value="${savedName.replace(/"/g, '&quot;')}" />
+            <button type="button" class="cta-btn" id="btn-save-score">🏆 Save</button>
+            <button type="button" class="cta-btn cta-secondary" id="btn-copy-score">📋 Copy</button>
+          </div>
+          <div id="share-feedback" style="margin-top:8px;font-size:12px;color:#5eead4;"></div>
         </div>
-        <div class="stat-grid">
-          <div class="stat-box"><div class="stat-val">${state.totalScore}</div><div class="stat-lbl">Final Score</div></div>
-          <div class="stat-box"><div class="stat-val">${window.KHA.Leaderboard.formatTime(state.runSeconds)}</div><div class="stat-lbl">Speedrun</div></div>
-          <div class="stat-box"><div class="stat-val">${state.completedLevels.size}/${TOTAL_LEVELS}</div><div class="stat-lbl">Chapters</div></div>
-          <div class="stat-box"><div class="stat-val">50/50</div><div class="stat-lbl">45lb Bar 🚑</div></div>
-        </div>
-        <div class="name-row">
-          <input id="player-name-input" class="name-input" type="text" maxlength="18" placeholder="Enter your name for the Leaderboard..." value="${savedName.replace(/"/g, '&quot;')}" />
-          <button class="cta-btn" id="btn-save-score">🏆 Save Score</button>
-          <button class="cta-btn cta-secondary" id="btn-copy-score">📋 Copy for Group Chat</button>
-        </div>
-        <div id="share-feedback" style="margin-top:8px;font-size:12px;color:#5eead4;"></div>
         <div class="card-actions">
-          <button class="cta-btn cta-secondary" id="btn-view-lb">🏆 View Board</button>
-          <button class="cta-btn cta-secondary" id="btn-title">Title Screen</button>
-          <button class="cta-btn" id="btn-play-again">Play Again (New Perks!) ↻</button>
+          <button type="button" class="cta-btn cta-secondary" id="btn-view-lb">🏆 Board</button>
+          <button type="button" class="cta-btn cta-secondary" id="btn-title">Title</button>
+          <button type="button" class="cta-btn" id="btn-play-again">Play Again ↻</button>
         </div>
       </div>
     `;
@@ -352,34 +359,37 @@ window.KHA.Engine = (() => {
     const isGlobal = window.KHA.Leaderboard.isGlobalEnabled();
 
     overlay.classList.remove('hidden');
+    overlay.scrollTop = 0;
     overlay.innerHTML = `
       <div class="card">
-        <div class="card-header">
-          <img class="portrait" src="assets/kha-peace.jpg" alt="Kha" style="width:74px;height:74px;" />
-          <div>
-            <div class="chapter-tag">HALL OF LEGENDS • ${isGlobal ? 'LIVE GLOBAL BOARD' : 'LOCAL + GROUP CHAT SHARE'}</div>
-            <h2>🏆 Friends Leaderboard</h2>
-            <p>Beat Mongolia with the highest score or fastest speedrun time — then copy your score card to flex in the group chat!</p>
+        <div class="card-scroll-body">
+          <div class="card-header">
+            <img class="portrait" src="assets/kha-peace.jpg" alt="Kha" style="width:64px;height:64px;" />
+            <div>
+              <div class="chapter-tag">HALL OF LEGENDS • ${isGlobal ? 'LIVE GLOBAL' : 'FRIENDS BOARD'}</div>
+              <h2>🏆 Leaderboard</h2>
+              <p>Finish Mongolia to post your score & speedrun time, then copy your score card for the group chat!</p>
+            </div>
           </div>
+          <table class="lb-table">
+            <thead>
+              <tr><th>#</th><th>Player</th><th>Score</th><th>Time</th><th>Title</th></tr>
+            </thead>
+            <tbody>
+              ${rows.slice(0, 8).map((r, i) => `
+                <tr>
+                  <td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+                  <td>${String(r.name || 'Bro').replace(/</g, '&lt;')}</td>
+                  <td><strong>${Number(r.score || 0).toLocaleString()}</strong></td>
+                  <td>${window.KHA.Leaderboard.formatTime(r.timeSec || 0)}</td>
+                  <td>${String(r.rank || 'NOMAD').replace(/</g, '&lt;')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
-        <table class="lb-table">
-          <thead>
-            <tr><th>#</th><th>Player</th><th>Score</th><th>Time</th><th>Title</th></tr>
-          </thead>
-          <tbody>
-            ${rows.slice(0, 8).map((r, i) => `
-              <tr>
-                <td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
-                <td>${String(r.name || 'Bro').replace(/</g, '&lt;')}</td>
-                <td><strong>${Number(r.score || 0).toLocaleString()}</strong></td>
-                <td>${window.KHA.Leaderboard.formatTime(r.timeSec || 0)}</td>
-                <td>${String(r.rank || 'NOMAD').replace(/</g, '&lt;')}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
         <div class="card-actions">
-          <button class="cta-btn" id="btn-close-lb">Close</button>
+          <button type="button" class="cta-btn" id="btn-close-lb">Close</button>
         </div>
       </div>
     `;
@@ -636,76 +646,39 @@ window.KHA.Engine = (() => {
   };
 
   function configureTouchButtonsForLevel(levelNum) {
-    const pBtn = document.getElementById('tbtn-primary');
-    const s1 = document.getElementById('tbtn-sec-1');
-    const s2 = document.getElementById('tbtn-sec-2');
+    const btnA = document.getElementById('gb-btn-a');
+    const btnB = document.getElementById('gb-btn-b');
+    const lblA = document.getElementById('gb-label-a');
+    const lblB = document.getElementById('gb-label-b');
+    const lblSel = document.getElementById('gb-label-select');
     const joyHint = document.getElementById('joy-hint');
-    if (!pBtn || !s1 || !s2) return;
+    if (!btnA || !btnB) return;
 
     const presets = {
-      1: {
-        p: { label: '⬆️ JUMP (x2)', key: 'Space' },
-        s1: { label: '⬇️ DUCK', key: 'ArrowDown', show: true, bg: '' },
-        s2: { label: '', key: 'KeyE', show: false, bg: '' },
-        joy: 'MOVE LEFT / RIGHT'
-      },
-      2: {
-        p: { label: '💬 BOSS / ☕ COFFEE', key: 'Space' },
-        s1: { label: '✕ REJECT', key: 'ArrowLeft', show: true, bg: '#b91c1c' },
-        s2: { label: '✓ HALAL', key: 'ArrowRight', show: true, bg: '#15803d' },
-        joy: 'OR TAP ON SCREEN'
-      },
-      3: {
-        p: { label: '🚻 PEE (HOLD)', key: 'Space' },
-        s1: { label: '🤫 SNEAK', key: 'ShiftLeft', show: true, bg: '#0f766e' },
-        s2: { label: '', key: 'KeyE', show: false, bg: '' },
-        joy: 'SNEAK 360°'
-      },
-      4: {
-        p: { label: '👊 HIT / 🏍️ JUMP', key: 'Space' },
-        s1: { label: '🤝 DAP / P2', key: 'Enter', show: true, bg: '#0369a1' },
-        s2: { label: '', key: 'KeyE', show: false, bg: '' },
-        joy: 'MOVE / STEER ATV'
-      },
-      5: {
-        p: { label: '🏋️ SQUAT / ✋ REJECT', key: 'Space' },
-        s1: { label: '', key: 'ArrowDown', show: false, bg: '' },
-        s2: { label: '', key: 'KeyE', show: false, bg: '' },
-        joy: 'ER ESCAPE MOVE'
-      },
-      6: {
-        p: { label: '🐎 GALLOP BOOST', key: 'Space' },
-        s1: { label: '', key: 'ArrowDown', show: false, bg: '' },
-        s2: { label: '', key: 'KeyE', show: false, bg: '' },
-        joy: 'RIDE STEPPE 360°'
-      }
+      1: { a: { key: 'Space', label: 'JUMP' }, b: { key: 'ArrowDown', label: 'DUCK' }, sel: 'BOARD', joy: 'D-PAD MOVE' },
+      2: { a: { key: 'ArrowRight', label: 'HALAL ✓' }, b: { key: 'ArrowLeft', label: 'REJECT ✕' }, sel: 'BOSS/☕', joy: '◀ NO • ▶ YES • ▲ ☕' },
+      3: { a: { key: 'Space', label: 'PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'BOARD', joy: 'SNEAK D-PAD' },
+      4: { a: { key: 'Space', label: 'HIT/JMP' }, b: { key: 'Enter', label: 'DAP' }, sel: 'BOARD', joy: 'MOVE / ATV' },
+      5: { a: { key: 'Space', label: 'SQUAT/✋' }, b: { key: 'Space', label: 'SQUAT/✋' }, sel: 'BOARD', joy: 'ER ESCAPE' },
+      6: { a: { key: 'Space', label: 'GALLOP' }, b: { key: 'Space', label: 'BOOST' }, sel: 'BOARD', joy: 'RIDE HORSE' }
     };
 
     const cfg = presets[levelNum] || presets[1];
-    pBtn.textContent = cfg.p.label;
-    pBtn.dataset.key = cfg.p.key;
-
-    s1.textContent = cfg.s1.label;
-    s1.dataset.key = cfg.s1.key;
-    s1.classList.toggle('hidden-btn', !cfg.s1.show);
-    s1.style.background = cfg.s1.bg || '';
-
-    s2.textContent = cfg.s2.label;
-    s2.dataset.key = cfg.s2.key;
-    s2.classList.toggle('hidden-btn', !cfg.s2.show);
-    s2.style.background = cfg.s2.bg || '';
-
+    btnA.dataset.key = cfg.a.key;
+    btnB.dataset.key = cfg.b.key;
+    if (lblA) lblA.textContent = cfg.a.label;
+    if (lblB) lblB.textContent = cfg.b.label;
+    if (lblSel) lblSel.textContent = cfg.sel;
     if (joyHint) joyHint.textContent = cfg.joy;
   }
 
   function setupTouchControls() {
     const pad = document.getElementById('touch-pad');
     const toggleBtn = document.getElementById('btn-touch-toggle');
-    const joyBase = document.getElementById('joystick-base');
-    const joyKnob = document.getElementById('joystick-knob');
+    const dpad = document.getElementById('gb-dpad');
     if (!pad || !toggleBtn) return;
 
-    // Auto-show touch pad on phones/tablets or narrow viewports
+    // Auto-show classic Game Boy controls on phones/tablets or narrow viewports
     const isPhoneLike =
       (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
       window.innerWidth <= 768;
@@ -717,109 +690,162 @@ window.KHA.Engine = (() => {
       pad.classList.toggle('hidden');
     };
 
-    // Multi-touch Virtual Analog Joystick -> maps cleanly to WASD
-    if (joyBase && joyKnob) {
-      let activeJoyPointer = null;
-      const maxR = 38;
-      const deadzone = 12;
+    // Bulletproof Classic Cross (+) D-Pad: fires BOTH Arrow* and Key* (WASD) + supports thumb sliding & multi-touch!
+    if (dpad) {
+      const dirBtns = {
+        up: dpad.querySelector('.dpad-up'),
+        down: dpad.querySelector('.dpad-down'),
+        left: dpad.querySelector('.dpad-left'),
+        right: dpad.querySelector('.dpad-right')
+      };
 
-      function setJoyDir(dx, dy) {
-        const up = dy < -deadzone;
-        const down = dy > deadzone;
-        const left = dx < -deadzone;
-        const right = dx > deadzone;
-        if (up && !keys['KeyW']) justPressed['KeyW'] = true;
-        if (down && !keys['KeyS']) justPressed['KeyS'] = true;
-        if (left && !keys['KeyA']) justPressed['KeyA'] = true;
-        if (right && !keys['KeyD']) justPressed['KeyD'] = true;
-        keys['KeyW'] = up;
-        keys['KeyS'] = down;
-        keys['KeyA'] = left;
-        keys['KeyD'] = right;
+      const dpadState = { up: false, down: false, left: false, right: false };
+
+      function applyDpad(next) {
+        const map = {
+          up: ['ArrowUp', 'KeyW'],
+          down: ['ArrowDown', 'KeyS'],
+          left: ['ArrowLeft', 'KeyA'],
+          right: ['ArrowRight', 'KeyD']
+        };
+        ['up', 'down', 'left', 'right'].forEach((dir) => {
+          const active = !!next[dir];
+          if (active && !dpadState[dir]) {
+            map[dir].forEach((code) => { justPressed[code] = true; });
+          }
+          dpadState[dir] = active;
+          map[dir].forEach((code) => { keys[code] = active; });
+          if (dirBtns[dir]) dirBtns[dir].classList.toggle('pressed', active);
+        });
       }
 
-      function updateJoyFromEvent(e) {
-        const rect = joyBase.getBoundingClientRect();
+      function dirsFromPoint(clientX, clientY) {
+        const rect = dpad.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        let dx = e.clientX - cx;
-        let dy = e.clientY - cy;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
         const dist = Math.hypot(dx, dy);
-        if (dist > maxR) {
-          dx = (dx / dist) * maxR;
-          dy = (dy / dist) * maxR;
-        }
-        joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-        setJoyDir(dx, dy);
+        if (dist < 10) return { up: false, down: false, left: false, right: false };
+        // Classic 8-way D-pad: pure cardinal on each arm, smooth diagonal in the 30°–60° corners
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        return {
+          up: dy < -10 && absY >= absX * 0.58,
+          down: dy > 10 && absY >= absX * 0.58,
+          left: dx < -10 && absX >= absY * 0.58,
+          right: dx > 10 && absX >= absY * 0.58
+        };
       }
 
-      function resetJoy() {
-        activeJoyPointer = null;
-        joyKnob.style.transform = 'translate(0px, 0px)';
-        joyKnob.classList.remove('active');
-        keys['KeyW'] = false;
-        keys['KeyS'] = false;
-        keys['KeyA'] = false;
-        keys['KeyD'] = false;
-      }
+      let activeTouchId = null;
+      let mouseDownOnDpad = false;
 
-      joyBase.addEventListener('pointerdown', (e) => {
+      dpad.addEventListener('touchstart', (e) => {
         e.preventDefault();
         window.KHA.Audio.ensureCtx();
-        activeJoyPointer = e.pointerId;
-        if (joyBase.setPointerCapture) {
-          try { joyBase.setPointerCapture(e.pointerId); } catch (_) {}
+        const t = e.changedTouches[0];
+        if (!t) return;
+        activeTouchId = t.identifier;
+        applyDpad(dirsFromPoint(t.clientX, t.clientY));
+      }, { passive: false });
+
+      dpad.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        for (let i = 0; i < e.touches.length; i++) {
+          if (e.touches[i].identifier === activeTouchId) {
+            applyDpad(dirsFromPoint(e.touches[i].clientX, e.touches[i].clientY));
+            return;
+          }
         }
-        joyKnob.classList.add('active');
-        updateJoyFromEvent(e);
-      });
+      }, { passive: false });
 
-      joyBase.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== activeJoyPointer) return;
+      function endTouchDpad(e) {
         e.preventDefault();
-        updateJoyFromEvent(e);
-      });
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          if (e.changedTouches[i].identifier === activeTouchId) {
+            activeTouchId = null;
+            applyDpad({ up: false, down: false, left: false, right: false });
+            return;
+          }
+        }
+      }
+      dpad.addEventListener('touchend', endTouchDpad, { passive: false });
+      dpad.addEventListener('touchcancel', endTouchDpad, { passive: false });
 
-      joyBase.addEventListener('pointerup', (e) => {
-        if (e.pointerId !== activeJoyPointer) return;
+      // Desktop mouse/pointer fallback for testing & desktop handheld mode
+      dpad.addEventListener('mousedown', (e) => {
         e.preventDefault();
-        resetJoy();
+        window.KHA.Audio.ensureCtx();
+        mouseDownOnDpad = true;
+        applyDpad(dirsFromPoint(e.clientX, e.clientY));
       });
-
-      joyBase.addEventListener('pointercancel', (e) => {
-        if (e.pointerId !== activeJoyPointer) return;
-        resetJoy();
+      window.addEventListener('mousemove', (e) => {
+        if (!mouseDownOnDpad) return;
+        applyDpad(dirsFromPoint(e.clientX, e.clientY));
+      });
+      window.addEventListener('mouseup', () => {
+        if (!mouseDownOnDpad) return;
+        mouseDownOnDpad = false;
+        applyDpad({ up: false, down: false, left: false, right: false });
       });
     }
 
-    // Multi-touch Action Buttons (reads dynamic data-key per level!)
-    pad.querySelectorAll('.tbtn').forEach((btn) => {
-      let activeKey = null;
-      const press = (e) => {
-        e.preventDefault();
+    // Classic Magenta A & B Round Buttons (multi-touch safe!)
+    ['gb-btn-a', 'gb-btn-b'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      let heldKey = null;
+
+      function pressBtn(e) {
+        if (e) e.preventDefault();
         window.KHA.Audio.ensureCtx();
         const code = btn.dataset.key;
         if (!code) return;
-        activeKey = code;
-        if (btn.setPointerCapture) {
-          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-        }
+        heldKey = code;
         if (!keys[code]) justPressed[code] = true;
         keys[code] = true;
         btn.classList.add('pressed');
-      };
-      const release = (e) => {
-        e.preventDefault();
-        if (activeKey) {
-          keys[activeKey] = false;
-          activeKey = null;
+      }
+
+      function releaseBtn(e) {
+        if (e) e.preventDefault();
+        if (heldKey) {
+          keys[heldKey] = false;
+          heldKey = null;
         }
         btn.classList.remove('pressed');
-      };
-      btn.addEventListener('pointerdown', press);
-      btn.addEventListener('pointerup', release);
-      btn.addEventListener('pointercancel', release);
+      }
+
+      btn.addEventListener('touchstart', pressBtn, { passive: false });
+      btn.addEventListener('touchend', releaseBtn, { passive: false });
+      btn.addEventListener('touchcancel', releaseBtn, { passive: false });
+      btn.addEventListener('mousedown', pressBtn);
+      btn.addEventListener('mouseup', releaseBtn);
+      btn.addEventListener('mouseleave', releaseBtn);
     });
+
+    // Classic SELECT & START Pill Buttons
+    const btnSelect = document.getElementById('gb-btn-select');
+    const btnStart = document.getElementById('gb-btn-start');
+    if (btnSelect) {
+      btnSelect.addEventListener('click', () => {
+        window.KHA.Audio.ensureCtx();
+        if (state.mode === 'PLAYING' && state.levelNum === 2) {
+          // In Level 2 Arlington, SELECT fires Space (Boss Slack / Coffee!)
+          justPressed['Space'] = true;
+        } else {
+          showLeaderboard();
+        }
+      });
+    }
+    if (btnStart) {
+      btnStart.addEventListener('click', () => {
+        window.KHA.Audio.ensureCtx();
+        if (state.mode === 'TITLE') startNewStory();
+        else showCutscene(state.levelNum);
+      });
+    }
 
     configureTouchButtonsForLevel(1);
   }
