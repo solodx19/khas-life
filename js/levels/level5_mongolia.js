@@ -19,8 +19,8 @@ window.KHA.Level5 = (() => {
       invuln: 0
     };
 
-    const baseSpeed = perks.l5FastHorse ? 235 : 195;
-    const yakAura = perks.l5YakAura ? 135 : 100;
+    const baseSpeed = (perks.l6FastHorse || perks.l5FastHorse) ? 235 : 195;
+    const yakAura = (perks.l6YakAura || perks.l5YakAura) ? 135 : 100;
 
     // 4 Roaming Mongolian Yaks to herd into the Grand Ger Corral!
     const yaks = [

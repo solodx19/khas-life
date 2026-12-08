@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kha's Life: Road to Mongolia</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -10,7 +10,7 @@
   <div id="app">
     <header class="topbar">
       <div class="brand">
-        <span class="badge">5-CHAPTER ARCADE</span>
+        <span class="badge">6-CHAPTER ARCADE</span>
         <h1>KHA'S LIFE <span class="sub">ROAD TO MONGOLIA</span></h1>
       </div>
       <div class="top-controls">
@@ -20,8 +20,12 @@
           <button class="pill" data-level="2">2. Arlington</button>
           <button class="pill" data-level="3">3. Amazon</button>
           <button class="pill" data-level="4">4. Bali Co-Op</button>
-          <button class="pill" data-level="5">5. Mongolia</button>
+          <button class="pill" data-level="5">5. 50 Squats & ER</button>
+          <button class="pill" data-level="6">6. Mongolia</button>
         </div>
+        <button id="btn-leaderboard" class="btn btn-gold" title="View Friends Leaderboard">🏆 Board</button>
+        <span id="run-timer" class="timer-pill" title="Speedrun Timer">⏱ 00:00</span>
+        <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Touch Controls">📱 Pad</button>
         <button id="btn-mute" class="btn btn-ghost" title="Toggle Sound">SFX: ON</button>
       </div>
     </header>
@@ -31,21 +35,41 @@
         <canvas id="gameCanvas" width="960" height="540"></canvas>
         <div id="overlay" class="overlay hidden"></div>
       </div>
+
+      <!-- Mobile / Touch Arcade Pad (auto-shown on touchscreens or toggled via Pad button) -->
+      <div id="touch-pad" class="touch-pad hidden">
+        <div class="dpad">
+          <button class="tbtn t-up" data-key="ArrowUp">▲</button>
+          <div class="dpad-mid">
+            <button class="tbtn t-left" data-key="ArrowLeft">◀</button>
+            <button class="tbtn t-down" data-key="ArrowDown">▼</button>
+            <button class="tbtn t-right" data-key="ArrowRight">▶</button>
+          </div>
+        </div>
+        <div class="action-pad">
+          <button class="tbtn t-alt" data-key="KeyE">☕ / E</button>
+          <button class="tbtn t-sneak" data-key="ShiftLeft">SNEAK</button>
+          <button class="tbtn t-action" data-key="Space">ACTION / SQUAT</button>
+        </div>
+      </div>
+
       <footer class="controls-bar" id="controls-bar">
-        <span><strong>Controls:</strong> Move with <kbd>WASD</kbd> or <kbd>Arrows</kbd> &bull; Action/Jump with <kbd>Space</kbd> &bull; Level 4 Co-Op P2 uses <kbd>Arrows</kbd> + <kbd>Enter</kbd></span>
-        <span id="status-hint">Press Play or pick a level above</span>
+        <span><strong>Controls:</strong> <kbd>WASD</kbd>/<kbd>Arrows</kbd> Move &bull; <kbd>Space</kbd> Jump / Reject / Squat &bull; Level 4 P2: <kbd>Arrows</kbd> + <kbd>Enter</kbd></span>
+        <span id="status-hint">Press Story Mode or pick any level above</span>
       </footer>
     </main>
   </div>
 
-  <!-- Core Scripts (classic script tags so it works via file:// AND http://) -->
+  <!-- Core Scripts (classic script tags so it works via file:// AND GitHub Pages) -->
   <script src="js/audio.js"></script>
   <script src="js/assets.js"></script>
+  <script src="js/leaderboard.js"></script>
   <script src="js/dialogue.js"></script>
   <script src="js/levels/level1_vietnam.js"></script>
   <script src="js/levels/level2_arlington.js"></script>
   <script src="js/levels/level3_amazon.js"></script>
   <script src="js/levels/level4_bali.js"></script>
+  <script src="js/levels/level5_hospital.js"></script>
   <script src="js/levels/level5_mongolia.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/main.js"></script>

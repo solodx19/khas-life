@@ -125,6 +125,7 @@ window.KHA.Audio = (() => {
     arlington:{ tempo: 150, notes: [220, 220, 261, 247, 220, 196, 220, 293], wave: 'square' },
     amazon:   { tempo: 210, notes: [196, 0, 233, 0, 261, 233, 196, 174], wave: 'sine' },
     bali:     { tempo: 155, notes: [392, 494, 587, 659, 587, 494, 523, 587], wave: 'triangle' },
+    hospital: { tempo: 145, notes: [261, 311, 392, 370, 311, 261, 233, 311], wave: 'square' },
     mongolia: { tempo: 220, notes: [293, 330, 440, 523, 440, 330, 293, 220], wave: 'sine' }
   };
 

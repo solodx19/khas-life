@@ -1,29 +1,36 @@
-// Core Game Engine: State machine, Input, Particles, Floating Text, Overlay UI
+// Core Game Engine: 6-Chapter State Machine, Randomized Perks, Leaderboard, Speedrun Timer & Touch Controls
 window.KHA = window.KHA || {};
 
 window.KHA.Engine = (() => {
   const W = 960;
   const H = 540;
-  let canvas, ctx, overlay, statusHint;
+  const TOTAL_LEVELS = 6;
+  let canvas, ctx, overlay, statusHint, timerEl;
 
   const keys = {};
   const justPressed = {};
   let mouse = { x: 0, y: 0, clicked: false };
 
-  const state = {
-    mode: 'TITLE', // TITLE | CUTSCENE | PLAYING | LEVEL_WIN | GAME_OVER | VICTORY
-    storyMode: true,
-    levelNum: 1,
-    totalScore: 0,
-    levelScore: 0,
-    perks: {
+  function defaultPerks() {
+    return {
       l1Speed: 1, l1Jump: 1, l1ExtraHp: 0,
       l2CaffeineBoost: false, l2SlackMercy: false,
       l3StealthBonus: false, l3IronBladder: false,
       l4CoopMode: 'ai',
-      l5FastHorse: false, l5YakAura: false,
+      l5OmarSpeed: false, l5GymChalk: false, l5ExtraHp: 0,
+      l6FastHorse: false, l6YakAura: false,
       hustle: 0, streetSmart: 0, rizz: 0, spirit: 0
-    },
+    };
+  }
+
+  const state = {
+    mode: 'TITLE', // TITLE | CUTSCENE | PLAYING | LEVEL_WIN | GAME_OVER | VICTORY | LEADERBOARD
+    prevMode: 'TITLE',
+    levelNum: 1,
+    totalScore: 0,
+    levelScore: 0,
+    runSeconds: 0,
+    perks: defaultPerks(),
     completedLevels: new Set(),
     shake: 0,
     particles: [],
@@ -40,8 +47,17 @@ window.KHA.Engine = (() => {
       2: window.KHA.Level2,
       3: window.KHA.Level3,
       4: window.KHA.Level4,
-      5: window.KHA.Level5
+      5: window.KHA.Level5Hospital,
+      6: window.KHA.Level5
     }[num];
+  }
+
+  function clearLevelPerks(num) {
+    if (num === 1) { state.perks.l1Speed = 1; state.perks.l1Jump = 1; state.perks.l1ExtraHp = 0; }
+    if (num === 2) { state.perks.l2CaffeineBoost = false; state.perks.l2SlackMercy = false; }
+    if (num === 3) { state.perks.l3StealthBonus = false; state.perks.l3IronBladder = false; }
+    if (num === 5) { state.perks.l5OmarSpeed = false; state.perks.l5GymChalk = false; state.perks.l5ExtraHp = 0; }
+    if (num === 6) { state.perks.l6FastHorse = false; state.perks.l6YakAura = false; }
   }
 
   function addShake(amount) {
@@ -65,7 +81,7 @@ window.KHA.Engine = (() => {
   }
 
   function spawnPopup(x, y, text, color = '#fbbf24') {
-    state.popups.push({ x, y, text, color, life: 1.0, vy: -45 });
+    state.popups.push({ x, y, text, color, life: 1.05, vy: -45 });
   }
 
   function clearFx() {
@@ -81,6 +97,12 @@ window.KHA.Engine = (() => {
     });
   }
 
+  function updateTimerDisplay() {
+    if (timerEl) {
+      timerEl.textContent = `⏱ ${window.KHA.Leaderboard.formatTime(state.runSeconds)}`;
+    }
+  }
+
   function hideOverlay() {
     overlay.classList.add('hidden');
     overlay.innerHTML = '';
@@ -89,10 +111,12 @@ window.KHA.Engine = (() => {
   function showCutscene(levelNum) {
     state.mode = 'CUTSCENE';
     state.levelNum = levelNum;
+    clearLevelPerks(levelNum);
     updatePills();
     window.KHA.Audio.stopBgm();
 
     const ch = window.KHA.Dialogue.chapters[levelNum];
+    const choices = window.KHA.Dialogue.getChapterChoices(levelNum);
     statusHint.textContent = ch.hint;
 
     overlay.classList.remove('hidden');
@@ -101,13 +125,13 @@ window.KHA.Engine = (() => {
         <div class="card-header">
           <img class="portrait ${ch.portraitClass}" src="${ch.portrait}" alt="Kha" />
           <div>
-            <div class="chapter-tag">${ch.tag}</div>
+            <div class="chapter-tag">${ch.tag} <span class="perk-reroll-tag">🎲 Fresh Perks Rolled</span></div>
             <h2>${ch.title}</h2>
             <p>${ch.text}</p>
           </div>
         </div>
         <div class="choices" id="choice-list">
-          ${ch.choices.map((c, idx) => `
+          ${choices.map((c, idx) => `
             <button class="choice-btn" data-idx="${idx}">
               <div class="choice-title">${c.title}</div>
               <div class="choice-desc">${c.desc}</div>
@@ -125,9 +149,10 @@ window.KHA.Engine = (() => {
     overlay.querySelectorAll('.choice-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.KHA.Audio.sfx.click();
-        const choice = ch.choices[Number(btn.dataset.idx)];
+        clearLevelPerks(levelNum);
+        const choice = choices[Number(btn.dataset.idx)];
         Object.entries(choice.effect).forEach(([k, v]) => {
-          if (typeof v === 'number' && (k === 'hustle' || k === 'streetSmart' || k === 'rizz' || k === 'spirit' || k === 'l1ExtraHp')) {
+          if (typeof v === 'number' && ['hustle', 'streetSmart', 'rizz', 'spirit'].includes(k)) {
             state.perks[k] = (state.perks[k] || 0) + v;
           } else {
             state.perks[k] = v;
@@ -162,7 +187,7 @@ window.KHA.Engine = (() => {
     activeLevel = mod.create(EngineAPI, state.perks);
     const ch = window.KHA.Dialogue.chapters[levelNum];
     statusHint.textContent = ch.hint;
-    const bgmMap = { 1: 'vietnam', 2: 'arlington', 3: 'amazon', 4: 'bali', 5: 'mongolia' };
+    const bgmMap = { 1: 'vietnam', 2: 'arlington', 3: 'amazon', 4: 'bali', 5: 'hospital', 6: 'mongolia' };
     window.KHA.Audio.startBgm(bgmMap[levelNum]);
   }
 
@@ -174,7 +199,7 @@ window.KHA.Engine = (() => {
     state.totalScore += state.levelScore;
     state.completedLevels.add(state.levelNum);
 
-    if (state.levelNum === 5) {
+    if (state.levelNum === TOTAL_LEVELS) {
       showVictory(summaryText);
       return;
     }
@@ -196,8 +221,8 @@ window.KHA.Engine = (() => {
         <div class="stat-grid">
           <div class="stat-box"><div class="stat-val">+${state.levelScore}</div><div class="stat-lbl">Level Score</div></div>
           <div class="stat-box"><div class="stat-val">${state.totalScore}</div><div class="stat-lbl">Total Score</div></div>
-          <div class="stat-box"><div class="stat-val">${state.completedLevels.size}/5</div><div class="stat-lbl">Chapters</div></div>
-          <div class="stat-box"><div class="stat-val">LVL ${nextNum}</div><div class="stat-lbl">Up Next</div></div>
+          <div class="stat-box"><div class="stat-val">${state.completedLevels.size}/${TOTAL_LEVELS}</div><div class="stat-lbl">Chapters</div></div>
+          <div class="stat-box"><div class="stat-val">${window.KHA.Leaderboard.formatTime(state.runSeconds)}</div><div class="stat-lbl">Run Time</div></div>
         </div>
         <div class="card-actions">
           <button class="cta-btn cta-secondary" id="btn-replay">Replay Level</button>
@@ -227,18 +252,19 @@ window.KHA.Engine = (() => {
           </div>
         </div>
         <div class="card-actions">
-          <button class="cta-btn cta-secondary" id="btn-change-perk">Change Choice</button>
+          <button class="cta-btn cta-secondary" id="btn-reroll-perk">🎲 Roll New Perks</button>
           <button class="cta-btn" id="btn-retry">Retry ${ch.tag.split('•')[1] || 'Level'} ↻</button>
         </div>
       </div>
     `;
-    document.getElementById('btn-change-perk').onclick = () => showCutscene(state.levelNum);
+    document.getElementById('btn-reroll-perk').onclick = () => showCutscene(state.levelNum);
     document.getElementById('btn-retry').onclick = () => startLevel(state.levelNum);
   }
 
   function showVictory(summaryText) {
     state.mode = 'VICTORY';
     const rank = window.KHA.Dialogue.getMongoliaTitle(state);
+    const savedName = window.KHA.Leaderboard.getPlayerName();
     overlay.classList.remove('hidden');
     overlay.innerHTML = `
       <div class="card">
@@ -247,27 +273,126 @@ window.KHA.Engine = (() => {
           <div>
             <div class="chapter-tag" style="color:#5eead4;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
             <h2>${rank}</h2>
-            <p>${summaryText} From Vietnam traffic to Arlington Halal Vote spreadsheets, Amazon piss-break stealth, and Bali monkey brawls — Kha has finally reached eternal peace on the Mongolian steppe.</p>
+            <p>${summaryText} Vietnam → Arlington → Amazon → Bali → 50 Empty-Bar Squats & ER Escape with Omar → Mongolia complete!</p>
           </div>
         </div>
         <div class="stat-grid">
           <div class="stat-box"><div class="stat-val">${state.totalScore}</div><div class="stat-lbl">Final Score</div></div>
-          <div class="stat-box"><div class="stat-val">${state.perks.hustle + state.perks.streetSmart}</div><div class="stat-lbl">Grind IQ</div></div>
-          <div class="stat-box"><div class="stat-val">${state.perks.rizz}</div><div class="stat-lbl">Bali Rizz</div></div>
-          <div class="stat-box"><div class="stat-val">${state.perks.spirit + 5}</div><div class="stat-lbl">Nomad Peace</div></div>
+          <div class="stat-box"><div class="stat-val">${window.KHA.Leaderboard.formatTime(state.runSeconds)}</div><div class="stat-lbl">Speedrun</div></div>
+          <div class="stat-box"><div class="stat-val">${state.completedLevels.size}/${TOTAL_LEVELS}</div><div class="stat-lbl">Chapters</div></div>
+          <div class="stat-box"><div class="stat-val">50/50</div><div class="stat-lbl">45lb Bar 🚑</div></div>
         </div>
+        <div class="name-row">
+          <input id="player-name-input" class="name-input" type="text" maxlength="18" placeholder="Enter your name for the Leaderboard..." value="${savedName.replace(/"/g, '&quot;')}" />
+          <button class="cta-btn" id="btn-save-score">🏆 Save Score</button>
+          <button class="cta-btn cta-secondary" id="btn-copy-score">📋 Copy for Group Chat</button>
+        </div>
+        <div id="share-feedback" style="margin-top:8px;font-size:12px;color:#5eead4;"></div>
         <div class="card-actions">
+          <button class="cta-btn cta-secondary" id="btn-view-lb">🏆 View Board</button>
           <button class="cta-btn cta-secondary" id="btn-title">Title Screen</button>
-          <button class="cta-btn" id="btn-play-again">Play Full Story Again ↻</button>
+          <button class="cta-btn" id="btn-play-again">Play Again (New Perks!) ↻</button>
         </div>
       </div>
     `;
-    document.getElementById('btn-title').onclick = () => showTitle();
-    document.getElementById('btn-play-again').onclick = () => {
-      state.totalScore = 0;
-      state.completedLevels.clear();
-      showCutscene(1);
+
+    const nameInput = document.getElementById('player-name-input');
+    const feedback = document.getElementById('share-feedback');
+    let submitted = false;
+
+    document.getElementById('btn-save-score').onclick = async () => {
+      if (submitted) return;
+      submitted = true;
+      const nm = nameInput.value.trim() || 'Anonymous Bro';
+      await window.KHA.Leaderboard.submitScore({
+        name: nm,
+        score: state.totalScore,
+        timeSec: state.runSeconds,
+        rank
+      });
+      window.KHA.Audio.sfx.approve();
+      feedback.textContent = `✓ Saved "${nm}" (${state.totalScore} pts) to the Leaderboard!`;
     };
+
+    document.getElementById('btn-copy-score').onclick = () => {
+      const nm = nameInput.value.trim() || savedName || 'Anonymous Bro';
+      const txt = window.KHA.Leaderboard.buildShareText({
+        name: nm,
+        score: state.totalScore,
+        timeSec: state.runSeconds,
+        rank,
+        chaptersCleared: state.completedLevels.size
+      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          window.KHA.Audio.sfx.pickup();
+          feedback.textContent = '✓ Score card copied! Paste it in the group chat 🔥';
+        }).catch(() => {
+          feedback.textContent = txt;
+        });
+      } else {
+        feedback.textContent = txt;
+      }
+    };
+
+    document.getElementById('btn-view-lb').onclick = () => showLeaderboard();
+    document.getElementById('btn-title').onclick = () => showTitle();
+    document.getElementById('btn-play-again').onclick = () => startNewStory();
+  }
+
+  async function showLeaderboard() {
+    if (state.mode !== 'LEADERBOARD') state.prevMode = state.mode;
+    state.mode = 'LEADERBOARD';
+    const rows = await window.KHA.Leaderboard.fetchBoard();
+    const isGlobal = window.KHA.Leaderboard.isGlobalEnabled();
+
+    overlay.classList.remove('hidden');
+    overlay.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <img class="portrait" src="assets/kha-peace.jpg" alt="Kha" style="width:74px;height:74px;" />
+          <div>
+            <div class="chapter-tag">HALL OF LEGENDS • ${isGlobal ? 'LIVE GLOBAL BOARD' : 'LOCAL + GROUP CHAT SHARE'}</div>
+            <h2>🏆 Friends Leaderboard</h2>
+            <p>Beat Mongolia with the highest score or fastest speedrun time — then copy your score card to flex in the group chat!</p>
+          </div>
+        </div>
+        <table class="lb-table">
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Score</th><th>Time</th><th>Title</th></tr>
+          </thead>
+          <tbody>
+            ${rows.slice(0, 8).map((r, i) => `
+              <tr>
+                <td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+                <td>${String(r.name || 'Bro').replace(/</g, '&lt;')}</td>
+                <td><strong>${Number(r.score || 0).toLocaleString()}</strong></td>
+                <td>${window.KHA.Leaderboard.formatTime(r.timeSec || 0)}</td>
+                <td>${String(r.rank || 'NOMAD').replace(/</g, '&lt;')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="card-actions">
+          <button class="cta-btn" id="btn-close-lb">Close</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-close-lb').onclick = () => {
+      hideOverlay();
+      state.mode = state.prevMode === 'PLAYING' ? 'PLAYING' : 'TITLE';
+      if (state.mode === 'TITLE') showTitle();
+    };
+  }
+
+  function startNewStory() {
+    state.totalScore = 0;
+    state.runSeconds = 0;
+    state.completedLevels.clear();
+    state.perks = defaultPerks();
+    updateTimerDisplay();
+    showCutscene(1);
   }
 
   function showTitle() {
@@ -275,7 +400,7 @@ window.KHA.Engine = (() => {
     window.KHA.Audio.stopBgm();
     updatePills();
     hideOverlay();
-    statusHint.textContent = 'Click "START JOURNEY" on screen or choose any chapter above!';
+    statusHint.textContent = 'Click "START JOURNEY" on screen or choose any of the 6 chapters above!';
   }
 
   function drawTitleScreen(dt) {
@@ -291,7 +416,6 @@ window.KHA.Engine = (() => {
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    // Big golden sun
     ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
     ctx.beginPath();
     ctx.arc(W * 0.5, H * 0.52, 95, 0, Math.PI * 2);
@@ -323,52 +447,49 @@ window.KHA.Engine = (() => {
     ctx.closePath();
     ctx.fill();
 
-    // Traditional Ger (yurt) on the right
+    // Traditional Ger on the right
     ctx.save();
-    ctx.translate(800, 392);
+    ctx.translate(825, 392);
     ctx.fillStyle = '#f8fafc';
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 3;
-    ctx.fillRect(-52, -32, 104, 42);
-    ctx.strokeRect(-52, -32, 104, 42);
+    ctx.fillRect(-50, -32, 100, 42);
+    ctx.strokeRect(-50, -32, 100, 42);
     ctx.beginPath();
-    ctx.moveTo(-58, -32);
-    ctx.lineTo(0, -64);
-    ctx.lineTo(58, -32);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    ctx.moveTo(-56, -32); ctx.lineTo(0, -64); ctx.lineTo(56, -32); ctx.closePath();
+    ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#dc2626';
     ctx.fillRect(-12, -16, 24, 26);
     ctx.restore();
 
-    // All 3 Kha skins parading across the steppe!
+    // Kha skins + Omar parading across the steppe!
     const bob1 = Math.sin(t * 5) * 4;
-    window.KHA.Assets.drawKha(ctx, 210, 465 + bob1, { outfit: 'vietnam', face: 'peace', scale: 1.2, walkPhase: t * 7, label: 'VIETNAM' });
-    window.KHA.Assets.drawKha(ctx, 360, 470 - bob1, { outfit: 'arlington', face: 'buzz', scale: 1.2, walkPhase: t * 7 + 1.2, label: 'ARLINGTON' });
-    window.KHA.Assets.drawKha(ctx, 515, 465 + bob1, { outfit: 'bali', face: 'bali', scale: 1.2, walkPhase: t * 7 + 2.4, label: 'BALI 2-MANS' });
-    window.KHA.Assets.drawWingman(ctx, 645, 470 - bob1, { scale: 1.15, walkPhase: t * 7 + 3.1, label: 'CO-OP BRO' });
+    window.KHA.Assets.drawKha(ctx, 160, 465 + bob1, { outfit: 'vietnam', face: 'peace', scale: 1.15, walkPhase: t * 7, label: 'VIETNAM' });
+    window.KHA.Assets.drawKha(ctx, 300, 470 - bob1, { outfit: 'arlington', face: 'buzz', scale: 1.15, walkPhase: t * 7 + 1.2, label: 'ARLINGTON' });
+    window.KHA.Assets.drawKha(ctx, 445, 465 + bob1, { outfit: 'bali', face: 'bali', scale: 1.15, walkPhase: t * 7 + 2.4, label: 'BALI 2-MANS' });
+    window.KHA.Assets.drawKha(ctx, 590, 470 - bob1, { outfit: 'hospital', face: 'buzz', scale: 1.15, walkPhase: t * 7 + 3.0, label: '45LB BAR ER' });
+    window.KHA.Assets.drawWingman(ctx, 715, 465 + bob1, { scale: 1.1, walkPhase: t * 7 + 3.8, label: 'OMAR / P2' });
 
     // Title Banner
     ctx.save();
     ctx.textAlign = 'center';
-    ctx.font = '900 58px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = '900 56px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.lineWidth = 10;
     ctx.strokeStyle = '#0f172a';
-    ctx.strokeText("KHA'S LIFE", W / 2, 112);
+    ctx.strokeText("KHA'S LIFE", W / 2, 106);
     ctx.fillStyle = '#fef08a';
-    ctx.fillText("KHA'S LIFE", W / 2, 112);
+    ctx.fillText("KHA'S LIFE", W / 2, 106);
 
-    ctx.font = '800 22px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = '800 18px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.lineWidth = 5;
-    ctx.strokeText('VIETNAM → ARLINGTON → AMAZON → BALI → MONGOLIA', W / 2, 152);
+    ctx.strokeText('VIETNAM → ARLINGTON → AMAZON → BALI → 50 SQUATS ER → MONGOLIA', W / 2, 144);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('VIETNAM → ARLINGTON → AMAZON → BALI → MONGOLIA', W / 2, 152);
+    ctx.fillText('VIETNAM → ARLINGTON → AMAZON → BALI → 50 SQUATS ER → MONGOLIA', W / 2, 144);
 
     // Big clickable Start Button on Canvas
-    const bx = W / 2 - 140;
-    const by = 186;
-    const bw = 280;
+    const bx = W / 2 - 145;
+    const by = 180;
+    const bw = 290;
     const bh = 58;
     const hover = mouse.x >= bx && mouse.x <= bx + bw && mouse.y >= by && mouse.y <= by + bh;
     const pulse = 1 + Math.sin(t * 4.5) * 0.025;
@@ -387,29 +508,26 @@ window.KHA.Engine = (() => {
     ctx.fillText('▶  START JOURNEY', 0, 8);
     ctx.restore();
 
-    ctx.font = '600 14px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.fillText('Press SPACE or click START JOURNEY • Or jump to any level in the top bar', W / 2, 274);
+    ctx.font = '600 13.5px sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText('Fresh randomized perks every run • Speedrun timer + Friends Leaderboard!', W / 2, 268);
     ctx.restore();
 
     if ((mouse.clicked && hover) || justPressed['Space'] || justPressed['Enter']) {
       window.KHA.Audio.sfx.approve();
-      state.totalScore = 0;
-      showCutscene(1);
+      startNewStory();
     }
   }
 
   function updateAndDrawFx(dt) {
-    // Particles
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.vy += 320 * dt;
       p.life -= dt;
-      if (p.life <= 0) {
-        state.particles.splice(i, 1);
-      } else {
+      if (p.life <= 0) state.particles.splice(i, 1);
+      else {
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
         ctx.fillStyle = p.color;
@@ -417,14 +535,12 @@ window.KHA.Engine = (() => {
         ctx.restore();
       }
     }
-    // Floating comic popups
     for (let i = state.popups.length - 1; i >= 0; i--) {
       const p = state.popups[i];
       p.y += p.vy * dt;
       p.life -= dt;
-      if (p.life <= 0) {
-        state.popups.splice(i, 1);
-      } else {
+      if (p.life <= 0) state.popups.splice(i, 1);
+      else {
         ctx.save();
         ctx.globalAlpha = Math.min(1, p.life * 1.6);
         ctx.font = '900 18px sans-serif';
@@ -480,6 +596,8 @@ window.KHA.Engine = (() => {
     if (state.mode === 'TITLE') {
       drawTitleScreen(dt);
     } else if (state.mode === 'PLAYING' && activeLevel) {
+      state.runSeconds += dt;
+      updateTimerDisplay();
       activeLevel.update(dt);
       activeLevel.draw(ctx);
       updateAndDrawFx(dt);
@@ -490,7 +608,6 @@ window.KHA.Engine = (() => {
     }
     ctx.restore();
 
-    // Reset per-frame input flags
     for (const k in justPressed) delete justPressed[k];
     mouse.clicked = false;
 
@@ -513,13 +630,51 @@ window.KHA.Engine = (() => {
     sfx: window.KHA.Audio.sfx
   };
 
+  function setupTouchControls() {
+    const pad = document.getElementById('touch-pad');
+    const toggleBtn = document.getElementById('btn-touch-toggle');
+    if (!pad || !toggleBtn) return;
+
+    // Auto-show touch pad on mobile / touchscreens
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      pad.classList.remove('hidden');
+    }
+
+    toggleBtn.onclick = () => {
+      pad.classList.toggle('hidden');
+    };
+
+    pad.querySelectorAll('.tbtn').forEach((btn) => {
+      const code = btn.dataset.key;
+      const press = (e) => {
+        e.preventDefault();
+        window.KHA.Audio.ensureCtx();
+        if (!keys[code]) justPressed[code] = true;
+        keys[code] = true;
+        btn.classList.add('pressed');
+      };
+      const release = (e) => {
+        e.preventDefault();
+        keys[code] = false;
+        btn.classList.remove('pressed');
+      };
+      btn.addEventListener('pointerdown', press);
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointerleave', release);
+      btn.addEventListener('pointercancel', release);
+    });
+  }
+
   function init() {
     canvas = document.getElementById('gameCanvas');
     ctx = canvas.getContext('2d');
     overlay = document.getElementById('overlay');
     statusHint = document.getElementById('status-hint');
+    timerEl = document.getElementById('run-timer');
 
     window.addEventListener('keydown', (e) => {
+      // Allow typing in the leaderboard name input cleanly!
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
         e.preventDefault();
       }
@@ -538,7 +693,7 @@ window.KHA.Engine = (() => {
       mouse.y = ((e.clientY - rect.top) / rect.height) * H;
     });
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
       const rect = canvas.getBoundingClientRect();
       mouse.x = ((e.clientX - rect.left) / rect.width) * W;
       mouse.y = ((e.clientY - rect.top) / rect.height) * H;
@@ -546,10 +701,8 @@ window.KHA.Engine = (() => {
       window.KHA.Audio.ensureCtx();
     });
 
-    document.getElementById('btn-story').onclick = () => {
-      state.totalScore = 0;
-      showCutscene(1);
-    };
+    document.getElementById('btn-story').onclick = () => startNewStory();
+    document.getElementById('btn-leaderboard').onclick = () => showLeaderboard();
 
     document.querySelectorAll('.pill').forEach((btn) => {
       btn.onclick = () => {
@@ -564,11 +717,13 @@ window.KHA.Engine = (() => {
       muteBtn.textContent = m ? 'SFX: OFF' : 'SFX: ON';
     };
 
+    setupTouchControls();
+
     window.KHA.Assets.loadAll(() => {
       showTitle();
       requestAnimationFrame(loop);
     });
   }
 
-  return { init, showCutscene, startLevel, showTitle };
+  return { init, showCutscene, startLevel, showTitle, showLeaderboard };
 })();

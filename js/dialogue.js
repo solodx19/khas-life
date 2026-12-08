@@ -1,88 +1,147 @@
-// Cutscene & Life Choices System (grants real gameplay perks + shapes Mongolia Ending!)
+// 6-Chapter Cutscenes & Randomized Perk Pools (different perks rolled every run!)
 window.KHA = window.KHA || {};
 
 window.KHA.Dialogue = (() => {
+  const lastRolled = {};
+
+  function rollChoices(levelNum, pool, count = 2) {
+    const prev = lastRolled[levelNum] || [];
+    const fresh = pool.filter((c) => !prev.includes(c.title));
+    const source = fresh.length >= count ? fresh : [...pool];
+    const shuffled = [...source].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, count);
+    lastRolled[levelNum] = picked.map((c) => c.title);
+    return picked;
+  }
+
   const chapters = {
     1: {
       tag: 'CHAPTER 1 • VIETNAM',
       title: 'The Saigon Departure',
       portrait: 'assets/kha-peace.jpg',
       portraitClass: '',
-      text: 'Before Mongolia, before the corporate grind, Kha starts on the chaotic streets of Vietnam. Motorbikes everywhere, sizzling phở carts, and one mission: make it to the airport with your US Visa intact.',
-      choices: [
+      text: 'Before Mongolia, before the corporate grind, Kha starts on the chaotic streets of Vietnam. Motorbikes everywhere, sizzling phở carts, and one mission: make it to Tan Son Nhat Airport with your US Visa intact.',
+      pool: [
         {
           title: 'Extra Chili Oil in the Phở',
           desc: 'Start spicy. Sweat through the humidity.',
-          perk: '+15% Jump Height & Speed in Level 1',
-          effect: { l1Speed: 1.12, l1Jump: 1.08, spirit: 1 },
-          reaction: 'Kha: "Bro my mouth is on fire but I can literally clear a Honda Wave in one jump."'
+          perk: '+12% Run Speed & Higher Jump',
+          effect: { l1Speed: 1.12, l1Jump: 1.09, spirit: 1 },
+          reaction: 'Kha: "Bro my mouth is on fire but I can clear a Honda Wave in one leap."'
         },
         {
           title: 'Double-Check the Passport',
-          desc: 'Play it smart before dodging Saigon traffic.',
+          desc: 'Play it safe before dodging Saigon traffic.',
           perk: '+1 Extra Heart Shield in Level 1',
           effect: { l1ExtraHp: 1, hustle: 1 },
           reaction: 'Kha: "✌️ Peace sign up, passport zipped. Let’s run it."'
+        },
+        {
+          title: 'Street Cà Phê Sữa Đá',
+          desc: 'Condensed milk rocket fuel.',
+          perk: '+16% Jump Boost + Faster Double-Jump',
+          effect: { l1Jump: 1.15, l1Speed: 1.06, rizz: 1 },
+          reaction: 'Kha: "My ankles have springs now. Saigon traffic ain’t touching me."'
+        },
+        {
+          title: 'Borrow Uncle’s Lucky Sandals',
+          desc: 'Unmatched grip on wet Saigon asphalt.',
+          perk: '+2 Extra Hearts (Tank Mode!)',
+          effect: { l1ExtraHp: 2, streetSmart: 1 },
+          reaction: 'Kha: "These sandals survived 30 monsoons. I’m basically invincible."'
         }
       ],
-      hint: 'LEVEL 1 CONTROLS: Space / W / Up to Jump (Double-Jump enabled!) • Down / S to Duck'
+      hint: 'LEVEL 1: Space/W/↑ Jump (Double-Jump!) • S/↓ Duck • Collect Phở shields!'
     },
     2: {
       tag: 'CHAPTER 2 • ARLINGTON, VA',
       title: 'Arlington Apt: Halal Vote Slave Labor',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
-      text: 'Welcome to a tiny Arlington apartment. Buzzcut locked in. Helly Hansen zipped up because the AC is broken. You’re chained to the laptop grinding Halal Vote entries at 2 AM while Slack pings blow up nonstop.',
-      choices: [
+      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. Helly Hansen zipped up because the AC is broken. You’re chained to the laptop grinding Halal Vote entries at 2 AM while Slack pings blow up nonstop.',
+      pool: [
         {
-          title: 'Quad-Shot Vietnamese Iced Coffee',
+          title: 'Quad-Shot Iced Coffee',
           desc: 'Heart rate 180 BPM, zero blinking.',
-          perk: 'Slower Caffeine Drain + Faster Quota Bonus',
+          perk: '35% Slower Caffeine Drain',
           effect: { l2CaffeineBoost: true, hustle: 2 },
           reaction: 'Kha: "I can hear colors now. Bring on the Halal Vote spreadsheets."'
         },
         {
           title: 'Auto-Reply Macro for Boss Pings',
           desc: '"Sounds good boss!" locked and loaded.',
-          perk: 'More Time on Slack Pings (+3s window)',
+          perk: '+3s Extra Window on Boss Slack Pings',
           effect: { l2SlackMercy: true, streetSmart: 2 },
           reaction: 'Kha: "Work smarter, not harder. Still slave labor though 💀"'
+        },
+        {
+          title: 'Dual-Monitor Speed Script',
+          desc: 'Hotkeys memorized at 2:45 AM.',
+          perk: 'Both Slower Caffeine Drain & Extra Slack Mercy!',
+          effect: { l2CaffeineBoost: true, l2SlackMercy: true, hustle: 2 },
+          reaction: 'Kha: "If I finish 15 tickets before 3 AM I might actually see sunlight."'
+        },
+        {
+          title: 'Arlington Shawarma Midnight Fuel',
+          desc: 'Garlic sauce gives mental clarity.',
+          perk: 'Slower Caffeine Drain + Bonus Grind IQ',
+          effect: { l2CaffeineBoost: true, rizz: 1, hustle: 2 },
+          reaction: 'Kha: "Extra toum unlocked my third eye for spotting fake halal spots."'
         }
       ],
-      hint: 'LEVEL 2 CONTROLS: D / Right = APPROVE HALAL ✅ • A / Left = REJECT SUS ❌ • Space = Reply Boss • E = Drink Coffee'
+      hint: 'LEVEL 2: D/→ APPROVE HALAL ✅ • A/← REJECT SUS ❌ • Space Reply Boss • E Drink Coffee (or Tap/Click!)'
     },
     3: {
       tag: 'CHAPTER 3 • AMAZON HQ',
       title: 'The Forbidden Piss Break',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
-      text: 'Kha leveled up to the Amazon office. Free bananas, "Day 1" posters, and 47 managers waiting to ambush you with "Got a quick sec?" Your bladder is critically full — sneak to the restroom and back to your desk unseen!',
-      choices: [
+      text: 'Kha leveled up to the Amazon office. Free bananas, "Day 1" posters, and managers waiting to ambush you with "Got a quick sec?" Your bladder is critically full — sneak to the restroom and back to your desk unseen!',
+      pool: [
         {
-          title: 'Put On AirPods & Look Stressed',
+          title: 'AirPods In & Stressed Walk',
           desc: 'Classic corporate camouflage.',
-          perk: 'Managers spot you 20% slower',
+          perk: 'Managers spot you 22% slower',
           effect: { l3StealthBonus: true, streetSmart: 2 },
-          reaction: 'Kha: "If I walk fast holding a laptop, nobody dares ask me to circle back."'
+          reaction: 'Kha: "Walk fast holding a laptop and nobody dares ask you to circle back."'
         },
         {
           title: 'Skip the Free Cold Brew',
-          desc: 'Painful sacrifice, stronger bladder.',
-          perk: 'Bladder fills 22% slower in Level 3',
+          desc: 'Painful sacrifice, iron bladder.',
+          perk: 'Bladder fills 24% slower',
           effect: { l3IronBladder: true, spirit: 1 },
           reaction: 'Kha: "Iron bladder activated. Target locked: Men’s Room, 4th Floor."'
+        },
+        {
+          title: 'Fake "Sev-2 Outage" Excuse Deck',
+          desc: 'Blame AWS us-east-1 and sprint away.',
+          perk: 'Managers spot slower + Bladder fills slower!',
+          effect: { l3StealthBonus: true, l3IronBladder: true, hustle: 1, streetSmart: 2 },
+          reaction: 'Kha: "Just whisper ‘Sev-2’ and every L7 manager vanishes."'
+        },
+        {
+          title: 'Hide Behind the Banana Stand',
+          desc: 'Become one with Day 1 culture.',
+          perk: 'Slower Detection + Extra Street Smarts',
+          effect: { l3StealthBonus: true, streetSmart: 3 },
+          reaction: 'Kha: "Free bananas are a trap to keep us hydrated and trapped."'
         }
       ],
-      hint: 'LEVEL 3 CONTROLS: WASD / Arrows to Move • Hold Shift to Sneak • Hold Space in Bathroom Stall to Pee!'
+      hint: 'LEVEL 3: WASD/Arrows Move • Shift Sneak • Hold Space in Restroom to Pee!'
     },
     4: {
       tag: 'CHAPTER 4 • BALI, INDONESIA',
       title: '2 Mans, Monkeys & Jungle ATVs (CO-OP!)',
       portrait: 'assets/kha-bali.jpg',
       portraitClass: 'bali-crop',
-      text: 'Quit the cubicle, hopped a flight to Bali! Sunglasses on, khaki shorts fresh, rooftop bar ahead. Team up with your wingman for a legendary 2-Mans warmup, throw hands with thieving temple monkeys, and rip ATVs through the jungle!',
-      isCoopChoice: true,
-      choices: [
+      text: 'Quit the cubicle, hopped a flight to Bali! Sunglasses on, khaki shorts fresh, rooftop bar ahead. Team up with your wingman for a legendary 2-Mans warmup, throw hands with thieving monkeys, and rip ATVs through the jungle!',
+      fixedModeChoices: true,
+      bonusPool: [
+        { name: 'Bintang Aura', perk: '+1 Bonus Team HP', effect: { rizz: 2 } },
+        { name: 'Rooftop VIP Booth', perk: '+Double Dap Rizz Boost', effect: { rizz: 3 } },
+        { name: 'Polarized Shades Lock', perk: 'Extra Monkey Swagger', effect: { rizz: 2, spirit: 1 } }
+      ],
+      pool: [
         {
           title: '2-Player Local Co-Op (Same Keyboard)',
           desc: 'P1: WASD + Space/F  |  P2: Arrows + Enter',
@@ -98,41 +157,107 @@ window.KHA.Dialogue = (() => {
           reaction: 'Kha: "AI Wingman locked in. Protect the sunglasses at all costs!"'
         }
       ],
-      hint: 'LEVEL 4 CONTROLS: P1 WASD + Space/F • P2 Arrows + Enter • Stand near each other + Press Attack for DOUBLE DAP!'
+      hint: 'LEVEL 4: P1 WASD + Space/F • P2 Arrows + Enter • Stand close + Attack for DOUBLE DAP!'
     },
     5: {
-      tag: 'CHAPTER 5 • MONGOLIA',
+      tag: 'CHAPTER 5 • THE GYM → ER HOSPITAL',
+      title: '50 Empty-Bar Squats & Devil Nurse Escape',
+      portrait: 'assets/kha-buzz.jpg',
+      portraitClass: '',
+      text: 'Fresh back from Bali, Kha hits the gym to squat 50 reps of JUST THE EMPTY 45-LB BAR. Even after finishing all 50, his knees explode and he wakes up in the ER — where Devil Nurses want to keep him forever! Reject them and link up with Omar & the boys to break out!',
+      pool: [
+        {
+          title: 'Text Omar "BRING CHICK-FIL-A & BOLT CUTTERS"',
+          desc: 'Omar pulls up faster than the ambulance did.',
+          perk: '+Faster Hospital Run Speed & Wider Reject Blast',
+          effect: { l5OmarSpeed: true, rizz: 2, streetSmart: 1 },
+          reaction: 'Omar: "Bro you really went to the ER from an empty bar?? Stay put I’m 2 mins out 😂"'
+        },
+        {
+          title: 'Clap Half a Pound of Gym Chalk',
+          desc: 'Zero plates on the bar, maximum theatrics.',
+          perk: 'Faster Squat Mashing + +1 Extra Sanity Heart',
+          effect: { l5GymChalk: true, l5ExtraHp: 1, hustle: 2 },
+          reaction: 'Kha: "45 pounds is still weight bro!! Watch this 50-rep set!!"'
+        },
+        {
+          title: 'Pre-Sign the "Against Medical Advice" Form',
+          desc: 'Devil Nurses hate this one weird trick.',
+          perk: '+2 Extra Sanity Hearts in Hospital',
+          effect: { l5ExtraHp: 2, streetSmart: 2 },
+          reaction: 'Kha: "I don’t care how much free Jell-O they offer, I’m NOT staying forever!"'
+        },
+        {
+          title: 'Wear Knee Sleeves for an Empty Bar',
+          desc: 'Peak gym bro energy.',
+          perk: 'Fast Squat Rhythm + Omar Speed Boost',
+          effect: { l5GymChalk: true, l5OmarSpeed: true, spirit: 2 },
+          reaction: 'Kha: "Safety first. Now watch me hit 50 reps on this naked barbell."'
+        }
+      ],
+      hint: 'LEVEL 5: Mash SPACE / Tap for 50 Empty-Bar Squats → WASD + SPACE to Reject Devil Nurses & reach Omar!'
+    },
+    6: {
+      tag: 'CHAPTER 6 • MONGOLIA (FINALE)',
       title: 'The Promised Steppe',
       portrait: 'assets/kha-peace.jpg',
       portraitClass: '',
-      text: 'After Vietnam traffic, Arlington Halal Vote slave labor, Amazon stealth piss breaks, and Bali monkey brawls... Kha finally arrives in Mongolia. Endless green plains, wild yaks, golden eagles, and pure nomad freedom.',
-      choices: [
+      text: 'After Vietnam traffic, Arlington Halal Vote labor, Amazon stealth piss breaks, Bali monkey brawls, and escaping Devil Nurses with Omar after 50 empty-bar squats... Kha finally makes it to Mongolia.',
+      pool: [
         {
           title: 'Ride the Thunder Stallion',
           desc: 'Maximum gallop speed across the steppe.',
-          perk: '+20% Horse Speed & Faster Gallop Boost',
-          effect: { l5FastHorse: true, spirit: 3 },
+          perk: '+20% Horse Speed & Faster Gallop Recharge',
+          effect: { l6FastHorse: true, spirit: 3 },
           reaction: 'Kha: "Genghis Khan energy unlocked. To the Grand Ger!"'
         },
         {
           title: 'Drink Warm Airag First',
           desc: 'Embrace full Mongolian hospitality.',
-          perk: 'Wider Yak-Herding Aura & Extra Stamina',
-          effect: { l5YakAura: true, rizz: 2, spirit: 2 },
-          reaction: 'Kha: "Fermented mare’s milk hits different after Amazon. Peace at last ✌️"'
+          perk: 'Wider Yak-Herding Aura & Extra Peace',
+          effect: { l6YakAura: true, rizz: 2, spirit: 2 },
+          reaction: 'Kha: "Fermented mare’s milk hits different after escaping Devil Nurses ✌️"'
+        },
+        {
+          title: 'Call the Golden Eagle Scout',
+          desc: 'Pure nomad aura across the Altai mountains.',
+          perk: 'Fast Stallion + Wide Yak Aura (Legendary Roll!)',
+          effect: { l6FastHorse: true, l6YakAura: true, spirit: 4 },
+          reaction: 'Kha: "My knees are healed. My soul is free. Mongolia is home 🇲🇳"'
+        },
+        {
+          title: 'Pack Extra Steaming Buuz',
+          desc: 'Dumplings fuel the final gallop.',
+          perk: 'Wider Yak Aura + +2 Nomad Spirit',
+          effect: { l6YakAura: true, spirit: 3, hustle: 1 },
+          reaction: 'Kha: "No Slack pings, no Devil Nurses, just yaks and dumplings."'
         }
       ],
-      hint: 'LEVEL 5 CONTROLS: WASD / Arrows to Ride • Space to Gallop Boost • Herd 4 Yaks to the Ger & survive the Steppe Storm!'
+      hint: 'LEVEL 6: WASD/Arrows Ride • Space Gallop Boost • Herd 4 Yaks to the Ger & ride home!'
     }
   };
 
+  function getChapterChoices(levelNum) {
+    const ch = chapters[levelNum];
+    if (ch.fixedModeChoices) {
+      const bonus = ch.bonusPool[Math.floor(Math.random() * ch.bonusPool.length)];
+      return ch.pool.map((c) => ({
+        ...c,
+        perk: `${c.perk} + Roll: ${bonus.name} (${bonus.perk})`,
+        effect: { ...c.effect, ...bonus.effect }
+      }));
+    }
+    return rollChoices(levelNum, ch.pool, 2);
+  }
+
   function getMongoliaTitle(state) {
     const score = state.totalScore;
-    if (state.perks.rizz >= 3 && score >= 2500) return 'KHAN OF THE 2-MANS';
-    if (state.perks.streetSmart >= 3) return 'GHOST OF AMAZON HQ2';
-    if (state.perks.hustle >= 2) return 'GRANDMASTER OF HALAL VOTE';
+    if (score >= 5200) return 'SUPREME KHAN OF THE 45-LB BAR';
+    if (state.perks.rizz >= 4) return 'KHAN OF THE BALI 2-MANS';
+    if (state.perks.streetSmart >= 4) return 'GHOST OF AMAZON & ER ESCAPEE';
+    if (state.perks.hustle >= 3) return 'GRANDMASTER OF HALAL VOTE';
     return 'THE PEACEFUL MONGOLIAN NOMAD';
   }
 
-  return { chapters, getMongoliaTitle };
+  return { chapters, getChapterChoices, getMongoliaTitle };
 })();

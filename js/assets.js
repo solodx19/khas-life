@@ -242,6 +242,23 @@ window.KHA.Assets = (() => {
       ctx.fillRect(-4, torsoY + 15, 8, 9);
       ctx.fillStyle = '#f59e0b';
       ctx.fillRect(-3, torsoY + 21, 6, 2);
+    } else if (outfit === 'hospital') {
+      // Light-blue speckled hospital gown!
+      ctx.fillStyle = '#bae6fd';
+      ctx.beginPath();
+      ctx.roundRect(-17, torsoY, 34, torsoH + 8, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      for (let gx = -10; gx <= 10; gx += 10) {
+        ctx.beginPath();
+        ctx.arc(gx, torsoY + 10, 2.5, 0, Math.PI * 2);
+        ctx.arc(gx + 3, torsoY + 22, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Red ER wristband accent
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-15, torsoY + 2, 30, 3);
     } else {
       // Bali grey graphic t-shirt (Photo 3!)
       ctx.fillStyle = '#6b6865';
