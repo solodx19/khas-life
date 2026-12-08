@@ -103,7 +103,7 @@ window.KHA.Engine = (() => {
 
   function updateTimerDisplay() {
     if (timerEl) {
-      timerEl.textContent = `⏱ ${window.KHA.Leaderboard.formatTime(state.runSeconds)}`;
+      timerEl.textContent = window.KHA.Leaderboard.formatTime(state.runSeconds);
     }
   }
 
@@ -139,7 +139,7 @@ window.KHA.Engine = (() => {
           <div class="choices" id="choice-list">
             ${choices.map((c, idx) => `
               <button type="button" class="choice-btn" data-idx="${idx}">
-                <div class="choice-title">${c.title}</div>
+                <div class="choice-title"><span class="choice-slot">${idx === 0 ? 'A' : 'B'}</span>${c.title}</div>
                 <div class="choice-desc">${c.desc}</div>
                 <div class="choice-perk">★ ${c.perk}</div>
               </button>
@@ -174,7 +174,7 @@ window.KHA.Engine = (() => {
           <div class="reaction-box">${choice.reaction}</div>
         `;
         launchBtn.disabled = false;
-        launchBtn.textContent = `▶ START LEVEL ${levelNum} →`;
+        launchBtn.textContent = `▶ START STAGE 0${levelNum}`;
         launchBtn.onclick = () => {
           window.KHA.Audio.sfx.approve();
           startLevel(levelNum);
@@ -415,7 +415,7 @@ window.KHA.Engine = (() => {
     window.KHA.Audio.stopBgm();
     updatePills();
     hideOverlay();
-    statusHint.textContent = 'Click "START JOURNEY" on screen or choose any of the 6 chapters above!';
+    statusHint.textContent = 'READY // SELECT STAGE OR PRESS PLAY';
   }
 
   function drawTitleScreen(dt) {
