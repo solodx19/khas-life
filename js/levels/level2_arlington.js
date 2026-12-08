@@ -171,7 +171,10 @@ window.KHA.Level2 = (() => {
       if (engine.wasPressed('ArrowLeft') || engine.wasPressed('KeyA')) handleDecision(false);
       if (engine.wasPressed('ArrowRight') || engine.wasPressed('KeyD')) handleDecision(true);
       if (engine.wasPressed('KeyE') || engine.wasPressed('ArrowUp') || engine.wasPressed('KeyW')) chugCoffee();
-      if (engine.wasPressed('Space') && slackActive) replySlack();
+      if (engine.wasPressed('Space')) {
+        if (slackActive) replySlack();
+        else chugCoffee();
+      }
 
       // Mouse input
       if (engine.mouse.clicked) {

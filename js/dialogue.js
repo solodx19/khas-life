@@ -150,8 +150,8 @@ window.KHA.Dialogue = (() => {
           reaction: 'Kha: "Grab a wingman on the arrow keys — Bali is NOT ready for this 2-mans."'
         },
         {
-          title: 'Solo + AI Wingman ("The Boy")',
-          desc: 'Play solo while your AI wingman backs you up!',
+          title: 'Solo + AI Wingman ("The Boy") 📱',
+          desc: 'Best for Phone or Solo — your AI bro backs you up!',
           perk: 'AI Bro fights monkeys & rides ATV alongside you',
           effect: { l4CoopMode: 'ai', rizz: 2 },
           reaction: 'Kha: "AI Wingman locked in. Protect the sunglasses at all costs!"'

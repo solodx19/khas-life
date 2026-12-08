@@ -2,32 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f111a" />
   <title>Kha's Life: Road to Mongolia</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand">
-        <span class="badge">6-CHAPTER ARCADE</span>
-        <h1>KHA'S LIFE <span class="sub">ROAD TO MONGOLIA</span></h1>
-      </div>
-      <div class="top-controls">
-        <button id="btn-story" class="btn btn-primary" title="Start Full Story">Story Mode</button>
-        <div class="level-pills" id="level-pills">
-          <button class="pill" data-level="1">1. Vietnam</button>
-          <button class="pill" data-level="2">2. Arlington</button>
-          <button class="pill" data-level="3">3. Amazon</button>
-          <button class="pill" data-level="4">4. Bali Co-Op</button>
-          <button class="pill" data-level="5">5. 50 Squats & ER</button>
-          <button class="pill" data-level="6">6. Mongolia</button>
+      <div class="topbar-row-1">
+        <div class="brand">
+          <span class="badge">6-CHAPTER</span>
+          <h1>KHA'S LIFE <span class="sub">ROAD TO MONGOLIA</span></h1>
         </div>
-        <button id="btn-leaderboard" class="btn btn-gold" title="View Friends Leaderboard">🏆 Board</button>
-        <span id="run-timer" class="timer-pill" title="Speedrun Timer">⏱ 00:00</span>
-        <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Touch Controls">📱 Pad</button>
-        <button id="btn-mute" class="btn btn-ghost" title="Toggle Sound">SFX: ON</button>
+        <div class="utility-btns">
+          <button id="btn-story" class="btn btn-primary" title="Start Full Story">▶ Play</button>
+          <button id="btn-leaderboard" class="btn btn-gold" title="View Friends Leaderboard">🏆</button>
+          <span id="run-timer" class="timer-pill" title="Speedrun Timer">⏱ 00:00</span>
+          <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Touch Controls">📱</button>
+          <button id="btn-mute" class="btn btn-ghost" title="Toggle Sound">🔊</button>
+        </div>
       </div>
+      <nav class="level-pills" id="level-pills" aria-label="Chapters">
+        <button class="pill" data-level="1">1. Vietnam</button>
+        <button class="pill" data-level="2">2. Arlington</button>
+        <button class="pill" data-level="3">3. Amazon</button>
+        <button class="pill" data-level="4">4. Bali Co-Op</button>
+        <button class="pill" data-level="5">5. 50 Squats & ER</button>
+        <button class="pill" data-level="6">6. Mongolia</button>
+      </nav>
     </header>
 
     <main class="stage-wrap">
@@ -36,26 +42,31 @@
         <div id="overlay" class="overlay hidden"></div>
       </div>
 
-      <!-- Mobile / Touch Arcade Pad (auto-shown on touchscreens or toggled via Pad button) -->
-      <div id="touch-pad" class="touch-pad hidden">
-        <div class="dpad">
-          <button class="tbtn t-up" data-key="ArrowUp">▲</button>
-          <div class="dpad-mid">
-            <button class="tbtn t-left" data-key="ArrowLeft">◀</button>
-            <button class="tbtn t-down" data-key="ArrowDown">▼</button>
-            <button class="tbtn t-right" data-key="ArrowRight">▶</button>
+      <!-- Mobile Multi-Touch Controller (Virtual Joystick + Context-Aware Action Buttons) -->
+      <div id="touch-pad" class="touch-pad hidden" aria-label="Touch Gamepad">
+        <div class="joy-zone">
+          <div id="joystick-base" class="joystick-base">
+            <div class="joy-arrows">
+              <span class="ja-u">▲</span>
+              <span class="ja-d">▼</span>
+              <span class="ja-l">◀</span>
+              <span class="ja-r">▶</span>
+            </div>
+            <div id="joystick-knob" class="joystick-knob"></div>
           </div>
+          <div class="joy-hint" id="joy-hint">DRAG TO MOVE</div>
         </div>
-        <div class="action-pad">
-          <button class="tbtn t-alt" data-key="KeyE">☕ / E</button>
-          <button class="tbtn t-sneak" data-key="ShiftLeft">SNEAK</button>
-          <button class="tbtn t-action" data-key="Space">ACTION / SQUAT</button>
+
+        <div class="action-pad" id="action-pad">
+          <button class="tbtn t-sec" id="tbtn-sec-1" data-key="ArrowDown">DUCK</button>
+          <button class="tbtn t-sec" id="tbtn-sec-2" data-key="KeyE">☕ COFFEE</button>
+          <button class="tbtn t-action" id="tbtn-primary" data-key="Space">ACTION</button>
         </div>
       </div>
 
       <footer class="controls-bar" id="controls-bar">
         <span><strong>Controls:</strong> <kbd>WASD</kbd>/<kbd>Arrows</kbd> Move &bull; <kbd>Space</kbd> Jump / Reject / Squat &bull; Level 4 P2: <kbd>Arrows</kbd> + <kbd>Enter</kbd></span>
-        <span id="status-hint">Press Story Mode or pick any level above</span>
+        <span id="status-hint">Press Play or pick any chapter above</span>
       </footer>
     </main>
   </div>

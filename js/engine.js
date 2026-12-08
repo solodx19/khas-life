@@ -93,7 +93,11 @@ window.KHA.Engine = (() => {
   function updatePills() {
     document.querySelectorAll('.pill').forEach((btn) => {
       const n = Number(btn.dataset.level);
-      btn.classList.toggle('active', n === state.levelNum && state.mode !== 'TITLE');
+      const isActive = n === state.levelNum && state.mode !== 'TITLE';
+      btn.classList.toggle('active', isActive);
+      if (isActive && btn.scrollIntoView) {
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
   }
 
@@ -187,6 +191,7 @@ window.KHA.Engine = (() => {
     activeLevel = mod.create(EngineAPI, state.perks);
     const ch = window.KHA.Dialogue.chapters[levelNum];
     statusHint.textContent = ch.hint;
+    configureTouchButtonsForLevel(levelNum);
     const bgmMap = { 1: 'vietnam', 2: 'arlington', 3: 'amazon', 4: 'bali', 5: 'hospital', 6: 'mongolia' };
     window.KHA.Audio.startBgm(bgmMap[levelNum]);
   }
@@ -630,13 +635,81 @@ window.KHA.Engine = (() => {
     sfx: window.KHA.Audio.sfx
   };
 
+  function configureTouchButtonsForLevel(levelNum) {
+    const pBtn = document.getElementById('tbtn-primary');
+    const s1 = document.getElementById('tbtn-sec-1');
+    const s2 = document.getElementById('tbtn-sec-2');
+    const joyHint = document.getElementById('joy-hint');
+    if (!pBtn || !s1 || !s2) return;
+
+    const presets = {
+      1: {
+        p: { label: '⬆️ JUMP (x2)', key: 'Space' },
+        s1: { label: '⬇️ DUCK', key: 'ArrowDown', show: true, bg: '' },
+        s2: { label: '', key: 'KeyE', show: false, bg: '' },
+        joy: 'MOVE LEFT / RIGHT'
+      },
+      2: {
+        p: { label: '💬 BOSS / ☕ COFFEE', key: 'Space' },
+        s1: { label: '✕ REJECT', key: 'ArrowLeft', show: true, bg: '#b91c1c' },
+        s2: { label: '✓ HALAL', key: 'ArrowRight', show: true, bg: '#15803d' },
+        joy: 'OR TAP ON SCREEN'
+      },
+      3: {
+        p: { label: '🚻 PEE (HOLD)', key: 'Space' },
+        s1: { label: '🤫 SNEAK', key: 'ShiftLeft', show: true, bg: '#0f766e' },
+        s2: { label: '', key: 'KeyE', show: false, bg: '' },
+        joy: 'SNEAK 360°'
+      },
+      4: {
+        p: { label: '👊 HIT / 🏍️ JUMP', key: 'Space' },
+        s1: { label: '🤝 DAP / P2', key: 'Enter', show: true, bg: '#0369a1' },
+        s2: { label: '', key: 'KeyE', show: false, bg: '' },
+        joy: 'MOVE / STEER ATV'
+      },
+      5: {
+        p: { label: '🏋️ SQUAT / ✋ REJECT', key: 'Space' },
+        s1: { label: '', key: 'ArrowDown', show: false, bg: '' },
+        s2: { label: '', key: 'KeyE', show: false, bg: '' },
+        joy: 'ER ESCAPE MOVE'
+      },
+      6: {
+        p: { label: '🐎 GALLOP BOOST', key: 'Space' },
+        s1: { label: '', key: 'ArrowDown', show: false, bg: '' },
+        s2: { label: '', key: 'KeyE', show: false, bg: '' },
+        joy: 'RIDE STEPPE 360°'
+      }
+    };
+
+    const cfg = presets[levelNum] || presets[1];
+    pBtn.textContent = cfg.p.label;
+    pBtn.dataset.key = cfg.p.key;
+
+    s1.textContent = cfg.s1.label;
+    s1.dataset.key = cfg.s1.key;
+    s1.classList.toggle('hidden-btn', !cfg.s1.show);
+    s1.style.background = cfg.s1.bg || '';
+
+    s2.textContent = cfg.s2.label;
+    s2.dataset.key = cfg.s2.key;
+    s2.classList.toggle('hidden-btn', !cfg.s2.show);
+    s2.style.background = cfg.s2.bg || '';
+
+    if (joyHint) joyHint.textContent = cfg.joy;
+  }
+
   function setupTouchControls() {
     const pad = document.getElementById('touch-pad');
     const toggleBtn = document.getElementById('btn-touch-toggle');
+    const joyBase = document.getElementById('joystick-base');
+    const joyKnob = document.getElementById('joystick-knob');
     if (!pad || !toggleBtn) return;
 
-    // Auto-show touch pad on mobile / touchscreens
-    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+    // Auto-show touch pad on phones/tablets or narrow viewports
+    const isPhoneLike =
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      window.innerWidth <= 768;
+    if (isPhoneLike) {
       pad.classList.remove('hidden');
     }
 
@@ -644,25 +717,111 @@ window.KHA.Engine = (() => {
       pad.classList.toggle('hidden');
     };
 
+    // Multi-touch Virtual Analog Joystick -> maps cleanly to WASD
+    if (joyBase && joyKnob) {
+      let activeJoyPointer = null;
+      const maxR = 38;
+      const deadzone = 12;
+
+      function setJoyDir(dx, dy) {
+        const up = dy < -deadzone;
+        const down = dy > deadzone;
+        const left = dx < -deadzone;
+        const right = dx > deadzone;
+        if (up && !keys['KeyW']) justPressed['KeyW'] = true;
+        if (down && !keys['KeyS']) justPressed['KeyS'] = true;
+        if (left && !keys['KeyA']) justPressed['KeyA'] = true;
+        if (right && !keys['KeyD']) justPressed['KeyD'] = true;
+        keys['KeyW'] = up;
+        keys['KeyS'] = down;
+        keys['KeyA'] = left;
+        keys['KeyD'] = right;
+      }
+
+      function updateJoyFromEvent(e) {
+        const rect = joyBase.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        let dx = e.clientX - cx;
+        let dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+        setJoyDir(dx, dy);
+      }
+
+      function resetJoy() {
+        activeJoyPointer = null;
+        joyKnob.style.transform = 'translate(0px, 0px)';
+        joyKnob.classList.remove('active');
+        keys['KeyW'] = false;
+        keys['KeyS'] = false;
+        keys['KeyA'] = false;
+        keys['KeyD'] = false;
+      }
+
+      joyBase.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        window.KHA.Audio.ensureCtx();
+        activeJoyPointer = e.pointerId;
+        if (joyBase.setPointerCapture) {
+          try { joyBase.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        joyKnob.classList.add('active');
+        updateJoyFromEvent(e);
+      });
+
+      joyBase.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activeJoyPointer) return;
+        e.preventDefault();
+        updateJoyFromEvent(e);
+      });
+
+      joyBase.addEventListener('pointerup', (e) => {
+        if (e.pointerId !== activeJoyPointer) return;
+        e.preventDefault();
+        resetJoy();
+      });
+
+      joyBase.addEventListener('pointercancel', (e) => {
+        if (e.pointerId !== activeJoyPointer) return;
+        resetJoy();
+      });
+    }
+
+    // Multi-touch Action Buttons (reads dynamic data-key per level!)
     pad.querySelectorAll('.tbtn').forEach((btn) => {
-      const code = btn.dataset.key;
+      let activeKey = null;
       const press = (e) => {
         e.preventDefault();
         window.KHA.Audio.ensureCtx();
+        const code = btn.dataset.key;
+        if (!code) return;
+        activeKey = code;
+        if (btn.setPointerCapture) {
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         if (!keys[code]) justPressed[code] = true;
         keys[code] = true;
         btn.classList.add('pressed');
       };
       const release = (e) => {
         e.preventDefault();
-        keys[code] = false;
+        if (activeKey) {
+          keys[activeKey] = false;
+          activeKey = null;
+        }
         btn.classList.remove('pressed');
       };
       btn.addEventListener('pointerdown', press);
       btn.addEventListener('pointerup', release);
-      btn.addEventListener('pointerleave', release);
       btn.addEventListener('pointercancel', release);
     });
+
+    configureTouchButtonsForLevel(1);
   }
 
   function init() {
@@ -714,7 +873,7 @@ window.KHA.Engine = (() => {
     const muteBtn = document.getElementById('btn-mute');
     muteBtn.onclick = () => {
       const m = window.KHA.Audio.toggleMute();
-      muteBtn.textContent = m ? 'SFX: OFF' : 'SFX: ON';
+      muteBtn.textContent = m ? '🔇' : '🔊';
     };
 
     setupTouchControls();

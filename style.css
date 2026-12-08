@@ -12,47 +12,59 @@
 * {
   box-sizing: border-box;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: radial-gradient(circle at top, #1d233a 0%, #0b0d14 70%);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
+  overscroll-behavior: none;
 }
 
 #app {
   width: 100%;
   max-width: 1080px;
-  padding: 14px 18px 24px;
+  padding: 12px 16px 20px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .topbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: rgba(23, 27, 41, 0.9);
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(23, 27, 41, 0.92);
   border: 1px solid var(--panel-border);
   border-radius: 14px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.topbar-row-1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .badge {
@@ -61,35 +73,44 @@ html, body {
   font-weight: 900;
   font-size: 10px;
   letter-spacing: 0.08em;
-  padding: 4px 8px;
+  padding: 3px 8px;
   border-radius: 999px;
+  flex-shrink: 0;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .brand .sub {
   color: var(--accent);
   font-weight: 700;
-  font-size: 13px;
-  margin-left: 6px;
+  font-size: 12.5px;
+  margin-left: 5px;
 }
 
-.top-controls {
+.utility-btns {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .level-pills {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.level-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .btn, .pill {
@@ -101,23 +122,21 @@ html, body {
   padding: 7px 11px;
   border-radius: 9px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:hover, .pill:hover {
   background: #2f3857;
   border-color: #4f5f8f;
-  transform: translateY(-1px);
 }
 
 .btn-primary {
   background: linear-gradient(135deg, #f59e0b, #ea580c);
   color: #111;
   border-color: #fbbf24;
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg, #fbbf24, #f97316);
+  font-weight: 900;
 }
 
 .btn-gold {
@@ -133,8 +152,9 @@ html, body {
   color: #5eead4;
   background: rgba(20, 184, 166, 0.14);
   border: 1px solid rgba(94, 234, 212, 0.35);
-  padding: 6px 10px;
+  padding: 6px 9px;
   border-radius: 9px;
+  white-space: nowrap;
 }
 
 .pill.active {
@@ -158,12 +178,14 @@ html, body {
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  touch-action: none;
 }
 
 #gameCanvas {
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: none;
 }
 
 .overlay {
@@ -172,10 +194,12 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(8, 10, 18, 0.78);
-  backdrop-filter: blur(4px);
-  padding: 20px;
-  z-index: 10;
+  background: rgba(8, 10, 18, 0.84);
+  backdrop-filter: blur(5px);
+  padding: 18px;
+  z-index: 50;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .overlay.hidden {
@@ -189,27 +213,28 @@ html, body {
   background: linear-gradient(180deg, #1a2033 0%, #111524 100%);
   border: 2px solid #3c476b;
   border-radius: 18px;
-  padding: 22px 26px;
+  padding: 20px 24px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-  animation: popIn 0.22s ease-out;
+  animation: popIn 0.2s ease-out;
+  margin: auto;
 }
 
 @keyframes popIn {
-  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .card-header {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .portrait {
-  width: 104px;
-  height: 104px;
-  border-radius: 16px;
+  width: 96px;
+  height: 96px;
+  border-radius: 15px;
   object-fit: cover;
   object-position: center 20%;
   border: 3px solid var(--accent);
@@ -222,10 +247,13 @@ html, body {
 }
 
 .chapter-tag {
-  display: inline-block;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
   font-weight: 900;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 4px;
@@ -233,22 +261,22 @@ html, body {
 
 .card h2 {
   margin: 0 0 6px;
-  font-size: 24px;
-  line-height: 1.15;
+  font-size: 22px;
+  line-height: 1.18;
 }
 
 .card p {
   margin: 0;
   color: #cbd5e1;
-  line-height: 1.48;
-  font-size: 15px;
+  line-height: 1.45;
+  font-size: 14.5px;
 }
 
 .choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .choice-btn {
@@ -258,6 +286,7 @@ html, body {
   color: var(--text);
   border-radius: 12px;
   padding: 12px 14px;
+  min-height: 54px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -265,14 +294,13 @@ html, body {
 .choice-btn:hover {
   background: #2d385c;
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
 
 .choice-title {
   font-weight: 800;
   font-size: 14px;
   color: #fff;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .choice-desc {
@@ -289,21 +317,21 @@ html, body {
 }
 
 .reaction-box {
-  margin-top: 14px;
+  margin-top: 12px;
   background: rgba(20, 184, 166, 0.12);
   border: 1px solid rgba(94, 234, 212, 0.4);
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 11px 13px;
   color: #e2e8f0;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .card-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .cta-btn {
@@ -312,15 +340,15 @@ html, body {
   border: none;
   font-weight: 900;
   font-size: 15px;
-  padding: 11px 22px;
+  padding: 12px 20px;
+  min-height: 46px;
   border-radius: 11px;
   cursor: pointer;
   transition: transform 0.12s ease, filter 0.12s ease;
 }
 
-.cta-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
+.cta-btn:active {
+  transform: scale(0.97);
 }
 
 .cta-secondary {
@@ -332,26 +360,26 @@ html, body {
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .stat-box {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  padding: 10px;
+  padding: 9px 6px;
   text-align: center;
 }
 
 .stat-val {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 900;
   color: var(--accent);
 }
 
 .stat-lbl {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -383,13 +411,6 @@ kbd {
   font-weight: 700;
 }
 
-@media (max-width: 720px) {
-  .stat-grid { grid-template-columns: repeat(2, 1fr); }
-  .card-header { flex-direction: column; text-align: center; }
-  .brand h1 { font-size: 16px; }
-  .card { padding: 16px; max-height: 92%; overflow-y: auto; }
-}
-
 /* Leaderboard & Share UI */
 .lb-table {
   width: 100%;
@@ -399,7 +420,7 @@ kbd {
 }
 
 .lb-table th, .lb-table td {
-  padding: 8px 10px;
+  padding: 8px 8px;
   text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -420,7 +441,7 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
   align-items: center;
 }
 
@@ -431,10 +452,12 @@ kbd {
   border: 2px solid #3c476b;
   color: #fff;
   border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 14px;
+  padding: 11px 12px;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on focus! */
   font-weight: 700;
   outline: none;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .name-input:focus {
@@ -443,25 +466,24 @@ kbd {
 
 .perk-reroll-tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #5eead4;
   background: rgba(20, 184, 166, 0.14);
   border: 1px solid rgba(94, 234, 212, 0.35);
   border-radius: 999px;
-  padding: 2px 9px;
-  margin-left: 8px;
+  padding: 2px 8px;
 }
 
-/* Touch Controls Pad */
+/* Mobile Multi-Touch Virtual Gamepad */
 .touch-pad {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  background: rgba(23, 27, 41, 0.92);
+  gap: 14px;
+  background: rgba(23, 27, 41, 0.94);
   border: 1px solid var(--panel-border);
-  border-radius: 14px;
-  padding: 12px 16px;
+  border-radius: 16px;
+  padding: 14px 16px;
   touch-action: none;
 }
 
@@ -469,49 +491,270 @@ kbd {
   display: none;
 }
 
-.dpad {
+.joy-zone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
-.dpad-mid {
-  display: flex;
-  gap: 6px;
+.joystick-base {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(35, 43, 69, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 2.5px solid #47557a;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+}
+
+.joy-arrows span {
+  position: absolute;
+  font-size: 11px;
+  color: rgba(148, 163, 184, 0.55);
+  pointer-events: none;
+}
+.ja-u { top: 8px; left: 50%; transform: translateX(-50%); }
+.ja-d { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.ja-l { left: 10px; top: 50%; transform: translateY(-50%); }
+.ja-r { right: 10px; top: 50%; transform: translateY(-50%); }
+
+.joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  border: 3px solid #e0f2fe;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
+  pointer-events: none;
+  transition: background 0.1s ease;
+}
+
+.joystick-knob.active {
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  border-color: #fef08a;
+}
+
+.joy-hint {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .action-pad {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+  max-width: 240px;
 }
 
 .tbtn {
-  min-width: 52px;
-  min-height: 48px;
-  border-radius: 12px;
+  min-height: 54px;
+  border-radius: 14px;
   border: 2px solid #47557a;
   background: #232b45;
   color: #fff;
   font-weight: 900;
-  font-size: 14px;
-  padding: 0 12px;
+  font-size: 13px;
+  padding: 8px 10px;
   touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.tbtn.hidden-btn {
+  display: none;
 }
 
 .tbtn:active, .tbtn.pressed {
-  background: var(--accent);
-  color: #111;
-  border-color: #fde047;
+  background: #fbbf24 !important;
+  color: #111 !important;
+  border-color: #fef08a !important;
   transform: scale(0.95);
 }
 
 .t-action {
+  grid-column: 1 / -1;
+  min-height: 64px;
+  font-size: 16px;
   background: linear-gradient(135deg, #f59e0b, #ea580c);
   color: #111;
   border-color: #fbbf24;
-  min-width: 132px;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
 }
 
+/* ==================== PHONE PORTRAIT OPTIMIZATION ==================== */
+@media (max-width: 768px) {
+  #app {
+    padding: 6px 8px 10px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .brand .badge,
+  .brand .sub {
+    display: none;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  .btn, .pill {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .canvas-shell {
+    border-radius: 12px;
+    border-width: 1.5px;
+  }
+
+  /* Fullscreen fixed modal on phones so cutscenes & leaderboard NEVER get squished! */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    padding: 14px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .card-header {
+    gap: 12px;
+  }
+
+  .portrait {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 13.5px;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-actions {
+    justify-content: stretch;
+  }
+
+  .card-actions .cta-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .controls-bar {
+    display: none;
+  }
+
+  .touch-pad {
+    flex: 1;
+    min-height: 162px;
+    padding: 12px 14px;
+  }
+}
+
+/* ==================== PHONE LANDSCAPE FULLSCREEN ARCADE ==================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  #app {
+    padding: 4px 8px;
+    gap: 4px;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .topbar {
+    padding: 4px 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .level-pills {
+    max-width: 45vw;
+  }
+
+  .stage-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-shell {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Float semi-transparent controls on left/right edges in phone landscape! */
+  .touch-pad {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .joy-zone, .action-pad {
+    pointer-events: auto;
+    opacity: 0.78;
+  }
+
+  .joystick-base {
+    width: 104px;
+    height: 104px;
+  }
+
+  .joy-hint {
+    display: none;
+  }
+
+  .controls-bar {
+    display: none;
+  }
+}
