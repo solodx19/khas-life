@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kha's Life: Road to Mongolia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">5-CHAPTER ARCADE</span>
+        <h1>KHA'S LIFE <span class="sub">ROAD TO MONGOLIA</span></h1>
+      </div>
+      <div class="top-controls">
+        <button id="btn-story" class="btn btn-primary" title="Start Full Story">Story Mode</button>
+        <div class="level-pills" id="level-pills">
+          <button class="pill" data-level="1">1. Vietnam</button>
+          <button class="pill" data-level="2">2. Arlington</button>
+          <button class="pill" data-level="3">3. Amazon</button>
+          <button class="pill" data-level="4">4. Bali Co-Op</button>
+          <button class="pill" data-level="5">5. Mongolia</button>
+        </div>
+        <button id="btn-mute" class="btn btn-ghost" title="Toggle Sound">SFX: ON</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="canvas-shell">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div id="overlay" class="overlay hidden"></div>
+      </div>
+      <footer class="controls-bar" id="controls-bar">
+        <span><strong>Controls:</strong> Move with <kbd>WASD</kbd> or <kbd>Arrows</kbd> &bull; Action/Jump with <kbd>Space</kbd> &bull; Level 4 Co-Op P2 uses <kbd>Arrows</kbd> + <kbd>Enter</kbd></span>
+        <span id="status-hint">Press Play or pick a level above</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Core Scripts (classic script tags so it works via file:// AND http://) -->
+  <script src="js/audio.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/levels/level1_vietnam.js"></script>
+  <script src="js/levels/level2_arlington.js"></script>
+  <script src="js/levels/level3_amazon.js"></script>
+  <script src="js/levels/level4_bali.js"></script>
+  <script src="js/levels/level5_mongolia.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
