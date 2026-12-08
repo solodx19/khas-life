@@ -4,53 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#ede6d6" />
+  <meta name="theme-color" content="#0d101b" />
   <title>Kha's Life: Road to Mongolia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="app" class="gameboy-shell">
-    <!-- Warm Retro Handheld Header -->
+    <!-- Retro-AI Cartridge Deck Header -->
     <header class="topbar">
       <div class="topbar-row-1">
         <div class="brand">
-          <span class="cart-icon" aria-hidden="true">🇲🇳</span>
-          <div class="brand-text">
-            <h1>KHA'S LIFE</h1>
-            <span class="sub">ROAD TO MONGOLIA</span>
-          </div>
+          <span class="power-dot" aria-hidden="true"></span>
+          <h1>KHA'S LIFE</h1>
+          <span class="badge">MONGOLIA // OS</span>
         </div>
         <div class="utility-btns">
           <button id="btn-story" class="btn btn-primary" title="Start Full Story">▶ PLAY</button>
           <button id="btn-leaderboard" class="btn btn-gold" title="High Scores">🏆</button>
           <span id="run-timer" class="timer-pill" title="Speedrun Timer">00:00</span>
-          <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Game Boy Pad">🎮</button>
-          <button id="btn-mute" class="btn btn-ghost" title="Toggle Sound">🔊</button>
+          <button id="btn-touch-toggle" class="btn btn-ghost" title="Toggle Handheld Controls">🎮</button>
+          <button id="btn-mute" class="btn btn-ghost" title="Toggle Audio">🔊</button>
         </div>
       </div>
 
-      <!-- Tactile Stage Cartridge Tabs -->
+      <!-- 16-Bit Stage Cartridge Selector -->
       <nav class="level-pills" id="level-pills" aria-label="Stages">
-        <button class="pill" data-level="1"><span class="st-num">1</span> Vietnam</button>
-        <button class="pill" data-level="2"><span class="st-num">2</span> Arlington</button>
-        <button class="pill" data-level="3"><span class="st-num">3</span> Amazon</button>
-        <button class="pill" data-level="4"><span class="st-num">4</span> Bali</button>
-        <button class="pill" data-level="5"><span class="st-num">5</span> 50 Squats</button>
-        <button class="pill" data-level="6"><span class="st-num">6</span> Mongolia</button>
+        <button class="pill" data-level="1"><span class="st-num">01</span> VIETNAM</button>
+        <button class="pill" data-level="2"><span class="st-num">02</span> ARLINGTON</button>
+        <button class="pill" data-level="3"><span class="st-num">03</span> AMAZON</button>
+        <button class="pill" data-level="4"><span class="st-num">04</span> BALI</button>
+        <button class="pill" data-level="5"><span class="st-num">05</span> 50 SQUATS</button>
+        <button class="pill" data-level="6"><span class="st-num">06</span> MONGOLIA</button>
       </nav>
     </header>
 
     <main class="stage-wrap">
-      <!-- Classic Warm Charcoal Screen Lens Bezel -->
+      <!-- Matte Retro-AI Handheld Screen Bezel -->
       <div class="gb-screen-bezel">
         <div class="gb-bezel-top">
           <span class="gb-stripe"></span>
-          <span class="gb-bezel-txt">COLOR STEREO • KHA'S LIFE</span>
+          <span class="gb-bezel-txt">KHA-BOY AI // DOT-MATRIX DISPLAY</span>
           <span class="gb-stripe"></span>
         </div>
         <div class="gb-screen-row">
@@ -65,16 +63,16 @@
         </div>
       </div>
 
-      <!-- Embossed Classic Handheld Logo (visible on mobile) -->
+      <!-- Clean Embossed Retro-AI Model Strip (mobile / handheld) -->
       <div class="gb-logo-bar">
-        <span class="gb-nintendo">KHA-TENDO</span>
-        <span class="gb-model">POCKET <span class="gb-color-tag">COLOR</span></span>
+        <span class="gb-nintendo">KHA-BOY</span>
+        <span class="gb-model">POCKET <span class="gb-ai-tag">AI-94</span></span>
       </div>
 
-      <!-- Classic Game Boy Tactile Controls Face -->
+      <!-- Retro-AI Classic Game Boy Controls Face -->
       <section id="touch-pad" class="gb-controls hidden" aria-label="Game Boy Controls">
         <div class="gb-main-row">
-          <!-- Classic Molded Black Cross (+) D-Pad -->
+          <!-- Matte-Black Cross (+) D-Pad -->
           <div class="gb-dpad-wrap">
             <div id="gb-dpad" class="gb-dpad">
               <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Up">▲</button>
@@ -83,34 +81,36 @@
               <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Right">▶</button>
               <div class="dpad-center"></div>
             </div>
-            <div class="gb-sub-label" id="joy-hint">MOVE</div>
+            <div class="gb-sub-label" id="joy-hint">D-PAD MOVE</div>
           </div>
 
-          <!-- Classic Angled Famicom Red B & A Buttons -->
+          <!-- Classic Angled Magenta B & A Buttons -->
           <div class="gb-ab-wrap">
             <div class="gb-ab-pill">
               <div class="gb-btn-col gb-col-b">
                 <button type="button" class="gb-round-btn" id="gb-btn-b" data-key="ArrowDown">B</button>
+                <span class="gb-btn-letter">B</span>
                 <span class="gb-btn-func" id="gb-label-b">DUCK</span>
               </div>
               <div class="gb-btn-col gb-col-a">
                 <button type="button" class="gb-round-btn" id="gb-btn-a" data-key="Space">A</button>
+                <span class="gb-btn-letter">A</span>
                 <span class="gb-btn-func" id="gb-label-a">JUMP</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Classic Angled Rubber Pill Buttons + Molded Speaker Slots -->
+        <!-- Angled SELECT / START Pills + Speaker Grille -->
         <div class="gb-bottom-row">
           <div class="gb-meta-btns">
             <div class="gb-meta-col">
               <button type="button" class="gb-pill-btn" id="gb-btn-select" aria-label="Select"></button>
-              <span class="gb-meta-label" id="gb-label-select">SCORES</span>
+              <span class="gb-meta-label" id="gb-label-select">BOARD</span>
             </div>
             <div class="gb-meta-col">
               <button type="button" class="gb-pill-btn" id="gb-btn-start" aria-label="Start"></button>
-              <span class="gb-meta-label" id="gb-label-start">MENU</span>
+              <span class="gb-meta-label" id="gb-label-start">STORY</span>
             </div>
           </div>
           <div class="gb-speaker" aria-hidden="true">
@@ -120,8 +120,8 @@
       </section>
 
       <footer class="controls-bar" id="controls-bar">
-        <span class="ctrl-keys"><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move &bull; <kbd>Space</kbd> Action &bull; Bali 2P: <kbd>Arrows</kbd> + <kbd>Enter</kbd></span>
-        <span id="status-hint" class="status-readout">Pick a chapter or hit Play!</span>
+        <span class="ctrl-keys"><kbd>WASD</kbd>/<kbd>ARROWS</kbd> MOVE &nbsp;•&nbsp; <kbd>SPACE</kbd> ACTION &nbsp;•&nbsp; BALI P2: <kbd>ARROWS</kbd>+<kbd>ENTER</kbd></span>
+        <span id="status-hint" class="status-readout">READY // SELECT STAGE OR PRESS PLAY</span>
       </footer>
     </main>
   </div>

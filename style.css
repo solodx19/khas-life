@@ -1,32 +1,32 @@
 /* ============================================================================
-   KHA'S LIFE — Warm Tactile Famicom × Classic Game Boy Pocket Aesthetic
-   Cream Cartridge Plastic × Espresso Ink × Famicom Red × Steppe Gold × Mint
+   KHA-BOY POCKET AI-94 — Unified Retro-Futuristic Handheld Palette
+   Obsidian Slate × Phosphor Cyan × Steppe Gold × Arcade Magenta
    ============================================================================ */
 :root {
-  --desk-bg: #dfd7c5;
-  --shell-hi: #f8f4e8;
-  --shell: #ede6d6;
-  --shell-lo: #dbd1bc;
-  --card-bg: #fffdf7;
-  --card-tint: #f5eee0;
+  --bg-void: #0a0c14;
+  --shell-hi: #1b2034;
+  --shell-mid: #141827;
+  --shell-lo: #0e111d;
+  --surface: #1d2338;
+  --surface-hi: #262e49;
+  --border: #333e63;
+  --border-hi: #4b5a8e;
 
-  --ink: #1f1b18;
-  --ink-soft: #5c5349;
-  --bezel: #36322f;
-  --bezel-lo: #23201e;
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34, 211, 238, 0.14);
+  --gold: #facc15;
+  --amber: #f59e0b;
+  --magenta: #ec4899;
+  --magenta-deep: #be185d;
+  --magenta-dark: #70113a;
+  --lcd-green: #4ade80;
 
-  --red: #d62839;
-  --red-hi: #eb3e4f;
-  --red-lo: #981624;
-  --gold: #f59e0b;
-  --gold-hi: #fbbf24;
-  --gold-lo: #b45309;
-  --mint: #16a34a;
-  --mint-hi: #22c55e;
-  --blue: #2563eb;
+  --text: #f1f5f9;
+  --muted: #8b98b8;
 
-  --font-pixel: "Press Start 2P", ui-monospace, monospace;
-  --font-ui: "Fredoka", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-pixel: "Press Start 2P", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {
@@ -42,38 +42,38 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100dvh;
-  background-color: var(--desk-bg);
+  background-color: var(--bg-void);
   background-image:
-    radial-gradient(rgba(31, 27, 24, 0.08) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
-  color: var(--ink);
-  font-family: var(--font-ui);
+    radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, #1a213d 0%, var(--bg-void) 68%);
+  background-size: 20px 20px, 100% 100%;
+  color: var(--text);
+  font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
   align-items: center;
   overscroll-behavior: none;
 }
 
-/* Desktop Console Body (Warm Cream Famicom Tabletop Shell!) */
-#app.gameboy-shell {
+#app {
   width: 100%;
-  max-width: 1040px;
-  margin: 14px auto 24px;
-  padding: 16px 18px 20px;
-  background: linear-gradient(180deg, var(--shell-hi) 0%, var(--shell) 72%, var(--shell-lo) 100%);
-  border: 3px solid var(--ink);
-  border-radius: 22px 22px 44px 22px;
-  box-shadow: 7px 7px 0 var(--ink), inset 0 3px 0 #ffffff;
+  max-width: 1060px;
+  padding: 14px 18px 22px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* ==================== TOP CONSOLE BAR ==================== */
+/* ==================== RETRO-AI TOP CONSOLE DECK ==================== */
 .topbar {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: linear-gradient(180deg, var(--shell-hi) 0%, var(--shell-mid) 100%);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  box-shadow: 0 5px 0 #070910, 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .topbar-row-1 {
@@ -90,37 +90,36 @@ html, body {
   gap: 10px;
 }
 
-.cart-icon {
-  font-size: 24px;
-  line-height: 1;
-  background: var(--card-bg);
-  border: 2.5px solid var(--ink);
-  border-radius: 10px;
-  padding: 5px 7px;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+.power-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  flex-shrink: 0;
 }
 
 .brand h1 {
   margin: 0;
   font-family: var(--font-pixel);
   font-size: 14px;
-  color: var(--red);
-  text-shadow: 2px 2px 0 #fff;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #070910;
   white-space: nowrap;
 }
 
-.brand .sub {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-soft);
+.badge {
+  font-family: var(--font-mono);
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  font-weight: 800;
+  font-size: 10px;
   letter-spacing: 0.08em;
+  padding: 3px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
 }
 
 .utility-btns {
@@ -129,62 +128,68 @@ html, body {
   gap: 7px;
 }
 
-/* Chunky Tactile Toy Buttons */
+/* Crisp Tactile Arcade Buttons */
 .btn {
-  font-family: var(--font-ui);
-  border: 2.5px solid var(--ink);
-  background: var(--card-bg);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 10px;
+  font-family: var(--font-mono);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 6px 11px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 3px 0 var(--ink);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+  box-shadow: 0 3px 0 #070910;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
 }
 
 .btn:hover {
-  background: #fff6db;
+  border-color: var(--cyan);
+  background: var(--surface-hi);
 }
 
 .btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
+  box-shadow: 0 1px 0 #070910;
 }
 
 .btn-primary {
   font-family: var(--font-pixel);
   font-size: 9.5px;
-  padding: 9px 13px;
-  background: linear-gradient(180deg, var(--red-hi) 0%, var(--red) 100%);
-  color: #fff;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, #fde047 0%, var(--amber) 100%);
+  color: #0b0d14;
+  border-color: #fef08a;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #f45060 0%, var(--red-hi) 100%);
+  border-color: #fff;
+  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
 }
 
 .btn-gold {
-  background: linear-gradient(180deg, #fde047 0%, var(--gold-hi) 100%);
-  color: var(--ink);
+  border-color: rgba(250, 204, 21, 0.55);
+  color: var(--gold);
+  background: rgba(250, 204, 21, 0.1);
 }
 
 .timer-pill {
-  font-family: var(--font-pixel);
-  font-size: 10px;
-  color: #84cc16;
-  background: #1f2419;
-  border: 2.5px solid var(--ink);
-  padding: 7px 9px;
-  border-radius: 8px;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lcd-green);
+  background: #080b12;
+  border: 2px solid #22304d;
+  padding: 5px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
   white-space: nowrap;
 }
 
-/* Tactile Sticker Cartridge Level Tabs */
+/* 16-Bit Stage Cartridge Bar */
 .level-pills {
   display: flex;
   gap: 7px;
@@ -193,7 +198,7 @@ html, body {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x;
   scrollbar-width: none;
-  padding: 2px 2px 5px;
+  padding-bottom: 3px;
 }
 
 .level-pills::-webkit-scrollbar {
@@ -204,54 +209,48 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-ui);
-  border: 2.5px solid var(--ink);
-  background: var(--card-bg);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  font-family: var(--font-mono);
+  border: 2px solid var(--border);
+  background: var(--shell-lo);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 6px 11px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 3px 0 var(--ink);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+  box-shadow: 0 3px 0 #070910;
+  transition: all 0.1s ease;
 }
 
 .pill .st-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--shell-lo);
-  border: 1.5px solid var(--ink);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--cyan);
+  opacity: 0.85;
 }
 
 .pill:hover {
-  background: #fef3c7;
-}
-
-.pill:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
+  color: #fff;
+  border-color: var(--cyan);
+  background: var(--surface);
 }
 
 .pill.active {
-  background: var(--gold-hi);
-  color: var(--ink);
+  background: var(--cyan);
+  color: #071019;
+  border-color: #a5f3fc;
+  box-shadow: 0 3px 0 #0e7490, 0 0 14px rgba(34, 211, 238, 0.35);
 }
 
 .pill.active .st-num {
-  background: var(--red);
-  color: #fff;
+  color: #071019;
+  opacity: 1;
 }
 
-/* ==================== CLASSIC HANDHELD SCREEN BEZEL ==================== */
+/* ==================== RETRO CRT / HANDHELD DISPLAY BEZEL ==================== */
 .stage-wrap {
   display: flex;
   flex-direction: column;
@@ -259,11 +258,14 @@ html, body {
 }
 
 .gb-screen-bezel {
-  background: linear-gradient(180deg, var(--bezel) 0%, var(--bezel-lo) 100%);
-  border: 3px solid var(--ink);
-  border-radius: 16px 16px 40px 16px;
+  background: linear-gradient(180deg, #1e243a 0%, #121626 100%);
+  border: 2px solid var(--border);
+  border-radius: 14px 14px 36px 14px;
   padding: 10px 14px 14px;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 4px 0 rgba(31, 27, 24, 0.2);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.07),
+    0 6px 0 #070910,
+    0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
 .gb-bezel-top {
@@ -276,16 +278,17 @@ html, body {
 .gb-stripe {
   flex: 1;
   height: 5px;
-  border-top: 2px solid var(--red-hi);
-  border-bottom: 2px solid var(--gold-hi);
+  border-top: 2px solid var(--magenta);
+  border-bottom: 2px solid var(--cyan);
+  opacity: 0.85;
 }
 
 .gb-bezel-txt {
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
   letter-spacing: 0.14em;
-  color: #d6cec0;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -305,19 +308,19 @@ html, body {
 }
 
 .gb-led {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #ef4444;
-  border: 1.5px solid #111;
-  box-shadow: 0 0 8px #ef4444;
+  background: var(--magenta);
+  box-shadow: 0 0 10px var(--magenta), 0 0 3px #fff;
 }
 
 .gb-bat-txt {
-  font-size: 7.5px;
-  font-weight: 700;
-  color: #c4bbb0;
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.08em;
 }
 
 .canvas-shell {
@@ -325,10 +328,11 @@ html, body {
   flex: 1;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #141210;
-  border: 3px solid #111;
+  background: #05070e;
+  border: 3px solid #080a12;
   border-radius: 8px;
   overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.2);
   touch-action: none;
 }
 
@@ -343,16 +347,16 @@ html, body {
   display: none;
 }
 
-/* ==================== WARM PAPER-ARCADE DIALOGUE & PERK MODALS ==================== */
+/* ==================== RETRO RPG / AI TERMINAL MODALS ==================== */
 .overlay {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(24, 20, 17, 0.72);
-  backdrop-filter: blur(3px);
-  padding: 10px;
+  background: rgba(7, 9, 16, 0.88);
+  backdrop-filter: blur(4px);
+  padding: 18px;
   z-index: 80;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -369,19 +373,13 @@ html, body {
   max-height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--card-bg);
-  color: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 16px;
-  padding: 12px 16px;
-  box-shadow: 6px 6px 0 var(--ink);
+  background: linear-gradient(180deg, #181e33 0%, #101423 100%);
+  border: 2px solid var(--cyan);
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: 6px 6px 0 #05070e, 0 0 28px rgba(34, 211, 238, 0.16);
   animation: popIn 0.16s ease-out;
   overflow: hidden;
-}
-
-@keyframes popIn {
-  from { opacity: 0; transform: translateY(8px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .card-scroll-body {
@@ -390,26 +388,30 @@ html, body {
   touch-action: pan-y;
   flex: 1;
   min-height: 0;
-  padding-right: 2px;
   scrollbar-width: thin;
-  scrollbar-color: var(--shell-lo) transparent;
+  scrollbar-color: rgba(34, 211, 238, 0.45) transparent;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .card-header {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .portrait {
-  width: 68px;
-  height: 68px;
-  border-radius: 12px;
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
   object-fit: cover;
   object-position: center 20%;
-  border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow: 4px 4px 0 #060810;
   flex-shrink: 0;
 }
 
@@ -422,250 +424,242 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 4px;
-}
-
-.perk-reroll-tag {
-  display: inline-block;
+  font-family: var(--font-mono);
   font-size: 10.5px;
-  color: var(--ink);
-  background: #fef08a;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  padding: 1px 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 5px;
 }
 
 .card h2 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-family: var(--font-pixel);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #070910;
 }
 
 .card p {
   margin: 0;
-  color: var(--ink-soft);
-  line-height: 1.35;
-  font-size: 13px;
-  font-weight: 500;
+  color: #cbd5e1;
+  line-height: 1.45;
+  font-size: 13.5px;
 }
 
 .choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .choice-btn {
   text-align: left;
-  background: var(--card-tint);
-  border: 2.5px solid var(--ink);
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 8px 11px;
+  background: var(--shell-lo);
+  border: 2px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 11px 13px;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.08s ease, background 0.12s ease;
+  box-shadow: 3px 3px 0 #060810;
+  transition: all 0.12s ease;
 }
 
 .choice-btn:hover {
-  background: #fef3c7;
-  transform: translateY(-1px);
+  background: var(--surface);
+  border-color: var(--cyan);
 }
 
 .choice-btn.selected {
-  background: #fde68a;
-  box-shadow: 2px 2px 0 var(--ink);
-  transform: translate(1px, 1px);
+  background: #1c2744;
+  border-color: var(--gold);
+  box-shadow: 3px 3px 0 #060810, 0 0 14px rgba(250, 204, 21, 0.25);
 }
 
 .choice-slot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  display: inline-block;
   font-family: var(--font-pixel);
-  font-size: 8.5px;
-  color: #fff;
-  background: var(--red);
-  border: 2px solid var(--ink);
-  margin-right: 7px;
+  font-size: 8px;
+  color: #090b12;
+  background: var(--cyan);
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-right: 6px;
   vertical-align: middle;
 }
 
 .choice-btn.selected .choice-slot {
-  background: var(--mint);
+  background: var(--gold);
 }
 
 .choice-title {
   font-weight: 700;
-  font-size: 14px;
-  color: var(--ink);
-  margin-bottom: 3px;
+  font-size: 13.5px;
+  color: #fff;
+  margin-bottom: 4px;
 }
 
 .choice-desc {
-  font-size: 12.5px;
-  color: var(--ink-soft);
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .choice-perk {
   display: inline-block;
-  margin-top: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #0f766e;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cyan);
 }
 
 .reaction-box {
-  margin-top: 9px;
-  background: #ecfdf5;
-  border: 2px solid var(--ink);
-  border-radius: 11px;
-  padding: 8px 12px;
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.35;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-left: 4px solid var(--cyan);
+  border-radius: 6px;
+  padding: 9px 12px;
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .card-actions {
-  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 2px dashed var(--shell-lo);
+  margin-top: 14px;
 }
 
 .cta-btn {
   font-family: var(--font-pixel);
-  font-size: 10px;
-  letter-spacing: 0.03em;
-  background: linear-gradient(180deg, var(--mint-hi) 0%, var(--mint) 100%);
-  color: #fff;
-  border: 2.5px solid var(--ink);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fde047 0%, var(--amber) 100%);
+  color: #0b0d14;
+  border: 2px solid #fef08a;
   padding: 12px 18px;
   min-height: 44px;
-  border-radius: 11px;
+  border-radius: 7px;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 4px 0 #78350f;
 }
 
 .cta-btn:disabled {
-  background: var(--shell-lo);
-  color: var(--ink-soft);
-  box-shadow: none;
+  opacity: 0.42;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .cta-btn:active:not(:disabled) {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 2px 0 #78350f;
 }
 
 .cta-secondary {
-  background: var(--card-tint);
-  color: var(--ink);
+  background: var(--surface);
+  color: #fff;
+  border-color: var(--border-hi);
+  box-shadow: 0 4px 0 #070910;
 }
 
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .stat-box {
-  background: var(--card-tint);
-  border: 2px solid var(--ink);
-  border-radius: 10px;
+  background: var(--shell-lo);
+  border: 2px solid var(--border);
+  border-radius: 7px;
   padding: 8px 6px;
   text-align: center;
 }
 
 .stat-val {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--gold);
 }
 
 .stat-lbl {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
   text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
 }
 
-/* Desktop Footer Hint */
+/* Desktop Bottom Telemetry Bar */
 .controls-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  background: var(--card-tint);
-  border: 2px solid var(--ink);
-  border-radius: 11px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--shell-mid);
+  border: 2px solid var(--border);
+  border-radius: 8px;
   padding: 8px 14px;
 }
 
 .status-readout {
-  color: var(--red);
+  color: var(--cyan);
   font-weight: 700;
 }
 
 kbd {
-  background: var(--card-bg);
-  border: 1.5px solid var(--ink);
-  border-bottom-width: 3px;
-  border-radius: 6px;
+  background: var(--shell-lo);
+  border: 1px solid var(--border-hi);
+  border-bottom-width: 2px;
+  border-radius: 4px;
   padding: 1px 6px;
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 700;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
 }
 
-/* High-Score Table */
+/* Retro High-Score Table */
 .lb-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
 .lb-table th, .lb-table td {
   padding: 7px 6px;
   text-align: left;
-  border-bottom: 1.5px solid var(--shell-lo);
+  border-bottom: 1px solid rgba(51, 62, 99, 0.55);
 }
 
 .lb-table th {
-  color: var(--red);
-  font-size: 11px;
+  color: var(--cyan);
+  font-size: 10px;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .lb-table tr:first-child td {
-  background: #fef9c3;
-  font-weight: 700;
+  color: var(--gold);
+  font-weight: 800;
 }
 
 .name-row {
@@ -679,33 +673,45 @@ kbd {
 .name-input {
   flex: 1;
   min-width: 160px;
-  background: #fff;
-  border: 2.5px solid var(--ink);
-  color: var(--ink);
-  border-radius: 10px;
+  background: #080a12;
+  border: 2px solid var(--border-hi);
+  color: var(--cyan);
+  border-radius: 7px;
   padding: 10px 12px;
-  font-family: var(--font-ui);
+  font-family: var(--font-mono);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   outline: none;
   user-select: text;
   -webkit-user-select: text;
 }
 
 .name-input:focus {
-  border-color: var(--red);
+  border-color: var(--gold);
 }
 
-/* ==================== CLASSIC TACTILE GAME BOY CONTROLS ==================== */
+.perk-reroll-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--gold);
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* ==================== RETRO-AI GAME BOY POCKET CONTROLS ==================== */
 .gb-controls {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  background: var(--card-tint);
-  border: 2.5px solid var(--ink);
-  border-radius: 16px 16px 36px 16px;
-  padding: 16px 18px 14px;
+  background: linear-gradient(180deg, var(--shell-hi) 0%, var(--shell-mid) 60%, var(--shell-lo) 100%);
+  border: 2px solid var(--border);
+  border-radius: 14px 14px 40px 14px;
+  padding: 18px 20px 14px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.45);
   touch-action: none;
 }
 
@@ -720,12 +726,12 @@ kbd {
   gap: 12px;
 }
 
-/* Molded Matte-Charcoal Cross (+) D-Pad */
+/* Tactile Matte-Black Cross (+) D-Pad with Phosphor Accents */
 .gb-dpad-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .gb-dpad {
@@ -733,15 +739,15 @@ kbd {
   width: 144px;
   height: 144px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(31, 27, 24, 0.1) 0%, rgba(31, 27, 24, 0.04) 66%, transparent 72%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.09) 0%, rgba(10, 12, 20, 0.55) 66%, transparent 72%);
   touch-action: none;
 }
 
 .dpad-btn {
   position: absolute;
-  border: 2px solid #111;
-  background: linear-gradient(145deg, #3c3835, #211e1c);
-  color: rgba(248, 244, 232, 0.6);
+  border: 1px solid #353f5e;
+  background: linear-gradient(145deg, #252c44, #141826);
+  color: rgba(34, 211, 238, 0.65);
   font-size: 15px;
   font-weight: 900;
   display: flex;
@@ -749,21 +755,22 @@ kbd {
   justify-content: center;
   cursor: pointer;
   touch-action: none;
-  box-shadow: 0 4px 0 #111, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 0 #070910, inset 0 1px 0 rgba(255, 255, 255, 0.12);
   padding: 0;
 }
 
 .dpad-btn.pressed {
-  background: #141210;
-  color: var(--gold-hi);
-  box-shadow: 0 1px 0 #111, inset 0 2px 5px rgba(0, 0, 0, 0.8);
+  background: #0d1220;
+  color: var(--gold);
+  border-color: var(--cyan);
+  box-shadow: 0 1px 0 #070910, 0 0 12px rgba(34, 211, 238, 0.45);
   transform: translateY(2px);
 }
 
-.dpad-up    { top: 4px; left: 48px; width: 48px; height: 50px; border-radius: 8px 8px 0 0; }
-.dpad-down  { bottom: 4px; left: 48px; width: 48px; height: 50px; border-radius: 0 0 8px 8px; }
-.dpad-left  { top: 48px; left: 4px; width: 50px; height: 48px; border-radius: 8px 0 0 8px; }
-.dpad-right { top: 48px; right: 4px; width: 50px; height: 48px; border-radius: 0 8px 8px 0; }
+.dpad-up    { top: 4px; left: 48px; width: 48px; height: 50px; border-radius: 7px 7px 0 0; }
+.dpad-down  { bottom: 4px; left: 48px; width: 48px; height: 50px; border-radius: 0 0 7px 7px; }
+.dpad-left  { top: 48px; left: 4px; width: 50px; height: 48px; border-radius: 7px 0 0 7px; }
+.dpad-right { top: 48px; right: 4px; width: 50px; height: 48px; border-radius: 0 7px 7px 0; }
 
 .dpad-center {
   position: absolute;
@@ -771,7 +778,7 @@ kbd {
   left: 48px;
   width: 48px;
   height: 48px;
-  background: #272422;
+  background: #171c2d;
   pointer-events: none;
 }
 
@@ -780,19 +787,20 @@ kbd {
   position: absolute;
   inset: 11px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #161412, #383431);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+  background: radial-gradient(circle at 35% 35%, #0c0f1a, #242b42);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
 }
 
 .gb-sub-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
   text-transform: uppercase;
 }
 
-/* Classic Angled Famicom Red B & A Buttons */
+/* Classic Angled Magenta B & A Arcade Buttons */
 .gb-ab-wrap {
   display: flex;
   align-items: center;
@@ -803,11 +811,11 @@ kbd {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: rgba(31, 27, 24, 0.08);
-  border: 2px solid rgba(31, 27, 24, 0.14);
+  background: rgba(7, 9, 16, 0.52);
+  border: 1px solid rgba(51, 62, 99, 0.7);
   border-radius: 999px;
   padding: 14px 16px 12px;
-  box-shadow: inset 0 2px 5px rgba(31, 27, 24, 0.14);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.65);
   transform: rotate(-18deg);
 }
 
@@ -815,19 +823,19 @@ kbd {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .gb-round-btn {
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  background: radial-gradient(circle at 32% 28%, var(--red-hi), var(--red) 66%, var(--red-lo) 100%);
+  border: 2px solid #f472b6;
+  background: radial-gradient(circle at 32% 28%, var(--magenta), var(--magenta-deep) 68%, var(--magenta-dark) 100%);
   color: #fff;
   font-family: var(--font-pixel);
   font-size: 16px;
-  box-shadow: 0 5px 0 var(--ink), inset 0 3px 4px rgba(255, 255, 255, 0.35);
+  box-shadow: 0 5px 0 #4d0a27, 0 8px 18px rgba(236, 72, 153, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.3);
   cursor: pointer;
   touch-action: none;
   transform: rotate(18deg);
@@ -835,22 +843,31 @@ kbd {
 
 .gb-round-btn.pressed {
   transform: rotate(18deg) translateY(3px) scale(0.95);
-  box-shadow: 0 2px 0 var(--ink), inset 0 3px 7px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 2px 0 #4d0a27, 0 0 18px rgba(236, 72, 153, 0.65);
+  background: radial-gradient(circle at 32% 28%, #f472b6, var(--magenta));
+}
+
+.gb-btn-letter {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .gb-btn-func {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--card-bg);
-  border: 1.5px solid var(--ink);
-  padding: 2px 7px;
-  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--gold);
+  background: rgba(10, 12, 20, 0.8);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 2px 6px;
+  border-radius: 4px;
   white-space: nowrap;
   transform: rotate(18deg);
 }
 
-/* Angled Rubber Pills + Molded Speaker Slots */
+/* Angled SELECT / START Pills + Speaker Grille */
 .gb-bottom-row {
   display: flex;
   align-items: flex-end;
@@ -870,30 +887,32 @@ kbd {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  transform: rotate(-20deg);
+  transform: rotate(-22deg);
 }
 
 .gb-pill-btn {
   width: 50px;
   height: 15px;
   border-radius: 999px;
-  border: 2px solid var(--ink);
-  background: linear-gradient(180deg, #9b9284, #756d61);
-  box-shadow: 0 3px 0 var(--ink);
+  border: 1px solid var(--border-hi);
+  background: linear-gradient(180deg, #3c486b, #232a42);
+  box-shadow: 0 3px 0 #070910, inset 0 1px 0 rgba(255, 255, 255, 0.22);
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .gb-pill-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
+  box-shadow: 0 1px 0 #070910;
+  border-color: var(--cyan);
 }
 
 .gb-meta-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--muted);
 }
 
 .gb-speaker {
@@ -908,15 +927,15 @@ kbd {
   width: 5px;
   height: 36px;
   border-radius: 999px;
-  background: #b5ab98;
-  border: 1px solid #8c8270;
-  box-shadow: inset 1px 1px 2px rgba(31, 27, 24, 0.45);
+  background: #090b12;
+  border: 1px solid #28314d;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.9);
 }
 
-/* ==================== FULLSCREEN WARM HANDHELD ON PHONES ==================== */
+/* ==================== FULLSCREEN RETRO-AI HANDHELD ON PHONES ==================== */
 @media (max-width: 768px) {
   html, body {
-    background: var(--shell);
+    background: var(--shell-lo);
     height: 100dvh;
     overflow: hidden;
   }
@@ -925,27 +944,30 @@ kbd {
     width: 100%;
     height: 100dvh;
     max-width: none;
-    margin: 0;
     padding: 0;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
     gap: 0;
+    background-color: var(--shell-mid);
+    background-image:
+      radial-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+      linear-gradient(180deg, var(--shell-hi) 0%, var(--shell-mid) 45%, var(--shell-lo) 100%);
+    background-size: 16px 16px, 100% 100%;
     overflow: hidden;
   }
 
   .topbar {
-    background: rgba(255, 253, 247, 0.65);
-    border-bottom: 2px solid rgba(31, 27, 24, 0.14);
-    padding: 6px 10px 4px;
+    background: rgba(10, 12, 20, 0.62);
+    border: none;
+    border-bottom: 2px solid var(--border);
+    border-radius: 0;
+    padding: 6px 10px 6px;
+    box-shadow: none;
     gap: 6px;
     flex-shrink: 0;
   }
 
-  .cart-icon,
-  .brand .sub {
+  .badge {
     display: none;
   }
 
@@ -955,9 +977,7 @@ kbd {
 
   .btn {
     padding: 5px 8px;
-    font-size: 11.5px;
-    border-width: 2px;
-    box-shadow: 0 2px 0 var(--ink);
+    font-size: 11px;
   }
 
   .btn-primary {
@@ -966,22 +986,13 @@ kbd {
   }
 
   .timer-pill {
-    font-size: 9px;
-    padding: 5px 6px;
-    border-width: 2px;
+    font-size: 10.5px;
+    padding: 4px 6px;
   }
 
   .pill {
-    padding: 4px 10px;
-    font-size: 12px;
-    border-width: 2px;
-    box-shadow: 0 2px 0 var(--ink);
-  }
-
-  .pill .st-num {
-    width: 17px;
-    height: 17px;
-    font-size: 10px;
+    padding: 5px 8px;
+    font-size: 10.5px;
   }
 
   .stage-wrap {
@@ -995,8 +1006,9 @@ kbd {
   }
 
   .gb-screen-bezel {
-    border-radius: 12px 12px 30px 12px;
-    padding: 7px 9px 10px;
+    border-radius: 10px 10px 28px 10px;
+    padding: 7px 8px 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), 0 4px 0 #070910;
     flex-shrink: 0;
   }
 
@@ -1006,7 +1018,7 @@ kbd {
   }
 
   .gb-bezel-txt {
-    font-size: 8px;
+    font-size: 7.5px;
     letter-spacing: 0.1em;
   }
 
@@ -1020,7 +1032,7 @@ kbd {
 
   .gb-logo-bar {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
     padding: 6px 6px 2px;
     flex-shrink: 0;
@@ -1028,24 +1040,23 @@ kbd {
 
   .gb-nintendo {
     font-family: var(--font-pixel);
-    font-size: 8px;
-    color: var(--ink);
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    padding: 2px 7px;
+    font-size: 8.5px;
+    color: var(--cyan);
+    border: 1.5px solid var(--cyan);
+    border-radius: 4px;
+    padding: 3px 6px;
   }
 
   .gb-model {
-    font-family: var(--font-ui);
-    font-size: 16px;
-    font-weight: 700;
-    font-style: italic;
-    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--text);
   }
 
-  .gb-color-tag {
-    color: var(--red);
-    font-style: normal;
+  .gb-ai-tag {
+    color: var(--gold);
   }
 
   .gb-controls {
@@ -1054,6 +1065,7 @@ kbd {
     background: transparent;
     border: none;
     border-radius: 0;
+    box-shadow: none;
     padding: 8px 4px 4px;
     justify-content: space-evenly;
   }
@@ -1062,7 +1074,7 @@ kbd {
     display: none;
   }
 
-  /* Crisp Mobile Modals */
+  /* Crisp Fullscreen Mobile Modals (zero scroll bugs!) */
   .overlay {
     position: fixed;
     inset: 0;
@@ -1082,7 +1094,19 @@ kbd {
   .card {
     padding: 14px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
     max-height: calc(100dvh - 28px);
+    overflow: hidden;
+  }
+
+  .card-scroll-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    flex: 1;
+    min-height: 0;
+    padding-right: 2px;
   }
 
   .card-header {
@@ -1093,27 +1117,27 @@ kbd {
   .portrait {
     width: 58px;
     height: 58px;
-    border-radius: 10px;
+    border-radius: 7px;
   }
 
   .card h2 {
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1.45;
   }
 
   .card p {
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: 12.5px;
+    line-height: 1.38;
   }
 
   .choices {
     grid-template-columns: 1fr;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 10px;
   }
 
   .choice-btn {
-    padding: 9px 11px;
+    padding: 10px 11px;
   }
 
   .stat-grid {
@@ -1122,6 +1146,10 @@ kbd {
   }
 
   .card-actions {
+    flex-shrink: 0;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(51, 62, 99, 0.7);
     justify-content: stretch;
   }
 
@@ -1129,11 +1157,11 @@ kbd {
     flex: 1;
     text-align: center;
     padding: 12px 10px;
-    font-size: 9.5px;
+    font-size: 10px;
   }
 }
 
-/* ==================== PHONE LANDSCAPE ==================== */
+/* ==================== PHONE LANDSCAPE HANDHELD MODE ==================== */
 @media (max-height: 480px) and (orientation: landscape) {
   .gb-logo-bar,
   .gb-bezel-top,
@@ -1173,6 +1201,6 @@ kbd {
   .gb-dpad-wrap,
   .gb-ab-wrap {
     pointer-events: auto;
-    opacity: 0.85;
+    opacity: 0.82;
   }
 }
