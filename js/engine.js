@@ -174,7 +174,7 @@ window.KHA.Engine = (() => {
           <div class="reaction-box">${choice.reaction}</div>
         `;
         launchBtn.disabled = false;
-        launchBtn.textContent = `▶ START STAGE 0${levelNum}`;
+        launchBtn.textContent = `▶ LET'S GO! (LVL ${levelNum})`;
         launchBtn.onclick = () => {
           window.KHA.Audio.sfx.approve();
           startLevel(levelNum);
@@ -255,7 +255,7 @@ window.KHA.Engine = (() => {
         <div class="card-header">
           <img class="portrait" src="assets/kha-buzz.jpg" alt="Kha" />
           <div>
-            <div class="chapter-tag" style="color:#f87171;">WIPEOUT ON LEVEL ${state.levelNum}</div>
+            <div class="chapter-tag" style="color:#d62839;">WIPEOUT ON LEVEL ${state.levelNum}</div>
             <h2>Kha Got Caught Lackin'</h2>
             <p>${reasonText}</p>
           </div>
@@ -282,7 +282,7 @@ window.KHA.Engine = (() => {
           <div class="card-header">
             <img class="portrait" src="assets/kha-peace.jpg" alt="Kha in Mongolia" />
             <div>
-              <div class="chapter-tag" style="color:#5eead4;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
+              <div class="chapter-tag" style="color:#15803d;">MONGOLIA ACHIEVED 🇲🇳✌️</div>
               <h2>${rank}</h2>
               <p>${summaryText} Vietnam → Arlington → Amazon → Bali → 50 Empty-Bar Squats & ER Escape with Omar → Mongolia complete!</p>
             </div>
@@ -298,7 +298,7 @@ window.KHA.Engine = (() => {
             <button type="button" class="cta-btn" id="btn-save-score">🏆 Save</button>
             <button type="button" class="cta-btn cta-secondary" id="btn-copy-score">📋 Copy</button>
           </div>
-          <div id="share-feedback" style="margin-top:8px;font-size:12px;color:#5eead4;"></div>
+          <div id="share-feedback" style="margin-top:8px;font-size:12.5px;font-weight:700;color:#15803d;"></div>
         </div>
         <div class="card-actions">
           <button type="button" class="cta-btn cta-secondary" id="btn-view-lb">🏆 Board</button>
@@ -415,7 +415,7 @@ window.KHA.Engine = (() => {
     window.KHA.Audio.stopBgm();
     updatePills();
     hideOverlay();
-    statusHint.textContent = 'READY // SELECT STAGE OR PRESS PLAY';
+    statusHint.textContent = 'Pick a chapter or hit Play!';
   }
 
   function drawTitleScreen(dt) {
@@ -655,12 +655,12 @@ window.KHA.Engine = (() => {
     if (!btnA || !btnB) return;
 
     const presets = {
-      1: { a: { key: 'Space', label: 'JUMP' }, b: { key: 'ArrowDown', label: 'DUCK' }, sel: 'BOARD', joy: 'D-PAD MOVE' },
+      1: { a: { key: 'Space', label: 'JUMP' }, b: { key: 'ArrowDown', label: 'DUCK' }, sel: 'SCORES', joy: 'MOVE' },
       2: { a: { key: 'ArrowRight', label: 'HALAL ✓' }, b: { key: 'ArrowLeft', label: 'REJECT ✕' }, sel: 'BOSS/☕', joy: '◀ NO • ▶ YES • ▲ ☕' },
-      3: { a: { key: 'Space', label: 'PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'BOARD', joy: 'SNEAK D-PAD' },
-      4: { a: { key: 'Space', label: 'HIT/JMP' }, b: { key: 'Enter', label: 'DAP' }, sel: 'BOARD', joy: 'MOVE / ATV' },
-      5: { a: { key: 'Space', label: 'SQUAT/✋' }, b: { key: 'Space', label: 'SQUAT/✋' }, sel: 'BOARD', joy: 'ER ESCAPE' },
-      6: { a: { key: 'Space', label: 'GALLOP' }, b: { key: 'Space', label: 'BOOST' }, sel: 'BOARD', joy: 'RIDE HORSE' }
+      3: { a: { key: 'Space', label: 'PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'SCORES', joy: 'SNEAK' },
+      4: { a: { key: 'Space', label: 'HIT/JMP' }, b: { key: 'Enter', label: 'DAP' }, sel: 'SCORES', joy: 'MOVE / ATV' },
+      5: { a: { key: 'Space', label: 'SQUAT/✋' }, b: { key: 'Space', label: 'SQUAT/✋' }, sel: 'SCORES', joy: 'ER ESCAPE' },
+      6: { a: { key: 'Space', label: 'GALLOP' }, b: { key: 'Space', label: 'BOOST' }, sel: 'SCORES', joy: 'RIDE HORSE' }
     };
 
     const cfg = presets[levelNum] || presets[1];
