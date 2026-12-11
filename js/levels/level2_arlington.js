@@ -1,4 +1,4 @@
-// LEVEL 2: ARLINGTON APARTMENT — "Halal Vote" Slave Labor (Desk Multitasking Chaos)
+// LEVEL 2: ARLINGTON APARTMENT — HalalVote Slave Labor (Simplified: Vote + Caffeine + B & Y Whipping!)
 window.KHA = window.KHA || {};
 
 window.KHA.Level2 = (() => {
@@ -21,31 +21,26 @@ window.KHA.Level2 = (() => {
     { name: 'Crystal City Pub', item: 'Rum-Glazed Ham Sliders', note: 'Happy hour special', halal: false }
   ];
 
-  const BOSS_PINGS = [
-    'B: KHA U UP?? PUSH 100 MORE HALALVOTE!!',
-    'Y: WHY IS YOUR SLACK DOT YELLOW KHA?!',
-    'B: THIS IS "UNPAID EQUITY EXPERIENCE" 💀',
-    'Y: STOP SLACKING AND VERIFY SHAWARMA!!',
-    'B: NO SLEEP TIL ARLINGTON IS 100% HALAL!'
-  ];
-
   const WHIP_COMMENTS = [
     { who: 'B', text: 'FASTER KHA! HALALVOTE NEEDS 500 MORE!' },
     { who: 'Y', text: 'WHY ARE YOU BLINKING?! KEEP CLICKING!' },
     { who: 'B', text: 'NO BREAKS! WE LAUNCH AT 3 AM!' },
     { who: 'Y', text: 'ARLINGTON RENT DUE — WORK HARDER! 💀' },
     { who: 'B', text: 'IS THAT CHICKEN ZABIHA OR NOT?!' },
-    { who: 'Y', text: 'SLAVE LABOR BUILDS CHARACTER KHA!' }
+    { who: 'Y', text: 'SLAVE LABOR BUILDS CHARACTER KHA!' },
+    { who: 'B', text: 'THIS IS "UNPAID EQUITY EXPERIENCE" 💀' },
+    { who: 'Y', text: 'STOP CHUGGING COFFEE AND CLICK!!' }
   ];
 
   function create(engine, perks) {
     const W = engine.W;
     const H = engine.H;
-    const quota = 15;
+    const quota = 14;
     let approvedCount = 0;
     let mistakes = 0;
     const maxMistakes = 4;
-    let timeLeft = 65;
+    const startTime = perks.l2ExtraTime ? 75 : 60;
+    let timeLeft = startTime;
     let caffeine = 100;
     let score = 0;
     let streak = 0;
@@ -58,22 +53,14 @@ window.KHA.Level2 = (() => {
     const deck = [...TICKETS].sort(() => Math.random() - 0.5);
     let currentTicket = deck[0];
 
-    // Boss Slack Ping state
-    let slackActive = false;
-    let slackText = '';
-    let slackTimer = 0;
-    let slackMax = perks.l2SlackMercy ? 8.5 : 5.5;
-    let nextSlackIn = 5.5;
-
     // B & Y live whipping + roasting state!
-    let whipTimer = 2.4;
-    let activeWhip = { who: null, anim: 0, text: '', textTimer: 0 };
+    let whipTimer = 2.0;
+    let activeWhip = { who: 'B', anim: 0, text: 'FASTER KHA! VERIFY THESE SPOTS!', textTimer: 2.5 };
 
-    // Button hitboxes for mouse users too
-    const btnReject = { x: 265, y: 332, w: 185, h: 52 };
-    const btnApprove = { x: 475, y: 332, w: 185, h: 52 };
-    const btnCoffee = { x: 64, y: 350, w: 118, h: 118 };
-    const btnSlack = { x: 678, y: 120, w: 256, h: 120 };
+    // Clean, spacious button hitboxes (mouse & touch tap!)
+    const btnReject = { x: 256, y: 332, w: 192, h: 54 };
+    const btnApprove = { x: 472, y: 332, w: 192, h: 54 };
+    const btnCoffee = { x: 56, y: 344, w: 132, h: 124 };
 
     function inRect(mx, my, r) {
       return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h;
@@ -91,13 +78,13 @@ window.KHA.Level2 = (() => {
       if (votedHalal === currentTicket.halal) {
         approvedCount++;
         streak++;
-        const pts = 80 + streak * 15;
+        const pts = (perks.l2ScoreBoost ? 105 : 80) + streak * 15;
         score += pts;
         flashColor = '#22c55e';
         flashTimer = 0.22;
         engine.sfx.approve();
-        engine.spawnPopup(465, 225, `VERIFIED! +${pts} (${streak}x)`, '#4ade80');
-        engine.spawnParticles(465, 270, '#4ade80', 10, 140);
+        engine.spawnPopup(460, 222, `VERIFIED! +${pts} (${streak}x)`, '#4ade80');
+        engine.spawnParticles(460, 268, '#4ade80', 10, 140);
       } else {
         mistakes++;
         streak = 0;
@@ -105,13 +92,15 @@ window.KHA.Level2 = (() => {
         flashTimer = 0.35;
         engine.sfx.reject();
         engine.addShake(9);
-        engine.spawnPopup(465, 225, currentTicket.halal ? 'BRO THAT WAS HALAL! ❌' : 'HARAM SLIPPED THROUGH! 💀', '#f87171');
+        engine.spawnPopup(460, 222, currentTicket.halal ? 'BRO THAT WAS HALAL! ❌' : 'HARAM SLIPPED THROUGH! 💀', '#f87171');
         if (mistakes >= maxMistakes) {
-          engine.failLevel('Too many Halal Vote database errors! The Arlington startup fired Kha at 3:14 AM.');
+          engine.failLevel('Too many HalalVote errors! B & Y locked Kha in the Arlington apartment for another 12-hour shift.');
           return;
         }
       }
       if (approvedCount >= quota) {
+        engine.setButtonAlert('a', false);
+        engine.setButtonAlert('b', false);
         engine.completeLevel(
           score + Math.floor(timeLeft * 12),
           `Kha survived B & Y's HalalVote whipping session with ${approvedCount} verified entries and escaped to an Amazon job offer!`
@@ -122,33 +111,24 @@ window.KHA.Level2 = (() => {
     }
 
     function chugCoffee() {
-      caffeine = Math.min(100, caffeine + 36);
+      caffeine = Math.min(100, caffeine + 38);
       khaBounce = 1.2;
       engine.sfx.pickup();
-      engine.spawnPopup(125, 340, 'CÀ PHÊ BOOST ☕', '#fbbf24');
-      engine.spawnParticles(125, 385, '#fbbf24', 8, 110);
-    }
-
-    function replySlack() {
-      if (!slackActive) return;
-      slackActive = false;
-      score += 120;
-      nextSlackIn = 6.5 + Math.random() * 3.5;
-      engine.sfx.approve();
-      engine.spawnPopup(800, 165, '"ON IT BOSS 💀" +120', '#38bdf8');
+      engine.spawnPopup(122, 332, 'CÀ PHÊ BOOST ☕', '#fbbf24');
+      engine.spawnParticles(122, 382, '#fbbf24', 8, 110);
     }
 
     function update(dt) {
       timeLeft -= dt;
       if (timeLeft <= 0) {
-        engine.failLevel('3:00 AM deadline hit before the Halal Vote quota was done!');
+        engine.failLevel('3:00 AM deadline hit before the HalalVote quota was done!');
         return;
       }
 
-      const drain = perks.l2CaffeineBoost ? 5.2 : 7.6;
+      const drain = perks.l2CaffeineBoost ? 5.0 : 7.4;
       caffeine -= drain * dt;
       if (caffeine <= 0) {
-        engine.failLevel('Kha passed out face-down on the keyboard in his Arlington apartment!');
+        engine.failLevel('Kha ran out of caffeine and passed out face-down on the keyboard!');
         return;
       }
 
@@ -162,58 +142,100 @@ window.KHA.Level2 = (() => {
       whipTimer -= dt;
       if (whipTimer <= 0) {
         const line = WHIP_COMMENTS[Math.floor(Math.random() * WHIP_COMMENTS.length)];
-        activeWhip = { who: line.who, anim: 1, text: line.text, textTimer: 2.8 };
-        whipTimer = 3.2 + Math.random() * 1.8;
+        activeWhip = { who: line.who, anim: 1, text: line.text, textTimer: 2.9 };
+        whipTimer = 3.0 + Math.random() * 1.8;
         khaBounce = 0.85;
         engine.sfx.punch();
-        engine.spawnPopup(790, 412, '*CRACK!* 💥', '#f87171');
+        engine.spawnPopup(804, 410, '*CRACK!* 💥', '#f87171');
       }
 
-      // Slack ping timer
-      if (!slackActive) {
-        nextSlackIn -= dt;
-        if (nextSlackIn <= 0) {
-          slackActive = true;
-          slackText = BOSS_PINGS[Math.floor(Math.random() * BOSS_PINGS.length)];
-          slackTimer = slackMax;
-          engine.sfx.slack();
-        }
-      } else {
-        slackTimer -= dt;
-        if (slackTimer <= 0) {
-          slackActive = false;
-          mistakes++;
-          nextSlackIn = 6.5;
-          engine.sfx.hurt();
-          engine.addShake(8);
-          engine.spawnPopup(800, 165, 'IGNORED BOSS! -1 STRIKE', '#f87171');
-          if (mistakes >= maxMistakes) {
-            engine.failLevel('Boss saw your Slack dot turn yellow and called an emergency 3 AM standup.');
-            return;
-          }
-        }
-      }
+      // Pulse Game Boy coffee buttons when Awake drops below 40%!
+      const lowCaf = caffeine < 40;
+      engine.setButtonAlert('a', lowCaf);
+      engine.setButtonAlert('b', lowCaf);
 
-      // Live Game Boy button pulse alerts for Boss Slack (A) & Low Caffeine (B)!
-      engine.setButtonAlert('a', slackActive);
-      engine.setButtonAlert('b', caffeine < 40);
-
-      // Keyboard & Game Boy input (◀/A Reject, ▶/D Halal, B/E/▲ Coffee, A/Space/▼ Slack!)
+      // Simplified Controls: ◀/A = Reject, ▶/D = Halal, E/Space/▲/W = Chug Coffee!
       if (engine.wasPressed('ArrowLeft') || engine.wasPressed('KeyA')) handleDecision(false);
       if (engine.wasPressed('ArrowRight') || engine.wasPressed('KeyD')) handleDecision(true);
-      if (engine.wasPressed('KeyE') || engine.wasPressed('ArrowUp') || engine.wasPressed('KeyW')) chugCoffee();
-      if (engine.wasPressed('Space') || engine.wasPressed('ArrowDown') || engine.wasPressed('KeyS')) {
-        if (slackActive) replySlack();
+      if (engine.wasPressed('KeyE') || engine.wasPressed('Space') || engine.wasPressed('ArrowUp') || engine.wasPressed('KeyW')) {
+        chugCoffee();
       }
 
-      // Mouse input
+      // Direct screen tap / mouse click
       if (engine.mouse.clicked) {
         const { x, y } = engine.mouse;
         if (inRect(x, y, btnReject)) handleDecision(false);
         else if (inRect(x, y, btnApprove)) handleDecision(true);
         else if (inRect(x, y, btnCoffee)) chugCoffee();
-        else if (slackActive && inRect(x, y, btnSlack)) replySlack();
       }
+    }
+
+    function drawBoss(ctx, x, y, name, shirtColor, isWhipping) {
+      ctx.save();
+      ctx.translate(x, y);
+      const bob = Math.sin(Date.now() / 180 + x) * 3;
+      ctx.translate(0, bob);
+
+      // Torso
+      ctx.fillStyle = shirtColor;
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(-16, -42, 32, 34, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = '#d49a73';
+      ctx.beginPath();
+      ctx.ellipse(0, -58, 15, 17, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Hair & beard
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath(); ctx.arc(0, -64, 15, Math.PI, 0); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -50, 12, 0.15, Math.PI - 0.15); ctx.fill();
+      // Angry boss brows + eyes
+      ctx.fillStyle = '#111';
+      ctx.fillRect(-7, -61, 4, 3);
+      ctx.fillRect(3, -61, 4, 3);
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-9, -65); ctx.lineTo(-2, -62);
+      ctx.moveTo(9, -65); ctx.lineTo(2, -62);
+      ctx.stroke();
+
+      // Animated leather whip cracking toward Kha!
+      const whipDir = x < 804 ? 1 : -1;
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      if (isWhipping) {
+        ctx.moveTo(12 * whipDir, -30);
+        ctx.quadraticCurveTo(38 * whipDir, -72, 64 * whipDir, -14);
+      } else {
+        ctx.moveTo(12 * whipDir, -26);
+        ctx.quadraticCurveTo(24 * whipDir, -12, 20 * whipDir, 6);
+      }
+      ctx.stroke();
+      if (isWhipping) {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(64 * whipDir, -14, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Boss Name Tag
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.roundRect(-24, -94, 48, 16, 5);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = '900 10px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(name, 0, -82);
+      ctx.restore();
     }
 
     function draw(ctx) {
@@ -225,22 +247,21 @@ window.KHA.Level2 = (() => {
       ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 6;
-      ctx.fillRect(36, 62, 188, 175);
-      ctx.strokeRect(36, 62, 188, 175);
-      // Distant skyline lights
+      ctx.fillRect(34, 64, 186, 175);
+      ctx.strokeRect(34, 64, 186, 175);
       ctx.fillStyle = '#1e293b';
-      ctx.fillRect(48, 150, 34, 84);
-      ctx.fillRect(90, 124, 44, 110);
-      ctx.fillRect(142, 142, 36, 92);
-      ctx.fillRect(184, 162, 32, 72);
+      ctx.fillRect(46, 152, 34, 84);
+      ctx.fillRect(88, 126, 44, 110);
+      ctx.fillRect(140, 144, 36, 92);
+      ctx.fillRect(182, 164, 32, 72);
       ctx.fillStyle = '#fde047';
       for (let i = 0; i < 16; i++) {
-        ctx.fillRect(54 + (i * 23) % 150, 136 + ((i * 19) % 75), 5, 5);
+        ctx.fillRect(52 + (i * 23) % 150, 138 + ((i * 19) % 75), 5, 5);
       }
       ctx.fillStyle = '#94a3b8';
       ctx.font = 'bold 10px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('ARLINGTON, VA • 2:47 AM', 130, 82);
+      ctx.fillText('ARLINGTON, VA • 2:47 AM', 127, 84);
 
       // Desk surface
       ctx.fillStyle = '#3f2e21';
@@ -248,22 +269,22 @@ window.KHA.Level2 = (() => {
       ctx.fillStyle = '#5c4033';
       ctx.fillRect(0, 412, W, 10);
 
-      // Main Center Monitor (HALAL VOTE ADMIN PORTAL)
+      // Main Center Monitor (HALALVOTE VERIFICATION QUEUE)
       ctx.fillStyle = '#0b1120';
       ctx.strokeStyle = '#475569';
       ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.roundRect(245, 76, 435, 326, 14);
+      ctx.roundRect(236, 76, 448, 328, 14);
       ctx.fill();
       ctx.stroke();
 
       // Monitor top bar
       ctx.fillStyle = '#065f46';
-      ctx.fillRect(248, 79, 429, 36);
+      ctx.fillRect(239, 79, 442, 36);
       ctx.fillStyle = '#ecfdf5';
       ctx.font = '900 15px sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('HALAL VOTE™ — UNPAID VERIFICATION QUEUE', 264, 102);
+      ctx.fillText('HALALVOTE™ — VERIFICATION QUEUE', 256, 102);
 
       // Ticket Card inside Monitor
       ctx.save();
@@ -273,30 +294,30 @@ window.KHA.Level2 = (() => {
       ctx.strokeStyle = flashTimer > 0 ? flashColor : '#38bdf8';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(272, 132, 381, 182, 12);
+      ctx.roundRect(262, 132, 396, 182, 12);
       ctx.fill();
       ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#94a3b8';
       ctx.font = 'bold 12px sans-serif';
-      ctx.fillText(`SUBMISSION #${1042 + queueIdx}`, 462, 158);
+      ctx.fillText(`SUBMISSION #${1042 + queueIdx}`, 460, 158);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 23px sans-serif';
-      ctx.fillText(currentTicket.name, 462, 196);
+      ctx.fillText(currentTicket.name, 460, 196);
 
       ctx.fillStyle = '#fbbf24';
       ctx.font = 'bold 17px sans-serif';
-      ctx.fillText(currentTicket.item, 462, 232);
+      ctx.fillText(currentTicket.item, 460, 232);
 
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '14px sans-serif';
-      ctx.fillText(`Notes: ${currentTicket.note}`, 462, 268);
+      ctx.fillText(`Notes: ${currentTicket.note}`, 460, 268);
 
       ctx.fillStyle = '#64748b';
       ctx.font = 'bold 11px sans-serif';
-      ctx.fillText('IS THIS LEGIT HALAL OR SUS?', 462, 298);
+      ctx.fillText('IS THIS LEGIT HALAL OR SUS?', 460, 298);
       ctx.restore();
 
       // Reject & Approve Buttons on Monitor
@@ -307,140 +328,63 @@ window.KHA.Level2 = (() => {
       ctx.fillStyle = '#fff';
       ctx.font = '900 15px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('✕ REJECT [A / ←]', btnReject.x + btnReject.w / 2, btnReject.y + 32);
+      ctx.fillText('✕ REJECT [← / A]', btnReject.x + btnReject.w / 2, btnReject.y + 33);
 
       ctx.fillStyle = '#16a34a';
       ctx.beginPath();
       ctx.roundRect(btnApprove.x, btnApprove.y, btnApprove.w, btnApprove.h, 10);
       ctx.fill();
       ctx.fillStyle = '#fff';
-      ctx.fillText('✓ HALAL [D / →]', btnApprove.x + btnApprove.w / 2, btnApprove.y + 32);
+      ctx.fillText('✓ HALAL [→ / D]', btnApprove.x + btnApprove.w / 2, btnApprove.y + 33);
 
-      // Left side: Vietnamese Iced Coffee Cup (Press E or Click!)
+      // Left side: Vietnamese Iced Coffee Cup (Press E / Space / A / B or Tap!)
       ctx.save();
-      ctx.fillStyle = caffeine < 30 ? 'rgba(239,68,68,0.28)' : 'rgba(251,191,36,0.14)';
-      ctx.strokeStyle = caffeine < 30 ? '#ef4444' : '#f59e0b';
-      ctx.lineWidth = 2.5;
+      const urgentCaf = caffeine < 40;
+      ctx.fillStyle = urgentCaf ? 'rgba(239,68,68,0.28)' : 'rgba(251,191,36,0.14)';
+      ctx.strokeStyle = urgentCaf ? '#ef4444' : '#f59e0b';
+      ctx.lineWidth = urgentCaf ? 3.5 : 2.5;
       ctx.beginPath();
       ctx.roundRect(btnCoffee.x, btnCoffee.y, btnCoffee.w, btnCoffee.h, 14);
       ctx.fill();
       ctx.stroke();
-      // Cup drawing
       ctx.fillStyle = '#d97706';
-      ctx.fillRect(96, 376, 52, 56);
+      ctx.fillRect(96, 372, 52, 56);
       ctx.fillStyle = '#fef3c7';
-      ctx.fillRect(96, 376, 52, 16);
+      ctx.fillRect(96, 372, 52, 16);
       ctx.fillStyle = '#22c55e';
-      ctx.fillRect(118, 355, 6, 26);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 12px sans-serif';
+      ctx.fillRect(118, 352, 6, 26);
+      ctx.fillStyle = urgentCaf ? '#fef08a' : '#fff';
+      ctx.font = '900 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('☕ COFFEE [E / B]', 123, 454);
+      ctx.fillText(urgentCaf ? 'DRINK NOW! ☕' : '☕ COFFEE [E]', 122, 454);
       ctx.restore();
 
-      // Right Side: Boss Slack Monitor!
+      // Right Side: Live B & Y Boss Commentary Panel (cleanly replaces old Slack monitor!)
       ctx.save();
-      ctx.fillStyle = slackActive ? '#450a0a' : '#0f172a';
-      ctx.strokeStyle = slackActive ? '#ef4444' : '#334155';
-      ctx.lineWidth = 4;
+      ctx.fillStyle = '#1e1b2e';
+      ctx.strokeStyle = activeWhip.anim > 0.2 ? '#ef4444' : '#475569';
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(btnSlack.x, btnSlack.y, btnSlack.w, btnSlack.h, 12);
+      ctx.roundRect(698, 128, 242, 108, 12);
       ctx.fill();
       ctx.stroke();
       ctx.textAlign = 'center';
-      if (slackActive) {
-        ctx.fillStyle = '#fca5a5';
-        ctx.font = '900 13px sans-serif';
-        ctx.fillText('🔔 SLACK PING — REPLY NOW!', 806, 146);
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText(slackText.slice(0, 30), 806, 174);
-        ctx.fillText(slackText.slice(30), 806, 192);
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '900 13px sans-serif';
-        ctx.fillText('PRESS [SPACE / A] OR TAP!', 806, 224);
-        engine.drawHudBar(694, 248, 224, 14, slackTimer / slackMax, '#ef4444', '');
-      } else {
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 13px sans-serif';
-        ctx.fillText('SLACK: Quiet for now...', 806, 185);
-      }
+      ctx.fillStyle = '#f87171';
+      ctx.font = '900 11px sans-serif';
+      ctx.fillText(`🔥 BOSS ${activeWhip.who || 'B'} SAYS:`, 819, 152);
+      ctx.fillStyle = '#fef9c3';
+      ctx.font = 'bold 12px sans-serif';
+      const msg = activeWhip.text || 'KEEP CLICKING KHA!';
+      ctx.fillText(msg.slice(0, 26), 819, 180);
+      ctx.fillText(msg.slice(26), 819, 200);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillText('VOTE ◀ / ▶ • STAY AWAKE ☕', 819, 224);
       ctx.restore();
 
-      // B & Y hovering behind Kha with whips & roasting him!
-      function drawBoss(x, y, name, shirtColor, isWhipping) {
-        ctx.save();
-        ctx.translate(x, y);
-        const bob = Math.sin(Date.now() / 180 + x) * 3;
-        ctx.translate(0, bob);
-
-        // Torso
-        ctx.fillStyle = shirtColor;
-        ctx.strokeStyle = '#111';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(-16, -42, 32, 34, 8);
-        ctx.fill();
-        ctx.stroke();
-
-        // Head
-        ctx.fillStyle = '#d49a73';
-        ctx.beginPath();
-        ctx.ellipse(0, -58, 15, 17, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Hair & beard
-        ctx.fillStyle = '#18181b';
-        ctx.beginPath();
-        ctx.arc(0, -64, 15, Math.PI, 0);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, -50, 12, 0.15, Math.PI - 0.15);
-        ctx.fill();
-        // Angry boss brows + eyes
-        ctx.fillStyle = '#111';
-        ctx.fillRect(-7, -61, 4, 3);
-        ctx.fillRect(3, -61, 4, 3);
-        ctx.strokeStyle = '#111';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-9, -65); ctx.lineTo(-2, -62);
-        ctx.moveTo(9, -65); ctx.lineTo(2, -62);
-        ctx.stroke();
-
-        // Whip arm & animated leather whip cracking toward Kha!
-        ctx.strokeStyle = '#78350f';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        if (isWhipping) {
-          ctx.moveTo(12, -30);
-          ctx.quadraticCurveTo(38, -72, 68, -14);
-        } else {
-          ctx.moveTo(12, -26);
-          ctx.quadraticCurveTo(26, -12, 22, 6);
-        }
-        ctx.stroke();
-        if (isWhipping) {
-          ctx.fillStyle = '#fde047';
-          ctx.beginPath();
-          ctx.arc(68, -14, 7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Boss Name Tag
-        ctx.fillStyle = '#dc2626';
-        ctx.beginPath();
-        ctx.roundRect(-28, -94, 56, 16, 5);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.font = '900 10px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(name, 0, -82);
-        ctx.restore();
-      }
-
-      drawBoss(718, 492, 'B', '#1e3a8a', activeWhip.who === 'B' && activeWhip.anim > 0.2);
-      drawBoss(894, 496, 'Y', '#7f1d1d', activeWhip.who === 'Y' && activeWhip.anim > 0.2);
+      // B & Y hovering on either side of Kha with whips!
+      drawBoss(ctx, 722, 492, 'B', '#1e3a8a', activeWhip.who === 'B' && activeWhip.anim > 0.2);
+      drawBoss(ctx, 892, 496, 'Y', '#7f1d1d', activeWhip.who === 'Y' && activeWhip.anim > 0.2);
 
       // Buzzcut Helly Hansen Kha trapped between B & Y grinding HalalVote!
       window.KHA.Assets.drawKha(ctx, 804, 515 - khaBounce * 10, {
@@ -451,31 +395,10 @@ window.KHA.Level2 = (() => {
         walkPhase: Date.now() / 110
       });
 
-      // Comic Speech Bubble from B or Y roasting Kha!
-      if (activeWhip.textTimer > 0 && activeWhip.text) {
-        const bx = activeWhip.who === 'B' ? 755 : 805;
-        ctx.save();
-        ctx.fillStyle = '#fef9c3';
-        ctx.strokeStyle = '#111827';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(674, 282, 266, 46, 10);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#dc2626';
-        ctx.font = '900 10px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${activeWhip.who} (WHIPPING KHA):`, 807, 298);
-        ctx.fillStyle = '#111827';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.fillText(activeWhip.text.slice(0, 36), 807, 316);
-        ctx.restore();
-      }
-
       // Top HUD
       engine.drawHudBar(20, 16, 240, 24, approvedCount / quota, '#22c55e', `HALAL QUOTA: ${approvedCount} / ${quota}`);
-      engine.drawHudBar(278, 16, 220, 24, caffeine / 100, caffeine < 30 ? '#ef4444' : '#f59e0b', `AWAKE: ${Math.ceil(caffeine)}%`);
-      engine.drawHudBar(516, 16, 190, 24, timeLeft / 65, '#38bdf8', `3AM DEADLINE: ${Math.ceil(timeLeft)}s`);
+      engine.drawHudBar(278, 16, 220, 24, caffeine / 100, caffeine < 40 ? '#ef4444' : '#f59e0b', `AWAKE: ${Math.ceil(caffeine)}%`);
+      engine.drawHudBar(516, 16, 190, 24, timeLeft / startTime, '#38bdf8', `3AM DEADLINE: ${Math.ceil(timeLeft)}s`);
 
       ctx.save();
       ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';

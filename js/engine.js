@@ -14,7 +14,7 @@ window.KHA.Engine = (() => {
   function defaultPerks() {
     return {
       l1Speed: 1, l1Jump: 1, l1ExtraHp: 0,
-      l2CaffeineBoost: false, l2SlackMercy: false,
+      l2CaffeineBoost: false, l2ExtraTime: false, l2ScoreBoost: false,
       l3StealthBonus: false, l3IronBladder: false,
       l4CoopMode: 'ai',
       l5OmarSpeed: false, l5GymChalk: false, l5ExtraHp: 0,
@@ -54,7 +54,7 @@ window.KHA.Engine = (() => {
 
   function clearLevelPerks(num) {
     if (num === 1) { state.perks.l1Speed = 1; state.perks.l1Jump = 1; state.perks.l1ExtraHp = 0; }
-    if (num === 2) { state.perks.l2CaffeineBoost = false; state.perks.l2SlackMercy = false; }
+    if (num === 2) { state.perks.l2CaffeineBoost = false; state.perks.l2ExtraTime = false; state.perks.l2ScoreBoost = false; }
     if (num === 3) { state.perks.l3StealthBonus = false; state.perks.l3IronBladder = false; }
     if (num === 5) { state.perks.l5OmarSpeed = false; state.perks.l5GymChalk = false; state.perks.l5ExtraHp = 0; }
     if (num === 6) { state.perks.l6FastHorse = false; state.perks.l6YakAura = false; }
@@ -719,7 +719,7 @@ window.KHA.Engine = (() => {
 
     const presets = {
       1: { a: { key: 'Space', label: 'JUMP' }, b: { key: 'ArrowDown', label: 'DUCK' }, sel: 'BOARD', joy: '◀ ▶ MOVE • ▲ JUMP' },
-      2: { a: { key: 'Space', label: '💬 SLACK' }, b: { key: 'KeyE', label: '☕ COFFEE' }, sel: 'BOARD', joy: '◀ REJECT • ▶ HALAL' },
+      2: { a: { key: 'KeyE', label: '☕ COFFEE' }, b: { key: 'KeyE', label: '☕ COFFEE' }, sel: 'BOARD', joy: '◀ REJECT • ▶ HALAL' },
       3: { a: { key: 'Space', label: '🚻 PEE' }, b: { key: 'ShiftLeft', label: 'SNEAK' }, sel: 'BOARD', joy: 'SNEAK D-PAD' },
       4: { a: { key: 'Space', label: 'SYNC!' }, b: { key: 'Enter', label: 'P2 SYNC' }, sel: 'BOARD', joy: 'BALI 2-MANS' },
       5: { a: { key: 'Space', label: '🏋️ LIFT!' }, b: { key: 'Space', label: '🏋️ LIFT!' }, sel: 'BOARD', joy: '60 DEADLIFTS!' },

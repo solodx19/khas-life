@@ -59,41 +59,41 @@ window.KHA.Dialogue = (() => {
       tag: 'CHAPTER 2 • ARLINGTON, VA',
       title: 'Arlington Apt: Halal Vote Slave Labor',
       narrativeHeadline: 'CHAPTER 02 — ARLINGTON APARTMENT (2:00 AM)',
-      narrativeBody: 'KHA MADE IT TO AMERICA — STRAIGHT INTO A CRAMPED ARLINGTON APARTMENT! HIS BOSSES B & Y ARE CRACKING WHIPS BEHIND HIS CHAIR FOR HALALVOTE SLAVE LABOR. VERIFY THE SPOTS, REPLY TO SLACK, AND CHUG COFFEE TO SURVIVE!',
+      narrativeBody: 'KHA MADE IT TO AMERICA — STRAIGHT INTO A CRAMPED ARLINGTON APARTMENT! HIS BOSSES B & Y ARE CRACKING WHIPS BEHIND HIS CHAIR FOR HALALVOTE SLAVE LABOR. VERIFY THE SPOTS AND CHUG ICED COFFEE TO STAY AWAKE!',
       portrait: 'assets/kha-buzz.jpg',
       portraitClass: '',
-      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. B & Y are literally cracking whips behind your chair to grind HalalVote entries at 2 AM while blowing up your Slack!',
+      text: 'Welcome to a cramped Arlington apartment. Buzzcut locked in. B & Y are literally cracking whips behind your chair to grind HalalVote entries at 2 AM — keep verifying spots and chugging iced coffee before you pass out!',
       pool: [
         {
           title: 'Quad-Shot Iced Coffee',
           desc: 'Heart rate 180 BPM, zero blinking.',
           perk: '35% Slower Caffeine Drain',
           effect: { l2CaffeineBoost: true, hustle: 2 },
-          reaction: 'Kha: "I can hear colors now. Bring on the Halal Vote spreadsheets."'
+          reaction: 'Kha: "I can hear colors now. Bring on the HalalVote spreadsheets."'
         },
         {
-          title: 'Auto-Reply Macro for Boss Pings',
-          desc: '"Sounds good boss!" locked and loaded.',
-          perk: '+3s Extra Window on Boss Slack Pings',
-          effect: { l2SlackMercy: true, streetSmart: 2 },
-          reaction: 'Kha: "Work smarter, not harder. Still slave labor though 💀"'
+          title: 'Midnight Overtime Extension',
+          desc: 'Convince B & Y to push the 3 AM deadline.',
+          perk: '+15 Extra Seconds on the Clock',
+          effect: { l2ExtraTime: true, streetSmart: 2 },
+          reaction: 'Kha: "15 extra seconds of mercy. Still slave labor though 💀"'
         },
         {
           title: 'Dual-Monitor Speed Script',
           desc: 'Hotkeys memorized at 2:45 AM.',
-          perk: 'Both Slower Caffeine Drain & Extra Slack Mercy!',
-          effect: { l2CaffeineBoost: true, l2SlackMercy: true, hustle: 2 },
-          reaction: 'Kha: "If I finish 15 tickets before 3 AM I might actually see sunlight."'
+          perk: 'Slower Caffeine Drain + Bonus Points per Ticket!',
+          effect: { l2CaffeineBoost: true, l2ScoreBoost: true, hustle: 2 },
+          reaction: 'Kha: "If I finish 14 tickets before 3 AM I might actually see sunlight."'
         },
         {
           title: 'Arlington Shawarma Midnight Fuel',
           desc: 'Garlic sauce gives mental clarity.',
-          perk: 'Slower Caffeine Drain + Bonus Grind IQ',
-          effect: { l2CaffeineBoost: true, rizz: 1, hustle: 2 },
+          perk: '+15s Extra Time + Bonus Points per Ticket',
+          effect: { l2ExtraTime: true, l2ScoreBoost: true, rizz: 1, hustle: 2 },
           reaction: 'Kha: "Extra toum unlocked my third eye for spotting fake halal spots."'
         }
       ],
-      hint: 'LEVEL 2: D/→ APPROVE HALAL ✅ • A/← REJECT SUS ❌ • Space Reply Boss • E Drink Coffee (or Tap/Click!)'
+      hint: 'LEVEL 2: D/→ APPROVE HALAL ✅ • A/← REJECT SUS ❌ • E / Space / A / B = Drink Coffee ☕'
     },
     3: {
       tag: 'CHAPTER 3 • AMAZON HQ',

@@ -1,19 +1,46 @@
-// LEVEL 3: AMAZON OFFICE — Piss Break Stealth (Top-Down Vision-Cone Stealth)
+// LEVEL 3: AMAZON OFFICE — Piss Break Stealth (Randomized Floorplan, Corners & Patrols Every Run!)
 window.KHA = window.KHA || {};
 
 window.KHA.Level3 = (() => {
-  // Office cubicle & wall obstacles
-  const WALLS = [
-    { x: 185, y: 120, w: 125, h: 48, label: 'AWS POD' },
-    { x: 185, y: 265, w: 125, h: 48, label: 'PRIME DESKS' },
-    { x: 405, y: 165, w: 135, h: 52, label: 'DAY 1 CONF' },
-    { x: 405, y: 345, w: 135, h: 52, label: 'SCRUM WALL' },
-    { x: 630, y: 115, w: 110, h: 48, label: 'BANANA STAND' },
-    { x: 630, y: 275, w: 115, h: 52, label: 'L7 CUBES' }
+  const POD_LABELS = [
+    'AWS POD', 'PRIME DESKS', 'DAY 1 CONF', 'SCRUM WALL',
+    'BANANA STAND', 'L7 CUBES', 'PIP ROOM', 'COLD BREW BAR',
+    'RTO GATE', 'BAR RAISER HQ'
   ];
 
-  const DESK_ZONE = { x: 26, y: 405, w: 120, h: 105 };
-  const BATHROOM_ZONE = { x: 805, y: 58, w: 130, h: 108 };
+  const EMPLOYEE_ROLES = [
+    { name: 'L7 Manager', quote: 'Got a quick sec?' },
+    { name: 'Bar Raiser', quote: 'Leadership Principle?!' },
+    { name: 'Scrum Master', quote: 'Standup time!' },
+    { name: 'RTO Enforcer', quote: 'Badge scan check!' },
+    { name: 'Principal SDE', quote: 'Let’s circle back!' },
+    { name: 'PIP Reviewer', quote: 'Sync on your doc?' }
+  ];
+
+  const CORNER_CONFIGS = [
+    {
+      label: 'FLOOR 4A',
+      desk: { x: 26, y: 405, w: 122, h: 105 },
+      bath: { x: 810, y: 58, w: 126, h: 106 }
+    },
+    {
+      label: 'FLOOR 7B',
+      desk: { x: 26, y: 58, w: 122, h: 105 },
+      bath: { x: 810, y: 405, w: 126, h: 106 }
+    },
+    {
+      label: 'FLOOR 12C',
+      desk: { x: 810, y: 405, w: 126, h: 105 },
+      bath: { x: 26, y: 58, w: 122, h: 106 }
+    },
+    {
+      label: 'FLOOR 9D',
+      desk: { x: 810, y: 58, w: 126, h: 105 },
+      bath: { x: 26, y: 405, w: 122, h: 106 }
+    }
+  ];
+
+  let lastCornerIdx = -1;
 
   function rectCircleCollide(cx, cy, r, rx, ry, rw, rh) {
     const nx = Math.max(rx, Math.min(cx, rx + rw));
@@ -21,7 +48,6 @@ window.KHA.Level3 = (() => {
     return Math.hypot(cx - nx, cy - ny) < r;
   }
 
-  // Ray vs AABB check so cubicles block employee line-of-sight!
   function segmentIntersectsRect(x1, y1, x2, y2, r) {
     const steps = 14;
     for (let i = 1; i < steps; i++) {
@@ -33,50 +59,126 @@ window.KHA.Level3 = (() => {
     return false;
   }
 
-  function hasLineOfSight(x1, y1, x2, y2) {
-    for (const w of WALLS) {
-      if (segmentIntersectsRect(x1, y1, x2, y2, w)) return false;
+  function buildRandomOffice() {
+    // Pick a different corner layout than the previous run!
+    let cIdx = Math.floor(Math.random() * CORNER_CONFIGS.length);
+    if (cIdx === lastCornerIdx) cIdx = (cIdx + 1 + Math.floor(Math.random() * (CORNER_CONFIGS.length - 1))) % CORNER_CONFIGS.length;
+    lastCornerIdx = cIdx;
+    const corner = CORNER_CONFIGS[cIdx];
+
+    const deskZone = { ...corner.desk };
+    const bathZone = { ...corner.bath };
+
+    // Generate 6 randomized cubicle pods inside 3x2 bays (with guaranteed wide hallways between bays!)
+    const labels = [...POD_LABELS].sort(() => Math.random() - 0.5);
+    const walls = [];
+    const colCenters = [260, 480, 700];
+    const rowCenters = [175, 385];
+    let li = 0;
+
+    for (let c = 0; c < 3; c++) {
+      for (let r = 0; r < 2; r++) {
+        const vertical = Math.random() < 0.38;
+        const w = vertical ? (54 + Math.floor(Math.random() * 14)) : (104 + Math.floor(Math.random() * 24));
+        const h = vertical ? (78 + Math.floor(Math.random() * 20)) : (44 + Math.floor(Math.random() * 12));
+        const jitterX = (Math.random() - 0.5) * 34;
+        const jitterY = (Math.random() - 0.5) * 34;
+        const x = Math.round(colCenters[c] - w / 2 + jitterX);
+        const y = Math.round(rowCenters[r] - h / 2 + jitterY);
+        walls.push({ x, y, w, h, label: labels[li++ % labels.length] });
+      }
     }
-    return true;
+
+    // Build 4 randomized corridor patrols along the open hallways (guaranteed wall-free & away from Desk spawn!)
+    const roles = [...EMPLOYEE_ROLES].sort(() => Math.random() - 0.5);
+    const deskCx = deskZone.x + deskZone.w / 2;
+    const deskCy = deskZone.y + deskZone.h / 2;
+
+    const corridorTemplates = [
+      // Center horizontal main avenue
+      [{ x: 180, y: 280 }, { x: 480, y: 280 }, { x: 775, y: 280 }],
+      // Left vertical lane between Col 0 and Col 1
+      [{ x: 370, y: 95 }, { x: 370, y: 475 }],
+      // Right vertical lane between Col 1 and Col 2
+      [{ x: 590, y: 475 }, { x: 590, y: 95 }],
+      // Top horizontal lane
+      [{ x: 200, y: 84 }, { x: 750, y: 84 }],
+      // Bottom horizontal lane
+      [{ x: 750, y: 486 }, { x: 200, y: 486 }],
+      // Center box loop
+      [{ x: 370, y: 280 }, { x: 590, y: 280 }, { x: 590, y: 470 }, { x: 370, y: 470 }]
+    ];
+
+    const pickedCorridors = [...corridorTemplates].sort(() => Math.random() - 0.5).slice(0, 4);
+    const employees = pickedCorridors.map((wps, idx) => {
+      const pts = Math.random() < 0.5 ? [...wps] : [...wps].reverse();
+      // Choose starting waypoint farthest from Kha's desk so spawn is always fair!
+      let startIdx = 0;
+      let bestDist = -1;
+      pts.forEach((pt, pi) => {
+        const d = Math.hypot(pt.x - deskCx, pt.y - deskCy);
+        if (d > bestDist) { bestDist = d; startIdx = pi; }
+      });
+      const sp = pts[startIdx];
+      const nextWp = (startIdx + 1) % pts.length;
+      const role = roles[idx % roles.length];
+      return {
+        name: role.name,
+        quote: role.quote,
+        x: sp.x,
+        y: sp.y,
+        waypoints: pts,
+        wp: nextWp,
+        speed: 74 + Math.random() * 24,
+        angle: Math.atan2(pts[nextWp].y - sp.y, pts[nextWp].x - sp.x),
+        fov: 0.56 + Math.random() * 0.08,
+        range: 142 + Math.random() * 18,
+        alert: 0
+      };
+    });
+
+    return { floorLabel: corner.label, deskZone, bathZone, walls, employees };
   }
 
   function create(engine, perks) {
     const W = engine.W;
     const H = engine.H;
+    const office = buildRandomOffice();
+    const WALLS = office.walls;
+    const DESK_ZONE = office.deskZone;
+    const BATHROOM_ZONE = office.bathZone;
+    const employees = office.employees;
+
+    function hasLineOfSight(x1, y1, x2, y2) {
+      for (const w of WALLS) {
+        if (segmentIntersectsRect(x1, y1, x2, y2, w)) return false;
+      }
+      return true;
+    }
 
     const player = {
-      x: 86,
-      y: 476,
+      x: DESK_ZONE.x + DESK_ZONE.w / 2,
+      y: DESK_ZONE.y + DESK_ZONE.h - 32,
       r: 17,
-      facing: 1,
+      facing: DESK_ZONE.x < W / 2 ? 1 : -1,
       walkPhase: 0,
       crouching: false,
       excuses: 3,
       invuln: 0
     };
 
-    let bladder = 58; // Starts urgent!
+    let bladder = 56;
     let tripsDone = 0;
     const tripsGoal = 2;
     let phase = 'GO_PEE'; // GO_PEE | RETURN_DESK
     let peeProgress = 0;
     let score = 0;
-    let stealthTime = 0;
-
-    // Patrolling Amazon Employees
-    const employees = [
-      { name: 'L7 Manager', quote: 'Got a quick sec?', x: 250, y: 215, waypoints: [{ x: 165, y: 215 }, { x: 360, y: 215 }], wp: 1, speed: 78, angle: 0, fov: 0.62, range: 150, alert: 0 },
-      { name: 'Bar Raiser', quote: 'Leadership Principle?!', x: 360, y: 440, waypoints: [{ x: 350, y: 465 }, { x: 585, y: 465 }, { x: 585, y: 270 }, { x: 350, y: 270 }], wp: 1, speed: 88, angle: 0, fov: 0.58, range: 145, alert: 0 },
-      { name: 'Scrum Master', quote: 'Standup time!', x: 585, y: 100, waypoints: [{ x: 355, y: 95 }, { x: 585, y: 95 }], wp: 0, speed: 82, angle: Math.PI, fov: 0.62, range: 155, alert: 0 },
-      { name: 'RTO Enforcer', quote: 'Badge scan check!', x: 785, y: 390, waypoints: [{ x: 785, y: 210 }, { x: 785, y: 470 }], wp: 0, speed: 95, angle: -Math.PI / 2, fov: 0.60, range: 155, alert: 0 }
-    ];
 
     function inZone(x, y, z) {
       return x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
     }
 
     function update(dt) {
-      stealthTime += dt;
       if (player.invuln > 0) player.invuln -= dt;
 
       // Player movement
@@ -87,7 +189,7 @@ window.KHA.Level3 = (() => {
       if (engine.isDown('KeyD') || engine.isDown('ArrowRight')) dx += 1;
       player.crouching = engine.isDown('ShiftLeft') || engine.isDown('ShiftRight');
 
-      const spd = player.crouching ? 115 : 195;
+      const spd = player.crouching ? 115 : 198;
       if (dx !== 0 || dy !== 0) {
         const len = Math.hypot(dx, dy);
         dx /= len; dy /= len;
@@ -112,7 +214,7 @@ window.KHA.Level3 = (() => {
       engine.setButtonAlert('a', phase === 'GO_PEE' && inBathroom);
 
       if (phase === 'GO_PEE') {
-        const fillRate = perks.l3IronBladder ? 2.1 : 2.75;
+        const fillRate = perks.l3IronBladder ? 2.1 : 2.7;
         if (!inBathroom) {
           bladder = Math.min(100, bladder + fillRate * dt);
         }
@@ -139,11 +241,12 @@ window.KHA.Level3 = (() => {
           tripsDone++;
           score += 300;
           engine.sfx.approve();
-          engine.spawnPopup(player.x + 20, player.y - 45, `BREAK ${tripsDone}/${tripsGoal} COMPLETE!`, '#fbbf24');
+          engine.spawnPopup(player.x, player.y - 45, `BREAK ${tripsDone}/${tripsGoal} COMPLETE!`, '#fbbf24');
           if (tripsDone >= tripsGoal) {
+            engine.setButtonAlert('a', false);
             engine.completeLevel(
               score + player.excuses * 150,
-              `Kha pulled off ${tripsGoal} ghost-level Amazon piss breaks without getting trapped in a single "quick sync". Time to quit for Bali!`
+              `Kha conquered ${office.floorLabel} with ${tripsGoal} ghost-level Amazon piss breaks without getting trapped in a single "quick sync". Time to quit for Bali!`
             );
             return;
           }
@@ -167,14 +270,12 @@ window.KHA.Level3 = (() => {
           e.x += vx * dt;
           e.y += vy * dt;
           const desired = Math.atan2(vy, vx);
-          // Smooth angle turn
           let diff = desired - e.angle;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
           e.angle += diff * Math.min(1, dt * 6);
         }
 
-        // Check if Kha is spotted (safe inside bathroom stall!)
         if (!inBathroom && player.invuln <= 0) {
           const distP = Math.hypot(player.x - e.x, player.y - e.y);
           const angP = Math.atan2(player.y - e.y, player.x - e.x);
@@ -212,22 +313,18 @@ window.KHA.Level3 = (() => {
       ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = 'rgba(255,255,255,0.04)';
       ctx.lineWidth = 1;
-      for (let gx = 0; gx < W; gx += 40) {
-        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-      }
-      for (let gy = 0; gy < H; gy += 40) {
-        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-      }
+      for (let gx = 0; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 0; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-      // Giant faded "DAY 1" Amazon floor emblem
+      // Giant faded "DAY 1" + randomized floor watermark
       ctx.save();
       ctx.fillStyle = 'rgba(245, 158, 11, 0.07)';
-      ctx.font = '900 92px sans-serif';
+      ctx.font = '900 84px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('DAY 1', W / 2, H / 2 + 28);
+      ctx.fillText(`DAY 1 • ${office.floorLabel}`, W / 2, H / 2 + 28);
       ctx.restore();
 
-      // Kha's Desk Zone (Bottom Left)
+      // Kha's Desk Zone (Randomized Corner!)
       ctx.save();
       ctx.fillStyle = phase === 'RETURN_DESK' ? 'rgba(34, 197, 94, 0.25)' : 'rgba(56, 189, 248, 0.14)';
       ctx.strokeStyle = phase === 'RETURN_DESK' ? '#4ade80' : '#38bdf8';
@@ -242,11 +339,11 @@ window.KHA.Level3 = (() => {
       ctx.fillText("KHA'S DESK 💻", DESK_ZONE.x + DESK_ZONE.w / 2, DESK_ZONE.y + 22);
       if (phase === 'RETURN_DESK') {
         ctx.fillStyle = '#4ade80';
-        ctx.fillText('← SNEAK BACK HERE!', DESK_ZONE.x + DESK_ZONE.w / 2, DESK_ZONE.y + 92);
+        ctx.fillText('RETURN HERE!', DESK_ZONE.x + DESK_ZONE.w / 2, DESK_ZONE.y + 92);
       }
       ctx.restore();
 
-      // Sacred Restroom Zone (Top Right)
+      // Sacred Restroom Zone (Opposite Corner!)
       ctx.save();
       ctx.fillStyle = phase === 'GO_PEE' ? 'rgba(56, 189, 248, 0.28)' : 'rgba(148, 163, 184, 0.12)';
       ctx.strokeStyle = phase === 'GO_PEE' ? '#38bdf8' : '#64748b';
@@ -262,14 +359,14 @@ window.KHA.Level3 = (() => {
       if (phase === 'GO_PEE') {
         ctx.fillStyle = '#bae6fd';
         ctx.font = 'bold 11px sans-serif';
-        ctx.fillText('HOLD [SPACE] INSIDE', BATHROOM_ZONE.x + BATHROOM_ZONE.w / 2, BATHROOM_ZONE.y + 96);
+        ctx.fillText('HOLD [SPACE / A]', BATHROOM_ZONE.x + BATHROOM_ZONE.w / 2, BATHROOM_ZONE.y + 94);
       }
       if (peeProgress > 0) {
         engine.drawHudBar(BATHROOM_ZONE.x + 12, BATHROOM_ZONE.y + 42, BATHROOM_ZONE.w - 24, 18, peeProgress / 100, '#38bdf8', 'RELIEF...');
       }
       ctx.restore();
 
-      // Vision Cones (drawn under walls/characters)
+      // Vision Cones
       employees.forEach((e) => {
         ctx.save();
         ctx.translate(e.x, e.y);
@@ -285,7 +382,7 @@ window.KHA.Level3 = (() => {
         ctx.restore();
       });
 
-      // Office Cubicle Walls
+      // Randomized Office Cubicle Pods
       WALLS.forEach((w) => {
         ctx.fillStyle = '#334155';
         ctx.strokeStyle = '#64748b';
@@ -295,7 +392,7 @@ window.KHA.Level3 = (() => {
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 11px sans-serif';
+        ctx.font = 'bold 10px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(w.label, w.x + w.w / 2, w.y + w.h / 2 + 4);
       });
@@ -307,17 +404,10 @@ window.KHA.Level3 = (() => {
         ctx.fillStyle = '#475569';
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, 17, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Little orange Amazon smile vest accent
+        ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.strokeStyle = '#f59e0b';
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 2, 9, 0.2, Math.PI - 0.2);
-        ctx.stroke();
-        // Name tag & speech bubble if alerted
+        ctx.beginPath(); ctx.arc(0, 2, 9, 0.2, Math.PI - 0.2); ctx.stroke();
         ctx.font = 'bold 10px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#e2e8f0';
@@ -345,21 +435,17 @@ window.KHA.Level3 = (() => {
       engine.drawHudBar(20, 14, 240, 24, bladder / 100, bladder > 75 ? '#ef4444' : '#eab308', `BLADDER URGENCY: ${Math.floor(bladder)}%`);
       ctx.save();
       ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.beginPath();
-      ctx.roundRect(278, 12, 340, 28, 8);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(278, 12, 340, 28, 8); ctx.fill();
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = phase === 'GO_PEE' ? '#38bdf8' : '#4ade80';
       ctx.fillText(
-        phase === 'GO_PEE' ? 'MISSION: SNEAK TO RESTROOM (HOLD SPACE)' : 'MISSION: SNEAK BACK TO YOUR DESK!',
+        phase === 'GO_PEE' ? `SNEAK TO RESTROOM (${office.floorLabel})` : 'SNEAK BACK TO YOUR DESK!',
         448, 31
       );
 
       ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.beginPath();
-      ctx.roundRect(636, 12, 304, 28, 8);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(636, 12, 304, 28, 8); ctx.fill();
       ctx.fillStyle = '#fbbf24';
       ctx.fillText(`BREAKS: ${tripsDone}/${tripsGoal}   |   EXCUSES: ${'🛡️'.repeat(Math.max(0, player.excuses))}`, 788, 31);
       ctx.restore();
